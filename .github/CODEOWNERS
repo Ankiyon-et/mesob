@@ -1,0 +1,17 @@
+# Temporary ownership mapping for Phase 2.
+# Team role assignments are pending. Replace @Ankiyon-et with the GitHub users
+# for R1-R4 as soon as role assignments are confirmed.
+
+*                                @Ankiyon-et
+/packages/ui/                    @Ankiyon-et
+/packages/contracts/             @Ankiyon-et
+/packages/crypto/                @Ankiyon-et
+/packages/db/                    @Ankiyon-et
+/packages/i18n/                  @Ankiyon-et
+/apps/web/src/modules/disguise/  @Ankiyon-et
+/apps/web/src/modules/triage/    @Ankiyon-et
+/apps/web/src/modules/vault/     @Ankiyon-et
+/apps/web/src/modules/assistant/ @Ankiyon-et
+/services/ai/                    @Ankiyon-et
+/data/                           @Ankiyon-et
+/docs/                           @Ankiyon-et

@@ -9,7 +9,10 @@ Last updated: 2026-12-03
 ## Current phase
 
 - Phase 1 — Monorepo bootstrap & tooling: **complete**
-- Next phase: Phase 2 — Repo rules & GitHub configuration
+- Phase 2 — Repo rules & GitHub configuration: **in progress**
+  - Repository documentation and committed GitHub configuration files: **complete locally**
+  - GitHub-side branch protection, labels, and project board: **pending administrator setup**
+- Next implementation phase after Phase 2 review/setup: Phase 3 — Design tokens, themes, fonts, and component library
 
 ## Completed
 
@@ -78,6 +81,18 @@ Last updated: 2026-12-03
   - `wip` is rejected
   - `chore(repo): test hooks` is accepted
 
+### Phase 2 repository configuration
+
+- `README.md` created with prerequisites, quick start, scripts, folder map, and documentation links.
+- `CONTRIBUTING.md` created with branch workflow, commit rules, PR expectations, Definition of Done, ownership, UI/i18n, and security/privacy rules.
+- `.github/CODEOWNERS` created with a temporary `@Ankiyon-et` ownership fallback pending real role assignments.
+- `.github/pull_request_template.md` created from the roadmap's PR checklist.
+- `.github/ISSUE_TEMPLATE/feature.md` and `.github/ISSUE_TEMPLATE/bug.md` created.
+- `docs/github-setup.md` created as the administrator checklist for branch protection, labels, and the project board.
+- `docs/adr/000-decisions.md` created with safe working defaults and clearly marked pending decisions.
+- `docs/adr/001` through `docs/adr/011` ADR stubs created for SPEC §6.2 decisions.
+- Phase 2 file tasks checked off in `docs/ROADMAP.md`.
+
 ## Verification results
 
 These commands are currently passing:
@@ -103,14 +118,16 @@ The dev server was also started successfully on port `3100`, and the home page r
 - Prettier was pinned to `3.10.1` instead of the same-day `3.10.2` release to respect release-age safety practices.
 - `next-env.d.ts` is generated and intentionally ignored by git, following the Next.js 16 recommendation.
 - Playwright's Chromium browser binary has not been downloaded yet because the network is very slow. The Playwright package and smoke test are present; browser installation can be done later with `pnpm --filter web exec playwright install chromium`.
+- The GitHub CLI is not installed in the current environment, so GitHub-side repository settings were documented but not applied.
 
 ## Not started yet
 
-- Phase 2 repository documentation/rules:
-  - `README.md`
-  - `CONTRIBUTING.md`
-  - CODEOWNERS
-  - GitHub issue and PR templates
+- GitHub-side Phase 2 administrator tasks:
+  - branch protection rules
+  - GitHub labels
+  - GitHub Project board and module issues
+- Team confirmation of the pending/working-default values in `docs/adr/000-decisions.md`
+- Replacement of the temporary `@Ankiyon-et` CODEOWNERS fallback with real team role owners
 - Phase 3 design tokens, themes, fonts, and component library
 - Phase 4 real `next-intl` integration and translations
 - Phase 5 contracts and crypto domain APIs
@@ -121,10 +138,11 @@ The dev server was also started successfully on port `3100`, and the home page r
 
 ## Next steps
 
-1. Create Phase 2 repository documentation and GitHub configuration files.
-2. Fill in the decisions table in `docs/adr/000-decisions.md`.
-3. Start Phase 3 design tokens and light/dark theme foundation.
-4. Install the Playwright Chromium browser when network speed permits.
+1. Apply the GitHub settings in `docs/github-setup.md` with a repository administrator account.
+2. Confirm team roles and replace the temporary CODEOWNERS fallback.
+3. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
+4. Start Phase 3 design tokens and light/dark theme foundation.
+5. Install the Playwright Chromium browser when network speed permits.
 
 ## Notes for collaborators
 

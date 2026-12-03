@@ -279,9 +279,9 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 
 ## Phase 2 — Repo rules & GitHub configuration · R1 (+ ALL review)
 
-- [ ] `CONTRIBUTING.md` — copy the rules from Appendix D (branching, commits, PR checklist, DoD, module ownership, contract lock, i18n & UI rules, security rules).
-- [ ] `README.md` — project one-liner (neutral wording), prerequisites, core quick start (`pnpm i`, `pnpm dev`), backend quick start when enabled (`docker compose up -d db`, `pnpm db:migrate`, `pnpm db:seed`), scripts table, folder map, links to SPEC/ROADMAP.
-- [ ] `.github/CODEOWNERS`:
+- [x] `CONTRIBUTING.md` — copy the rules from Appendix D (branching, commits, PR checklist, DoD, module ownership, contract lock, i18n & UI rules, security rules).
+- [x] `README.md` — project one-liner (neutral wording), prerequisites, core quick start (`pnpm i`, `pnpm dev`), backend quick start when enabled (`docker compose up -d db`, `pnpm db:migrate`, `pnpm db:seed`), scripts table, folder map, links to SPEC/ROADMAP.
+- [x] `.github/CODEOWNERS`:
   ```
   *                                @<R1>
   /packages/ui/                    @<R2>
@@ -297,13 +297,13 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
   /data/                           @<R4>
   /docs/                           @<R4> @<R1>
   ```
-- [ ] `.github/pull_request_template.md` (Appendix D.2 checklist).
-- [ ] `.github/ISSUE_TEMPLATE/feature.md` and `bug.md` (short: context, acceptance criteria, module, screenshots).
+- [x] `.github/pull_request_template.md` (Appendix D.2 checklist).
+- [x] `.github/ISSUE_TEMPLATE/feature.md` and `bug.md` (short: context, acceptance criteria, module, screenshots).
 - [ ] GitHub **Settings → Branches → Add rule for `main`**: require PR, 1 approval, require status checks (CI, added in Phase 7), require branches up to date, dismiss stale approvals, block force pushes and deletion. Allow **squash merge only**; enable "automatically delete head branches".
 - [ ] GitHub **labels**: one per module (`mod:vault`, `mod:triage`, …), plus `must`, `should`, `could`, `blocked`, `i18n`, `design`, `security`.
 - [ ] GitHub **Project board** (Kanban: Backlog → Ready → In progress → Review → Done). Create one issue per Phase 9 module task, labelled with priority and owner. _(Fastest: one issue per `###` heading in Phase 9.)_
-- [ ] `docs/adr/000-decisions.md` (Phase 0 table) and `docs/adr/001…011` stubs, one per decision in SPEC §6.2 (5–10 lines each: context, decision, consequences).
-- [ ] Copy `SPEC.md` and `ROADMAP.md` into `docs/`.
+- [x] `docs/adr/000-decisions.md` (Phase 0 table) and `docs/adr/001…011` stubs, one per decision in SPEC §6.2 (5–10 lines each: context, decision, consequences).
+- [x] Copy `SPEC.md` and `ROADMAP.md` into `docs/`.
 
 **Exit criteria:** `main` is protected; CONTRIBUTING, README, CODEOWNERS, templates merged via PR; board populated.
 
