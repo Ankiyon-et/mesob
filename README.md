@@ -21,7 +21,7 @@ An offline-first, privacy-preserving progressive web app prototype for secure pe
 - Node.js **24.x** (`.nvmrc` contains `24`)
 - pnpm **11.29.0** (pinned by the root `packageManager` field)
 - Git
-- Docker Compose v2, only needed when the optional backend/database phases are enabled
+- Docker Compose v2.24 or newer, only needed when the optional backend/database phases are enabled
 
 If Corepack cannot write to the system Node.js directory, install pnpm at user level instead:
 
@@ -54,19 +54,67 @@ pnpm format:check
 
 ## Backend quick start
 
-The Prisma/Postgres data foundation is implemented. Docker Compose service definitions are part of the next phase, so for now create the local database container directly if it does not already exist:
+Copy the example environment file first. For any real deployment, replace the placeholder partner secret with a generated random value; never commit the real `.env`.
 
 ```bash
-docker run --name mesob-db   -e POSTGRES_USER=bruh   -e POSTGRES_PASSWORD=change-me   -e POSTGRES_DB=bruh   -p 5432:5432   -d pgvector/pgvector:pg17
+cp .env.example .env
 ```
 
-Then apply migrations, seed example data, and generate the offline resource snapshot:
+### Mode 1: database in Docker, app on the host
+
+This is the normal backend development mode:
 
 ```bash
+docker compose up -d db
 pnpm db:migrate
 pnpm db:seed
 pnpm db:snapshot
+pnpm dev
 ```
+
+### Mode 2: database + AI service in Docker, app on the host
+
+The current AI container is an infrastructure placeholder with a health endpoint; assistant retrieval is implemented in the later AI phase.
+
+```bash
+docker compose --profile ai up -d
+pnpm db:migrate
+pnpm db:seed
+pnpm dev
+```
+
+### Mode 3: production-like full stack
+
+This builds the web image, starts Postgres and the AI placeholder, runs migrations/seeds once, and serves the app on port 3000:
+
+```bash
+docker compose --profile full up --build
+```
+
+Check the health endpoint:
+
+```bash
+curl http://localhost:3000/api/health
+```
+
+For a deployment-like override with automatic HTTPS through Caddy, set `DOMAIN` and use both compose files:
+
+```bash
+DOMAIN=your.domain.example docker compose --profile full -f docker-compose.yml -f docker-compose.prod.yml up --build
+```
+
+The production override does not expose the Postgres port and restarts long-running services automatically.
+
+## HTTPS rule for phone testing
+
+`http://localhost` on the laptop is treated as a secure context, so service workers and Web Crypto can work there. Opening `http://192.168.x.x` on a phone is **not** a secure context, so service workers and `crypto.subtle` may be unavailable.
+
+For phone testing use one of these instead:
+
+- a deployed HTTPS URL
+- `cloudflared tunnel --url http://localhost:3000`
+- `ngrok http 3000`
+- Chrome remote debugging with USB/port forwarding through `chrome://inspect`, which makes the phone use a localhost-forwarded address
 
 ## Scripts
 
@@ -96,10 +144,10 @@ packages/crypto/      Web Crypto helper package
 packages/db/          Prisma schema, migrations, client, seeds, and offline snapshot
 packages/i18n/        Message catalogs, type-safe exports, and i18n validation
 packages/ui/          Shared design-system package
-services/ai/          Placeholder for the optional FastAPI assistant service
+services/ai/          FastAPI assistant placeholder; full retrieval service arrives in Phase 9.7
 data/resources/       Verified support-resource source data
 data/knowledge/       Curated assistant answer snippets
-docker/               Docker assets placeholder
+docker/               Dockerfiles and container build assets
 docs/                 Specification, roadmap, ADRs, and project documentation
 .github/              CODEOWNERS, pull-request template, and issue templates
 ```

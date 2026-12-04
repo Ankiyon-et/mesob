@@ -1,0 +1,28 @@
+services:
+  db:
+    ports: !reset []
+    restart: unless-stopped
+
+  web:
+    restart: unless-stopped
+
+  ai:
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    command: ['reverse-proxy', '--from', '${DOMAIN:-localhost}', '--to', 'web:3000']
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+    profiles: ['full']
+
+volumes:
+  caddy-data:
+  caddy-config:

@@ -517,12 +517,12 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
   WHISPER_MODEL=small
   ENABLE_TRANSCRIBE=false
   ```
-- [ ] `apps/web/src/shared/config/env.ts` validates env with zod at startup (server vars vs `NEXT_PUBLIC_*`), so a missing var fails fast with a clear message.
+- [x] `apps/web/src/shared/config/env.ts` validates env with zod at startup (server vars vs `NEXT_PUBLIC_*`), so a missing var fails fast with a clear message.
 
 ### 6.2 Dockerfiles
 
-- [ ] `apps/web/next.config.ts`: `output: 'standalone'`, `outputFileTracingRoot: path.join(__dirname, '../../')`, `transpilePackages: ['@bruh/ui','@bruh/i18n','@bruh/contracts','@bruh/crypto']`, `poweredByHeader: false`.
-- [ ] `docker/web.Dockerfile` (Turborepo prune pattern, non-root):
+- [x] `apps/web/next.config.ts`: `output: 'standalone'`, `outputFileTracingRoot: path.join(__dirname, '../../')`, `transpilePackages: ['@bruh/ui','@bruh/i18n','@bruh/contracts','@bruh/crypto']`, `poweredByHeader: false`.
+- [x] `docker/web.Dockerfile` (Turborepo prune pattern, non-root):
   ```dockerfile
   FROM node:24-alpine AS base
   RUN apk add --no-cache libc6-compat && corepack enable
@@ -550,13 +550,13 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
   HEALTHCHECK CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1
   CMD ["node", "apps/web/server.js"]
   ```
-- [ ] `docker/migrate.Dockerfile` (or a `migrate` stage in the same file) that runs `prisma migrate deploy && pnpm db:seed` once, then exits.
+- [x] `docker/migrate.Dockerfile` (or a `migrate` stage in the same file) that runs `prisma migrate deploy && pnpm db:seed` once, then exits.
 - [ ] `services/ai/Dockerfile` (Phase 9.7): `python:3.12-slim`, install CPU-only torch + deps, **download the embedding model at build time** (`RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-small')"`), non-root user, `uvicorn main:app --host 0.0.0.0 --port 8000`.
-- [ ] `.dockerignore`: `node_modules`, `.next`, `.turbo`, `.git`, `.env`, `coverage`, `**/__pycache__`, `.venv`, `playwright-report`.
+- [x] `.dockerignore`: `node_modules`, `.next`, `.turbo`, `.git`, `.env`, `coverage`, `**/__pycache__`, `.venv`, `playwright-report`.
 
 ### 6.3 Compose
 
-- [ ] `docker-compose.yml` (dev — DB in Docker, app on host for fast hot reload; or everything in Docker):
+- [x] `docker-compose.yml` (dev — DB in Docker, app on host for fast hot reload; or everything in Docker):
   ```yaml
   name: bruh-enat
   services:
@@ -605,13 +605,13 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
   - `docker compose up -d db` → daily development (run `pnpm dev` on host).
   - `docker compose --profile ai up -d` → DB + AI service.
   - `docker compose --profile full up --build` → the whole production-like stack (use this for demo rehearsal).
-- [ ] `docker-compose.prod.yml` overrides: no exposed DB port, `restart: unless-stopped`, a `caddy` service for automatic HTTPS (`caddy reverse-proxy --from your.domain --to web:3000`).
-- [ ] `apps/web/src/app/api/health/route.ts` → `{ status: 'ok', db: 'ok' | 'down', ai: 'ok' | 'down' | 'disabled' }`.
+- [x] `docker-compose.prod.yml` overrides: no exposed DB port, `restart: unless-stopped`, a `caddy` service for automatic HTTPS (`caddy reverse-proxy --from your.domain --to web:3000`).
+- [x] `apps/web/src/app/api/health/route.ts` → `{ status: 'ok', db: 'ok' | 'down', ai: 'ok' | 'down' | 'disabled' }`.
 
 ### 6.4 HTTPS for phone testing (Service Worker + `crypto.subtle` need a secure context)
 
-- [ ] Document in README: `http://localhost` works on the laptop; **`http://192.168.x.x` on a phone does not** (no SW, no Web Crypto). For phones use the deployed HTTPS URL or `cloudflared tunnel --url http://localhost:3000` (or `ngrok http 3000`).
-- [ ] Chrome remote debugging (`chrome://inspect`) with the phone over USB as an alternative (port-forwarding makes it `localhost` on the phone).
+- [x] Document in README: `http://localhost` works on the laptop; **`http://192.168.x.x` on a phone does not** (no SW, no Web Crypto). For phones use the deployed HTTPS URL or `cloudflared tunnel --url http://localhost:3000` (or `ngrok http 3000`).
+- [x] Chrome remote debugging (`chrome://inspect`) with the phone over USB as an alternative (port-forwarding makes it `localhost` on the phone).
 
 **Exit criteria:** fresh clone → `cp .env.example .env` → `docker compose --profile full up --build` serves the app on :3000 with a healthy DB; README documents all three modes and the HTTPS rule.
 

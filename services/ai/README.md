@@ -1,6 +1,6 @@
 # AI service
 
-Placeholder for the optional FastAPI service. Implementation begins in the assistant/AI phase.
+The full optional FastAPI retrieval service is implemented in the assistant/AI phase. The current `main.py` is intentionally only an infrastructure placeholder with `GET /health` so Docker Compose wiring can be verified without downloading or running the embedding model yet.
 
 ## Generated contracts
 

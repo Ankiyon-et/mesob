@@ -19,6 +19,9 @@ Last updated: 2026-12-04
 - Phase 5 — Contracts, crypto skeleton, and Postgres/Prisma data foundation: **in progress**
   - Contracts, crypto implementation, schema, migrations, seed, and offline snapshot: **complete locally**
   - Low-end Android crypto performance spike: **pending hardware verification**
+- Phase 6 — Environment validation and Docker deployment foundation: **in progress**
+  - Environment schema/example, standalone output, health endpoint, Dockerfiles, Compose files, and HTTPS documentation: **complete locally**
+  - Full Compose services, migrations, seed, and internal health checks: **verified locally**; exact host port `:3000` remains untested because another local process occupies it
 
 ## Deferred Phase 2 follow-ups
 
@@ -182,6 +185,7 @@ The dev server was started successfully on port `3101`; the home page and develo
 - The GitHub CLI is not installed in the current environment, so GitHub-side repository settings were documented but not applied.
 - The shadcn generator was not used because the initial download was too slow. The Phase 3 primitives were implemented manually in `@bruh/ui` in shadcn style, with Radix/Vaul/Sonner/React Hook Form used where appropriate.
 - The development kitchen sink returned HTTP `200` at `/dev/ui`; the production server returned HTTP `200` for `/` and HTTP `404` for `/dev/ui` as intended.
+- The standalone web Docker image builds successfully and returned HTTP `200` from `/api/health` with PostgreSQL reachable. The AI placeholder image also builds successfully. Full Compose orchestration was verified: PostgreSQL became healthy, migrations exited successfully, seed data was inserted, the AI placeholder became healthy, and the web container returned `{ status: "ok", db: "ok", ai: "ok" }` internally. Host port `:3000` could not be bound in this environment because another local process already occupies it.
 
 ## Not started yet
 
@@ -210,10 +214,11 @@ The dev server was started successfully on port `3101`; the home page and develo
 1. Finish the remaining Phase 3 sign-off tasks listed above before treating tokens as locked.
 2. Run the low-end Android crypto performance spike and record measurements in an ADR.
 3. Complete native-speaker review of the Phase 4 `am` and `om` draft translations; `pnpm i18n:check -- --strict` currently fails as intended because drafts remain.
-4. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
-5. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account.
-6. Confirm team roles and replace the temporary CODEOWNERS fallback.
-7. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
+4. Re-run `docker compose --profile full up --build` on a machine where host port `3000` is free to verify the exact documented host binding.
+5. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
+6. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account.
+7. Confirm team roles and replace the temporary CODEOWNERS fallback.
+8. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
 
 ## Notes for collaborators
 
