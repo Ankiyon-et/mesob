@@ -22,6 +22,9 @@ Last updated: 2026-12-04
 - Phase 6 — Environment validation and Docker deployment foundation: **in progress**
   - Environment schema/example, standalone output, health endpoint, Dockerfiles, Compose files, and HTTPS documentation: **complete locally**
   - Full Compose services, migrations, seed, and internal health checks: **verified locally**; exact host port `:3000` remains untested because another local process occupies it
+- Phase 7 — CI pipeline: **in progress**
+  - GitHub Actions workflow for web, AI, and Docker validation: **implemented locally**
+  - Required-check branch protection and first live GitHub Actions run: **pending GitHub execution/administrator setup**
 
 ## Deferred Phase 2 follow-ups
 
@@ -186,6 +189,7 @@ The dev server was started successfully on port `3101`; the home page and develo
 - The shadcn generator was not used because the initial download was too slow. The Phase 3 primitives were implemented manually in `@bruh/ui` in shadcn style, with Radix/Vaul/Sonner/React Hook Form used where appropriate.
 - The development kitchen sink returned HTTP `200` at `/dev/ui`; the production server returned HTTP `200` for `/` and HTTP `404` for `/dev/ui` as intended.
 - The standalone web Docker image builds successfully and returned HTTP `200` from `/api/health` with PostgreSQL reachable. The AI placeholder image also builds successfully. Full Compose orchestration was verified: PostgreSQL became healthy, migrations exited successfully, seed data was inserted, the AI placeholder became healthy, and the web container returned `{ status: "ok", db: "ok", ai: "ok" }` internally. Host port `:3000` could not be bound in this environment because another local process already occupies it.
+- The CI workflow intentionally includes `dev` as well as `main` because `dev` is currently the active integration branch. The Playwright e2e job remains deferred to Phase 10 as the roadmap specifies.
 
 ## Not started yet
 
@@ -193,6 +197,7 @@ The dev server was started successfully on port `3101`; the home page and develo
   - branch protection rules
   - GitHub labels
   - GitHub Project board and module issues
+  - marking the CI `web` check as required after the workflow has run
 - Team confirmation of the pending/working-default values in `docs/adr/000-decisions.md`
 - Replacement of the temporary `@Ankiyon-et` CODEOWNERS fallback with real team role owners
 - Remaining Phase 3 sign-off tasks:
@@ -204,7 +209,7 @@ The dev server was started successfully on port `3101`; the home page and develo
   - `docs/i18n-glossary.md` from Phase 0
   - final enforcement of the Phase 4 content rules
 - Low-end Android crypto performance spike and ADR measurement record
-- Docker compose/service setup and CI setup
+- Full AI retrieval/transcription service implementation
 - PWA/service worker setup
 - Module skeletons for survivor features
 - Phase 9 feature modules
@@ -216,7 +221,7 @@ The dev server was started successfully on port `3101`; the home page and develo
 3. Complete native-speaker review of the Phase 4 `am` and `om` draft translations; `pnpm i18n:check -- --strict` currently fails as intended because drafts remain.
 4. Re-run `docker compose --profile full up --build` on a machine where host port `3000` is free to verify the exact documented host binding.
 5. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
-6. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account.
+6. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account, including the required CI check.
 7. Confirm team roles and replace the temporary CODEOWNERS fallback.
 8. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
 

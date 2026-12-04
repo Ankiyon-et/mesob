@@ -619,7 +619,7 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 
 ## Phase 7 — CI pipeline (GitHub Actions) · R1
 
-- [ ] `.github/workflows/ci.yml`:
+- [x] `.github/workflows/ci.yml`:
   ```yaml
   name: CI
   on:

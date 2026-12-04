@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: bruh
+          POSTGRES_PASSWORD: bruh
+          POSTGRES_DB: bruh
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bruh"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://bruh:bruh@localhost:5432/bruh
+      NEXT_PUBLIC_QUICK_EXIT_URL: https://www.google.com
+      PARTNER_AUTH_SECRET: ci-only-not-a-real-secret-0123456789
+      AI_TIMEOUT_MS: '3000'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm i18n:check
+      - run: pnpm --filter @bruh/db generate
+      - run: pnpm --filter @bruh/db migrate:deploy
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  ai:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/ai
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+
+  docker:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f docker/web.Dockerfile .

@@ -134,6 +134,10 @@ For phone testing use one of these instead:
 | `pnpm db:snapshot`  | Generate the offline resource snapshot used by the web app       |
 | `pnpm db:studio`    | Open Prisma Studio for the local database                        |
 
+## Continuous integration
+
+GitHub Actions runs formatting, i18n validation, Prisma generation/migrations, lint, typecheck, unit tests, and production build for the web workspace. A parallel AI job runs Ruff and pytest, and pushes to `main`/`dev` also validate the production web Docker build. Branch-protection required checks still need to be enabled by a repository administrator.
+
 ## Folder map
 
 ```text
@@ -149,7 +153,7 @@ data/resources/       Verified support-resource source data
 data/knowledge/       Curated assistant answer snippets
 docker/               Dockerfiles and container build assets
 docs/                 Specification, roadmap, ADRs, and project documentation
-.github/              CODEOWNERS, pull-request template, and issue templates
+.github/              CODEOWNERS, templates, and the CI workflow
 ```
 
 ## Current implementation note

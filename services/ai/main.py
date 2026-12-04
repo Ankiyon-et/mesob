@@ -10,6 +10,9 @@ def health() -> dict[str, object]:
     return {
         "status": "ok",
         "mode": "infrastructure-placeholder",
-        "embeddingModel": os.environ.get("EMBEDDING_MODEL", "intfloat/multilingual-e5-small"),
-        "transcribeEnabled": os.environ.get("ENABLE_TRANSCRIBE", "false").lower() == "true",
+        "embeddingModel": os.environ.get(
+            "EMBEDDING_MODEL", "intfloat/multilingual-e5-small"
+        ),
+        "transcribeEnabled": os.environ.get("ENABLE_TRANSCRIBE", "false").lower()
+        == "true",
     }
