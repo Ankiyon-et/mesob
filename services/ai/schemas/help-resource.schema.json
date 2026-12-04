@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "am": {
+          "type": "string",
+          "minLength": 1
+        },
+        "om": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ti": {
+          "type": "string"
+        }
+      },
+      "required": ["en", "am", "om"],
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "am": {
+          "type": "string",
+          "minLength": 1
+        },
+        "om": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ti": {
+          "type": "string"
+        }
+      },
+      "required": ["en", "am", "om"],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "string",
+      "enum": ["emergency", "police", "legal", "shelter", "medical", "psychosocial", "hotline"]
+    },
+    "phones": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hours": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "am": {
+          "type": "string",
+          "minLength": 1
+        },
+        "om": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ti": {
+          "type": "string"
+        }
+      },
+      "required": ["en", "am", "om"],
+      "additionalProperties": false
+    },
+    "servicesOffered": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "isFree": {
+      "type": "boolean"
+    },
+    "acceptsReferrals": {
+      "default": false,
+      "type": "boolean"
+    },
+    "publicKey": {
+      "type": "string"
+    },
+    "verifiedBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lastVerifiedDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "description",
+    "category",
+    "phones",
+    "region",
+    "hours",
+    "servicesOffered",
+    "isFree",
+    "acceptsReferrals",
+    "verifiedBy",
+    "lastVerifiedDate"
+  ],
+  "additionalProperties": false
+}

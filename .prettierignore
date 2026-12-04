@@ -3,3 +3,4 @@ pnpm-lock.yaml
 dist
 coverage
 packages/db/prisma/migrations
+packages/db/src/generated/

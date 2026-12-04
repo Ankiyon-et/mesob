@@ -54,33 +54,37 @@ pnpm format:check
 
 ## Backend quick start
 
-The optional Postgres/Prisma/Docker backend expansion is **not enabled yet**. The `packages/db` and `docker/` folders are placeholders from Phase 1, so the database commands should not be treated as working yet.
-
-When Phases 5–6 are complete, the expected backend flow will be:
+The Prisma/Postgres data foundation is implemented. Docker Compose service definitions are part of the next phase, so for now create the local database container directly if it does not already exist:
 
 ```bash
-docker compose up -d db
+docker run --name mesob-db   -e POSTGRES_USER=bruh   -e POSTGRES_PASSWORD=change-me   -e POSTGRES_DB=bruh   -p 5432:5432   -d pgvector/pgvector:pg17
+```
+
+Then apply migrations, seed example data, and generate the offline resource snapshot:
+
+```bash
 pnpm db:migrate
 pnpm db:seed
+pnpm db:snapshot
 ```
 
 ## Scripts
 
-| Command             | Purpose                                                              |
-| ------------------- | -------------------------------------------------------------------- |
-| `pnpm dev`          | Start workspace development servers through Turborepo                |
-| `pnpm build`        | Build all buildable workspace packages/apps                          |
-| `pnpm lint`         | Run ESLint across the workspace                                      |
-| `pnpm typecheck`    | Generate Next.js route types and run TypeScript checks               |
-| `pnpm test`         | Run Vitest unit tests                                                |
-| `pnpm format`       | Format the repository with Prettier                                  |
-| `pnpm format:check` | Check Prettier formatting                                            |
-| `pnpm i18n:check`   | Validate locale catalog keys, empty values, and ICU placeholders     |
-| `pnpm e2e`          | Run Playwright end-to-end tests (requires browser binaries)          |
-| `pnpm db:migrate`   | Planned database migration command; unavailable until Phase 5        |
-| `pnpm db:seed`      | Planned database seed command; unavailable until Phase 5             |
-| `pnpm db:snapshot`  | Planned offline resource snapshot command; unavailable until Phase 5 |
-| `pnpm db:studio`    | Planned Prisma Studio command; unavailable until Phase 5             |
+| Command             | Purpose                                                          |
+| ------------------- | ---------------------------------------------------------------- |
+| `pnpm dev`          | Start workspace development servers through Turborepo            |
+| `pnpm build`        | Build all buildable workspace packages/apps                      |
+| `pnpm lint`         | Run ESLint across the workspace                                  |
+| `pnpm typecheck`    | Generate Next.js route types and run TypeScript checks           |
+| `pnpm test`         | Run Vitest unit tests                                            |
+| `pnpm format`       | Format the repository with Prettier                              |
+| `pnpm format:check` | Check Prettier formatting                                        |
+| `pnpm i18n:check`   | Validate locale catalog keys, empty values, and ICU placeholders |
+| `pnpm e2e`          | Run Playwright end-to-end tests (requires browser binaries)      |
+| `pnpm db:migrate`   | Apply Prisma migrations to the local PostgreSQL database         |
+| `pnpm db:seed`      | Seed resources and knowledge snippets from YAML data             |
+| `pnpm db:snapshot`  | Generate the offline resource snapshot used by the web app       |
+| `pnpm db:studio`    | Open Prisma Studio for the local database                        |
 
 ## Folder map
 
@@ -89,7 +93,7 @@ apps/web/             Next.js app for the survivor PWA, partner portal, and futu
 packages/config/      Shared TypeScript configuration
 packages/contracts/   Shared zod contracts and inferred types
 packages/crypto/      Web Crypto helper package
-packages/db/          Placeholder for Prisma schema, migrations, and seeds
+packages/db/          Prisma schema, migrations, client, seeds, and offline snapshot
 packages/i18n/        Message catalogs, type-safe exports, and i18n validation
 packages/ui/          Shared design-system package
 services/ai/          Placeholder for the optional FastAPI assistant service

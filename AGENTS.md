@@ -18,6 +18,10 @@
 - Production build: `pnpm build`
 - Format everything: `pnpm format`
 - Check formatting: `pnpm format:check`
+- Apply local database migrations: `pnpm db:migrate`
+- Seed local database: `pnpm db:seed`
+- Generate offline resource snapshot: `pnpm db:snapshot`
+- Export AI-service JSON schemas: `pnpm --filter @bruh/contracts schema:export`
 
 ## Next.js 16 caution
 
@@ -29,4 +33,4 @@ This repo uses Next.js `16.5.0`. Do not rely on older Next.js conventions. Befor
 
 ## Current bootstrap state
 
-Phase 1 monorepo bootstrap is implemented and verified. See `STATUS.md` for the collaborator-facing implementation status.
+Phase 1 monorepo bootstrap is implemented and verified. Phases 2–5 have substantial local implementation in progress; see `STATUS.md` for the collaborator-facing implementation status and external review/hardware blockers.

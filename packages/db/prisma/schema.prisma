@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Resource {
+  id               String                @id @default(cuid())
+  slug             String                @unique
+  category         String
+  region           String
+  phones           String[]
+  servicesOffered  String[]
+  isFree           Boolean
+  acceptsReferrals Boolean               @default(false)
+  verifiedBy       String
+  lastVerifiedDate DateTime              @db.Date
+  orgId            String?
+  organization     Organization?         @relation(fields: [orgId], references: [id])
+  translations     ResourceTranslation[]
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @default(now()) @updatedAt
+
+  @@map("resources")
+}
+
+model ResourceTranslation {
+  resourceId String
+  locale     String
+  name       String
+  description String
+  hours      String
+  resource   Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@id([resourceId, locale])
+  @@map("resource_translations")
+}
+
+model KnowledgeSnippet {
+  id          String                    @id @default(cuid())
+  locale      String
+  question    String
+  answer      String
+  resourceIds String[]
+  tags        String[]
+  embedding   Unsupported("vector(384)")?
+  createdAt   DateTime                  @default(now())
+  updatedAt   DateTime                  @default(now()) @updatedAt
+
+  @@index([embedding], map: "knowledge_snippets_embedding_hnsw_idx")
+  @@map("knowledge_snippets")
+}
+
+model Organization {
+  id           String        @id @default(cuid())
+  name         String
+  publicKeyJwk String
+  isVerified   Boolean       @default(false)
+  resources    Resource[]
+  partnerUsers PartnerUser[]
+  referrals    Referral[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
+
+  @@map("organizations")
+}
+
+model PartnerUser {
+  id           String       @id @default(cuid())
+  orgId        String
+  email        String       @unique
+  passwordHash String
+  role         String
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @default(now()) @updatedAt
+
+  @@map("partner_users")
+}
+
+model Referral {
+  id                 String       @id @default(cuid())
+  orgId              String
+  caseCode           String       @unique
+  ephemeralPublicKey String
+  iv                 String
+  ciphertext         String
+  status             String       @default("new")
+  organization       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @default(now()) @updatedAt
+
+  @@map("referrals")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  targetId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@map("audit_logs")
+}

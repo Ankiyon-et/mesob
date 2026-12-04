@@ -371,10 +371,10 @@ export const TranscribeResponse = z.object({
 
 ### 6.7 Postgres schema (Prisma, `packages/db/prisma/schema.prisma` — summary)
 
-- `Resource` (id, slug, category, region, phones[], isFree, acceptsReferrals, verifiedBy, lastVerifiedDate, orgId?, createdAt, updatedAt) + `ResourceTranslation` (resourceId, locale, name, description, hours) — or `Json` columns validated by zod.
+- `Resource` (id, slug, category, region, phones[], servicesOffered[], isFree, acceptsReferrals, verifiedBy, lastVerifiedDate, orgId?, createdAt, updatedAt) + `ResourceTranslation` (resourceId, locale, name, description, hours) — or `Json` columns validated by zod.
 - `KnowledgeSnippet` (id, locale, question, answer, resourceIds[], tags[], embedding `Unsupported("vector(384)")`).
-- `Organization` (id, name, publicKeyJwk, isVerified) · `PartnerUser` (id, orgId, email, passwordHash, role) · `AuditLog` (id, actorId, action, targetId, createdAt).
-- `Referral` (id, orgId, caseCode unique, ephemeralPublicKey, iv, ciphertext, status `new|opened|closed`, createdAt).
+- `Organization` (id, name, publicKeyJwk, isVerified) · `PartnerUser` (id, orgId, email, passwordHash, role) · `AuditLog` (id, actorId, action, targetId, createdAt, updatedAt).
+- `Referral` (id, orgId, caseCode unique, ephemeralPublicKey, iv, ciphertext, status `new|opened|closed`, createdAt, updatedAt).
 - **Seed:** `data/resources/*.yaml` and `data/knowledge/*.yaml` → `pnpm db:seed`.
 
 ### 6.8 API surface (Next.js route handlers, all validated with zod)

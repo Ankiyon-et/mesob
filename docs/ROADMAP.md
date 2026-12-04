@@ -464,31 +464,31 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 
 ### 5.1 Contracts ([LOCKED] after this phase)
 
-- [ ] Implement `packages/contracts/src/{locale,vault,directory,ai,referral}.ts` exactly as SPEC §6.6 (zod schemas + `export type X = z.infer<typeof X>`).
-- [ ] `index.ts` re-exports all. Unit test: valid/invalid fixture per schema.
-- [ ] Generate JSON Schema for the Python service if needed (`zod-to-json-schema` or zod's built-in JSON Schema export) → `services/ai/schemas/`.
+- [x] Implement `packages/contracts/src/{locale,vault,directory,ai,referral}.ts` exactly as SPEC §6.6 (zod schemas + `export type X = z.infer<typeof X>`).
+- [x] `index.ts` re-exports all. Unit test: valid/invalid fixture per schema.
+- [x] Generate JSON Schema for the Python service if needed (`zod-to-json-schema` or zod's built-in JSON Schema export) → `services/ai/schemas/`.
 
 ### 5.2 Crypto package API (signatures + tests first, implementation in Phase 9.2/9.4)
 
-- [ ] `packages/crypto/src/index.ts` exports (all `async`, Web Crypto only):
+- [x] `packages/crypto/src/index.ts` exports (all `async`, Web Crypto only):
       `randomBytes(n)`, `toBase64/fromBase64`, `toHex`, `sha256(bytes)`, `deriveKek(pin, salt, iterations)`, `generateDek()`, `wrapDek(dek, kek)`, `unwrapDek(wrapped, kek)`, `encryptJson(dek, obj)`, `decryptJson(dek, envelope)`, `encryptBlob(dek, buf)`, `decryptBlob(dek, …)`, `nextChainHash(prev, iv, ciphertext, createdAt)`, `verifyChain(envelopes)`, `generateOrgKeyPair()`, `encryptForOrg(orgPublicJwk, bytes)`, `decryptFromSurvivor(orgPrivateKey, payload)`.
-- [ ] Constants: `PBKDF2_ITERATIONS = 600_000`, `SALT_BYTES = 16`, `IV_BYTES = 12`.
-- [ ] Vitest (Node ≥ 20 has `globalThis.crypto.subtle`) test file skeleton listing every case from Appendix E.1.
-- [ ] Document the chain-verification limitation in the crypto README: the current unkeyed `chainHash` proves internal consistency only. It does not prove completeness, authenticity, or absence of rollback unless the latest chain head has been independently preserved through an export/backup stored elsewhere.
+- [x] Constants: `PBKDF2_ITERATIONS = 600_000`, `SALT_BYTES = 16`, `IV_BYTES = 12`.
+- [x] Vitest (Node ≥ 20 has `globalThis.crypto.subtle`) test file skeleton listing every case from Appendix E.1.
+- [x] Document the chain-verification limitation in the crypto README: the current unkeyed `chainHash` proves internal consistency only. It does not prove completeness, authenticity, or absence of rollback unless the latest chain head has been independently preserved through an export/backup stored elsewhere.
 - [ ] Before locking crypto constants, run a target-device spike on a low-end Android phone: PBKDF2 unlock latency for the constant-work real/duress path, Web Crypto encrypt/decrypt round-trip for a photo-sized blob, and IndexedDB persistence. Record measurements in an ADR. If latency is unacceptable, revisit the design explicitly rather than silently weakening the KDF.
 
 ### 5.3 Postgres + Prisma
 
-- [ ] `pnpm --filter @bruh/db add -D prisma` and `pnpm --filter @bruh/db add @prisma/client @prisma/adapter-pg pg`; `pnpm --filter @bruh/db exec prisma init`.
-- [ ] Follow the **Prisma 7** setup: `prisma.config.ts` (schema path, migrations path, datasource URL from `DATABASE_URL`), generator `prisma-client` with explicit `output` (e.g. `../src/generated`), driver adapter `@prisma/adapter-pg`. _(Check the current Prisma quickstart — v7 changed these defaults.)_
-- [ ] `schema.prisma` models per SPEC §6.7: `Resource`, `ResourceTranslation` (or JSON localized columns), `KnowledgeSnippet` (`embedding Unsupported("vector(384)")?`), `Organization`, `PartnerUser`, `Referral`, `AuditLog`. Use `@@map` snake_case table names, `createdAt/updatedAt` on every table.
-- [ ] First migration: `pnpm --filter @bruh/db exec prisma migrate dev --create-only --name init` → edit the generated SQL to start with `CREATE EXTENSION IF NOT EXISTS vector;` → apply with `prisma migrate dev`.
-- [ ] Add an HNSW/IVFFlat index on `knowledge_snippet.embedding` in a follow-up SQL migration (`CREATE INDEX … USING hnsw (embedding vector_cosine_ops);`).
-- [ ] `packages/db/src/client.ts` — singleton PrismaClient (global cache in dev to avoid hot-reload connection storms); export `db` and types.
-- [ ] Scripts in `@bruh/db`: `migrate` (`prisma migrate dev`), `migrate:deploy`, `generate`, `seed` (`tsx src/seed.ts`), `snapshot`, `studio`.
-- [ ] `src/seed.ts`: reads `data/resources/*.yaml` + `data/knowledge/*.yaml`, validates each with `@bruh/contracts` (fails loudly on invalid data or missing `om`/`am`), upserts. Embeddings are filled later by the AI service (`/admin/reindex`) or a seed step when the AI service is up.
-- [ ] `data/resources/_example.yaml` showing one fully-filled entry so R4 can add the rest without touching code.
-- [ ] Also export a **static snapshot**: `pnpm db:snapshot` writes `apps/web/public/data/resources.json` from the YAML (offline fallback, bundled & precached).
+- [x] `pnpm --filter @bruh/db add -D prisma` and `pnpm --filter @bruh/db add @prisma/client @prisma/adapter-pg pg`; `pnpm --filter @bruh/db exec prisma init`.
+- [x] Follow the **Prisma 7** setup: `prisma.config.ts` (schema path, migrations path, datasource URL from `DATABASE_URL`), generator `prisma-client` with explicit `output` (e.g. `../src/generated`), driver adapter `@prisma/adapter-pg`. _(Check the current Prisma quickstart — v7 changed these defaults.)_
+- [x] `schema.prisma` models per SPEC §6.7: `Resource`, `ResourceTranslation` (or JSON localized columns), `KnowledgeSnippet` (`embedding Unsupported("vector(384)")?`), `Organization`, `PartnerUser`, `Referral`, `AuditLog`. Use `@@map` snake_case table names, `createdAt/updatedAt` on every table.
+- [x] First migration: `pnpm --filter @bruh/db exec prisma migrate dev --create-only --name init` → edit the generated SQL to start with `CREATE EXTENSION IF NOT EXISTS vector;` → apply with `prisma migrate dev`.
+- [x] Add an HNSW/IVFFlat index on `knowledge_snippet.embedding` in a follow-up SQL migration (`CREATE INDEX … USING hnsw (embedding vector_cosine_ops);`).
+- [x] `packages/db/src/client.ts` — singleton PrismaClient (global cache in dev to avoid hot-reload connection storms); export `db` and types.
+- [x] Scripts in `@bruh/db`: `migrate` (`prisma migrate dev`), `migrate:deploy`, `generate`, `seed` (`tsx src/seed.ts`), `snapshot`, `studio`.
+- [x] `src/seed.ts`: reads `data/resources/*.yaml` + `data/knowledge/*.yaml`, validates each with `@bruh/contracts` (fails loudly on invalid data or missing `om`/`am`), upserts. Embeddings are filled later by the AI service (`/admin/reindex`) or a seed step when the AI service is up.
+- [x] `data/resources/_example.yaml` showing one fully-filled entry so R4 can add the rest without touching code.
+- [x] Also export a **static snapshot**: `pnpm db:snapshot` writes `apps/web/public/data/resources.json` from the YAML (offline fallback, bundled & precached).
 
 **Exit criteria:** contracts & crypto API merged and frozen [LOCKED]; `pnpm db:snapshot` generates the offline JSON. If the backend track is enabled, `docker compose up -d db && pnpm db:migrate && pnpm db:seed` also creates tables and inserts example data.
 

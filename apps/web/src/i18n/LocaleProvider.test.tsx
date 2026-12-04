@@ -50,8 +50,10 @@ describe('LocaleProvider', () => {
       </LocaleProvider>,
     );
 
-    await waitFor(() => expect(screen.getByText("Bu'uura Birr Notes")).toBeTruthy());
-    expect(document.documentElement.lang).toBe('om');
+    await waitFor(() => {
+      expect(screen.getByText("Bu'uura Birr Notes")).toBeTruthy();
+      expect(document.documentElement.lang).toBe('om');
+    });
 
     Object.defineProperty(window.navigator, 'languages', {
       configurable: true,

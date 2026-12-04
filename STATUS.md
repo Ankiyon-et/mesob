@@ -16,6 +16,9 @@ Last updated: 2026-12-04
 - Phase 4 — Internationalization foundation: **in progress**
   - Technical catalog, validation, and locale-switching implementation: **complete locally**
   - Native-speaker translation review and glossary/content rules: **pending**
+- Phase 5 — Contracts, crypto skeleton, and Postgres/Prisma data foundation: **in progress**
+  - Contracts, crypto implementation, schema, migrations, seed, and offline snapshot: **complete locally**
+  - Low-end Android crypto performance spike: **pending hardware verification**
 
 ## Deferred Phase 2 follow-ups
 
@@ -133,6 +136,19 @@ These items are intentionally deferred and are not blocking Phase 3, but they mu
 - `docs/i18n.md` added with catalog conventions, runtime behavior, validation, review workflow, and safety constraints.
 - Unit tests added for catalog alignment/placeholders, checker pass/failure/strict behavior, first-run detection, persistence, `<html lang>` updates, and instant switching without URL changes.
 
+### Phase 5 contracts, crypto, and data foundation
+
+- Locked-shape zod contracts added for locale/localized strings, encrypted vault envelopes, incident payloads, directory resources, assistant requests/responses, transcription responses, and encrypted referrals.
+- JSON Schema exports generated for the Python AI service in `services/ai/schemas/`.
+- `@bruh/crypto` now implements Web Crypto helpers for random bytes, base64/hex, SHA-256, PBKDF2 KEK derivation, DEK generation/wrapping, JSON/blob encryption, chain hashing/verification, and ECDH/HKDF organization referral encryption.
+- `packages/crypto/README.md` documents the hash-chain limitation and required target-device performance spike.
+- Prisma 7.10.1, `@prisma/client`, `@prisma/adapter-pg`, `pg`, `dotenv`, and `yaml` added to `@bruh/db`.
+- Prisma schema added for resources, resource translations, knowledge snippets with `vector(384)`, organizations, partner users, referrals, and audit logs.
+- Initial migration, resource-services migration, timestamp migrations, and pgvector HNSW index migration created and applied against PostgreSQL 17.
+- Prisma client singleton, seed script, YAML loading, and offline resource snapshot script added.
+- Example resource and knowledge YAML files added; `pnpm db:snapshot` writes `apps/web/public/data/resources.json`.
+- Database verification succeeded on PostgreSQL 17: 5 migrations applied, 1 resource seeded, 3 resource translations inserted, and 1 knowledge snippet inserted. Resource service lists and audit timestamps are persisted.
+
 ## Verification results
 
 These commands are currently passing:
@@ -144,6 +160,10 @@ These commands are currently passing:
 - `pnpm build`
 - `pnpm format:check`
 - `pnpm i18n:check`
+- `pnpm db:migrate`
+- `pnpm db:seed`
+- `pnpm db:snapshot`
+- `pnpm --filter @bruh/contracts schema:export`
 
 The production build completed successfully with Next.js `16.5.0` and Turbopack.
 
@@ -179,8 +199,8 @@ The dev server was started successfully on port `3101`; the home page and develo
   - removal of reviewed entries from `packages/i18n/messages/_review.json`
   - `docs/i18n-glossary.md` from Phase 0
   - final enforcement of the Phase 4 content rules
-- Phase 5 contracts and crypto domain APIs
-- Postgres, Prisma, Docker, and CI setup
+- Low-end Android crypto performance spike and ADR measurement record
+- Docker compose/service setup and CI setup
 - PWA/service worker setup
 - Module skeletons for survivor features
 - Phase 9 feature modules
@@ -188,11 +208,12 @@ The dev server was started successfully on port `3101`; the home page and develo
 ## Next steps
 
 1. Finish the remaining Phase 3 sign-off tasks listed above before treating tokens as locked.
-2. Complete native-speaker review of the Phase 4 `am` and `om` draft translations; `pnpm i18n:check -- --strict` currently fails as intended because drafts remain.
-3. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
-4. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account.
-5. Confirm team roles and replace the temporary CODEOWNERS fallback.
-6. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
+2. Run the low-end Android crypto performance spike and record measurements in an ADR.
+3. Complete native-speaker review of the Phase 4 `am` and `om` draft translations; `pnpm i18n:check -- --strict` currently fails as intended because drafts remain.
+4. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
+5. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account.
+6. Confirm team roles and replace the temporary CODEOWNERS fallback.
+7. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
 
 ## Notes for collaborators
 

@@ -1,0 +1,11 @@
+-- AlterTable
+ALTER TABLE "knowledge_snippets" ALTER COLUMN "updatedAt" SET DEFAULT CURRENT_TIMESTAMP;
+
+-- AlterTable
+ALTER TABLE "organizations" ALTER COLUMN "updatedAt" SET DEFAULT CURRENT_TIMESTAMP;
+
+-- AlterTable
+ALTER TABLE "partner_users" ALTER COLUMN "updatedAt" SET DEFAULT CURRENT_TIMESTAMP;
+
+-- AlterTable
+ALTER TABLE "resources" ALTER COLUMN "updatedAt" SET DEFAULT CURRENT_TIMESTAMP;

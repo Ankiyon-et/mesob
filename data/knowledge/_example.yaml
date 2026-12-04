@@ -1,0 +1,9 @@
+id: example-safety-information
+locale: en
+question: Where can I find verified support services?
+answer: Use the verified resource directory and consider contacting a trusted service directly.
+resourceIds:
+  - example-community-legal-aid
+tags:
+  - directory
+  - example

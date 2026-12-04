@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "recommendedResourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "isEmergency": {
+      "type": "boolean"
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["server", "offline-fallback"]
+    }
+  },
+  "required": ["answer", "recommendedResourceIds", "isEmergency", "disclaimer", "source"],
+  "additionalProperties": false
+}
