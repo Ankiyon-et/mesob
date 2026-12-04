@@ -12,7 +12,17 @@ Last updated: 2026-12-03
 - Phase 2 — Repo rules & GitHub configuration: **in progress**
   - Repository documentation and committed GitHub configuration files: **complete locally**
   - GitHub-side branch protection, labels, and project board: **pending administrator setup**
-- Next implementation phase after Phase 2 review/setup: Phase 3 — Design tokens, themes, fonts, and component library
+- Phase 3 — Design tokens, themes, fonts, and component library: **in progress**
+
+## Deferred Phase 2 follow-ups
+
+These items are intentionally deferred and are not blocking Phase 3, but they must be completed before broad parallel collaboration or final Phase 2 sign-off:
+
+- Apply GitHub branch protection rules using `docs/github-setup.md`.
+- Create the GitHub module/priority/cross-cutting labels.
+- Create and populate the GitHub Project board.
+- Confirm team roles and replace the temporary `@Ankiyon-et` CODEOWNERS fallback.
+- Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
 
 ## Completed
 
@@ -93,6 +103,20 @@ Last updated: 2026-12-03
 - `docs/adr/001` through `docs/adr/011` ADR stubs created for SPEC §6.2 decisions.
 - Phase 2 file tasks checked off in `docs/ROADMAP.md`.
 
+### Phase 3 design system foundation
+
+- Semantic light/dark design tokens added in `packages/ui/src/styles/globals.css` and mapped into Tailwind v4.
+- Reduced-motion handling, base typography, Ethiopic language font rules, and the `.tap` touch-target utility added.
+- Self-hosted Noto Sans and Noto Sans Ethiopic `.woff2` fonts added under `apps/web/src/app/fonts/` and loaded with `next/font/local`; the SIL Open Font License text is committed beside them.
+- `next-themes` added with a neutral `bn-theme` storage key, system default, light/dark/system support, and viewport theme colors.
+- Initial `@bruh/ui` primitive library added: button, input, textarea, label, select, checkbox, radio group, switch, card, badge, skeleton, separator, progress, tabs, dialog, sheet, drawer, scroll area, tooltip, toast/Sonner, and form/React Hook Form integration.
+- Initial composite component library added: `PinPad`, `QuickExitButton`, `PageHeader`, `IconAction`, `ResourceCard`, `EmptyState`, `ListItem`, `StepDots`, `ConfirmDialog`, `LanguageSwitcher`, and `ThemeToggle`.
+- Lucide icons are re-exported through `packages/ui/src/icons.ts`.
+- Development-only kitchen-sink page added at `/dev/ui`; production renders it as not found.
+- `docs/design-system.md` created with tokens, typography, component usage, do/don't rules, trauma-informed rules, and remaining gaps.
+- Unit tests added for representative design-system components, including dialog and accessible form validation wiring.
+- Mobile-viewport kitchen-sink screenshots added in `docs/screenshots/phase3/` for light and dark themes.
+
 ## Verification results
 
 These commands are currently passing:
@@ -106,19 +130,21 @@ These commands are currently passing:
 
 The production build completed successfully with Next.js `16.5.0` and Turbopack.
 
-The dev server was also started successfully on port `3100`, and the home page returned HTTP `200`.
+The dev server was started successfully on port `3101`; the home page and development kitchen sink returned HTTP `200`.
 
 ## Implementation notes
 
-- The shadcn monorepo generator was too slow to download on the current network, so the roadmap's fallback path was used: the monorepo structure was created manually. shadcn/ui components can still be added during the design-system phase.
+- The shadcn monorepo generator was too slow to download on the current network, so the roadmap's fallback path was used: the monorepo structure was created manually.
 - The first app screen is only a neutral foundation placeholder. It is not yet the real disguise interface or survivor-facing product UI.
 - The `en`, `am`, and `om` catalogs currently contain placeholder English text so the i18n package structure can be tested. Real translations are still pending.
 - TypeScript was pinned to `5.9.3` because the current Next.js/typescript-eslint toolchain does not yet accept TypeScript 7 as a peer dependency.
 - ESLint was pinned to `9.39.5` because several required ESLint plugins do not yet accept ESLint 10 as a peer dependency.
 - Prettier was pinned to `3.10.1` instead of the same-day `3.10.2` release to respect release-age safety practices.
 - `next-env.d.ts` is generated and intentionally ignored by git, following the Next.js 16 recommendation.
-- Playwright's Chromium browser binary has not been downloaded yet because the network is very slow. The Playwright package and smoke test are present; browser installation can be done later with `pnpm --filter web exec playwright install chromium`.
+- Playwright's Chromium browser binary has not been downloaded yet because the network is very slow. The Playwright package and smoke test are present; browser installation can still be done later with `pnpm --filter web exec playwright install chromium`. Phase 3 screenshots and runtime smoke checks used the installed Microsoft Edge browser through Playwright's Edge channel instead.
 - The GitHub CLI is not installed in the current environment, so GitHub-side repository settings were documented but not applied.
+- The shadcn generator was not used because the initial download was too slow. The Phase 3 primitives were implemented manually in `@bruh/ui` in shadcn style, with Radix/Vaul/Sonner/React Hook Form used where appropriate.
+- The development kitchen sink returned HTTP `200` at `/dev/ui`; the production server returned HTTP `200` for `/` and HTTP `404` for `/dev/ui` as intended.
 
 ## Not started yet
 
@@ -128,7 +154,9 @@ The dev server was also started successfully on port `3100`, and the home page r
   - GitHub Project board and module issues
 - Team confirmation of the pending/working-default values in `docs/adr/000-decisions.md`
 - Replacement of the temporary `@Ankiyon-et` CODEOWNERS fallback with real team role owners
-- Phase 3 design tokens, themes, fonts, and component library
+- Remaining Phase 3 sign-off tasks:
+  - native-speaker review of the Amharic and Afaan Oromoo sample copy
+  - final UI/UX owner review and token lock
 - Phase 4 real `next-intl` integration and translations
 - Phase 5 contracts and crypto domain APIs
 - Postgres, Prisma, Docker, and CI setup
@@ -138,11 +166,11 @@ The dev server was also started successfully on port `3100`, and the home page r
 
 ## Next steps
 
-1. Apply the GitHub settings in `docs/github-setup.md` with a repository administrator account.
-2. Confirm team roles and replace the temporary CODEOWNERS fallback.
-3. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
-4. Start Phase 3 design tokens and light/dark theme foundation.
-5. Install the Playwright Chromium browser when network speed permits.
+1. Finish the remaining Phase 3 sign-off tasks listed above before treating tokens as locked.
+2. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
+3. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account.
+4. Confirm team roles and replace the temporary CODEOWNERS fallback.
+5. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
 
 ## Notes for collaborators
 

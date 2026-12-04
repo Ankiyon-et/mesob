@@ -1,0 +1,132 @@
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.008 85);
+  --foreground: oklch(0.25 0.02 60);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --muted: oklch(0.95 0.01 85);
+  --muted-foreground: oklch(0.48 0.02 60);
+  --primary: oklch(0.45 0.08 200);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.93 0.02 85);
+  --secondary-foreground: var(--foreground);
+  --accent: oklch(0.9 0.04 160);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.52 0.12 150);
+  --success-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.75 0.14 80);
+  --warning-foreground: oklch(0.24 0.02 60);
+  --exit: oklch(0.3 0.03 260);
+  --exit-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.01 85);
+  --input: oklch(0.9 0.01 85);
+  --ring: oklch(0.45 0.08 200);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.18 0.01 260);
+  --foreground: oklch(0.93 0.01 85);
+  --card: oklch(0.22 0.01 260);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.22 0.01 260);
+  --popover-foreground: var(--foreground);
+  --muted: oklch(0.26 0.01 260);
+  --muted-foreground: oklch(0.7 0.01 85);
+  --primary: oklch(0.72 0.08 200);
+  --primary-foreground: oklch(0.18 0.01 260);
+  --secondary: oklch(0.28 0.015 260);
+  --secondary-foreground: var(--foreground);
+  --accent: oklch(0.3 0.03 160);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.65 0.17 25);
+  --destructive-foreground: oklch(0.18 0.01 260);
+  --success: oklch(0.68 0.12 150);
+  --success-foreground: oklch(0.18 0.01 260);
+  --warning: oklch(0.78 0.13 80);
+  --warning-foreground: oklch(0.18 0.01 260);
+  --exit: oklch(0.95 0.01 85);
+  --exit-foreground: oklch(0.18 0.01 260);
+  --border: oklch(0.3 0.01 260);
+  --input: oklch(0.32 0.01 260);
+  --ring: oklch(0.72 0.08 200);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-exit: var(--exit);
+  --color-exit-foreground: var(--exit-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --font-sans: var(--font-latin), var(--font-ethiopic), system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-latin), var(--font-ethiopic), system-ui, sans-serif;
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-latin), var(--font-ethiopic), system-ui, sans-serif;
+}
+
+:lang(am),
+:lang(ti) {
+  font-family: var(--font-ethiopic), var(--font-latin), system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+.tap {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
