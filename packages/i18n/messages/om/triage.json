@@ -1,0 +1,7 @@
+{
+  "wizard": {
+    "title": "Filannoo deeggarsa",
+    "step": "Tarkaanfii {current} irraa {total}",
+    "continue": "Itti fufi"
+  }
+}

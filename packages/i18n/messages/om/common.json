@@ -1,6 +1,23 @@
 {
-  "appName": "Birr Notes",
-  "loading": "Loading",
-  "save": "Save",
-  "cancel": "Cancel"
+  "app": {
+    "name": "Birr Notes",
+    "loading": "Fe'amaa jira",
+    "language": "Afaan",
+    "theme": "Agarsiisa"
+  },
+  "actions": {
+    "save": "Olkaa'i",
+    "cancel": "Dhiisi",
+    "close": "Cufi",
+    "back": "Duubatti deebi'i",
+    "copy": "Copy",
+    "copied": "Copied",
+    "call": "Bilbili",
+    "submit": "Ergi"
+  },
+  "theme": {
+    "light": "Ifa",
+    "dark": "Dukkana",
+    "system": "Sirna"
+  }
 }

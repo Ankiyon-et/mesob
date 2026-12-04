@@ -14,6 +14,7 @@
 - Lint: `pnpm lint`
 - Typecheck: `pnpm typecheck`
 - Unit tests: `pnpm test`
+- Check translation catalogs: `pnpm i18n:check` (strict native-review gate: `pnpm i18n:check -- --strict`)
 - Production build: `pnpm build`
 - Format everything: `pnpm format`
 - Check formatting: `pnpm format:check`

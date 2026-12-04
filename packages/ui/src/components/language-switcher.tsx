@@ -10,24 +10,34 @@ export type LanguageSwitcherLocale = 'en' | 'am' | 'om';
 export type LanguageSwitcherProps = Readonly<{
   currentLocale?: LanguageSwitcherLocale;
   defaultLocale?: LanguageSwitcherLocale;
+  locales?: readonly LanguageSwitcherLocale[];
+  labels?: Partial<Record<LanguageSwitcherLocale, string>>;
   onLocaleChange?: (locale: LanguageSwitcherLocale) => void;
+  ariaLabel?: string;
   className?: string;
 }>;
 
-const localeOptions: ReadonlyArray<{ value: LanguageSwitcherLocale; label: string }> = [
-  { value: 'en', label: 'English' },
-  { value: 'am', label: 'አማርኛ' },
-  { value: 'om', label: 'Afaan Oromoo' },
-];
+const defaultLabels: Record<LanguageSwitcherLocale, string> = {
+  en: 'English',
+  am: 'አማርኛ',
+  om: 'Afaan Oromoo',
+};
 
 export function LanguageSwitcher({
   currentLocale,
   defaultLocale = 'en',
+  locales = ['en', 'am', 'om'],
+  labels,
   onLocaleChange,
+  ariaLabel = 'Language',
   className,
 }: LanguageSwitcherProps) {
   const [internalLocale, setInternalLocale] = useState(defaultLocale);
   const selectedLocale = currentLocale ?? internalLocale;
+  const localeOptions = locales.map((value) => ({
+    value,
+    label: labels?.[value] ?? defaultLabels[value],
+  }));
 
   function selectLocale(locale: LanguageSwitcherLocale) {
     setInternalLocale(locale);
@@ -41,7 +51,7 @@ export function LanguageSwitcher({
         className,
       )}
       role="group"
-      aria-label="Language"
+      aria-label={ariaLabel}
     >
       <Globe className="text-muted-foreground ml-2 size-4" aria-hidden="true" />
       {localeOptions.map((option) => (

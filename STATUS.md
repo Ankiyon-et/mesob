@@ -1,6 +1,6 @@
 # Implementation Status
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Current branch
 
@@ -13,6 +13,9 @@ Last updated: 2026-12-03
   - Repository documentation and committed GitHub configuration files: **complete locally**
   - GitHub-side branch protection, labels, and project board: **pending administrator setup**
 - Phase 3 — Design tokens, themes, fonts, and component library: **in progress**
+- Phase 4 — Internationalization foundation: **in progress**
+  - Technical catalog, validation, and locale-switching implementation: **complete locally**
+  - Native-speaker translation review and glossary/content rules: **pending**
 
 ## Deferred Phase 2 follow-ups
 
@@ -117,6 +120,19 @@ These items are intentionally deferred and are not blocking Phase 3, but they mu
 - Unit tests added for representative design-system components, including dialog and accessible form validation wiring.
 - Mobile-viewport kitchen-sink screenshots added in `docs/screenshots/phase3/` for light and dark themes.
 
+### Phase 4 internationalization foundation
+
+- Namespace catalogs added for `en`, `am`, and `om` across `common`, `disguise`, `access`, `exit`, `vault`, `export`, `triage`, `allies`, `safetyPlan`, `assistant`, `settings`, and `partner`.
+- `@bruh/i18n` now exports `LOCALES`, `DEFAULT_LOCALE`, `LOCALE_LABELS`, neutral storage constants, `isLocale`, `getMessages`, and a type-safe `Messages` shape declared through the next-intl app configuration augmentation.
+- `packages/i18n/scripts/check.ts` validates catalog structure, missing/extra keys, empty values, and ICU placeholder alignment; `messages/_review.json` entries are warnings normally and errors in `--strict` mode.
+- `next-intl` added to the web app and wired through `apps/web/src/i18n/request.ts` and `createNextIntlPlugin` in `apps/web/next.config.ts`.
+- Server request configuration reads the neutral `NEXT_LOCALE` cookie and falls back to Amharic.
+- Client-side `LocaleProvider` added at `apps/web/src/i18n/LocaleProvider.tsx`; it uses the statically bundled catalogs, switches language through React state without navigation or reload, preserves client state, updates `<html lang>`, uses `Africa/Addis_Ababa`, detects `navigator.languages` on first run, and persists explicit choices under `bn-lang` plus `NEXT_LOCALE`.
+- The shared `LanguageSwitcher` is wired to the real locale provider on the home page, `/settings`, and `/dev/ui`; theme labels are localized through a web-specific `ThemeToggle` wrapper.
+- A minimal `/settings` page demonstrates localized language and theme controls.
+- `docs/i18n.md` added with catalog conventions, runtime behavior, validation, review workflow, and safety constraints.
+- Unit tests added for catalog alignment/placeholders, checker pass/failure/strict behavior, first-run detection, persistence, `<html lang>` updates, and instant switching without URL changes.
+
 ## Verification results
 
 These commands are currently passing:
@@ -127,6 +143,7 @@ These commands are currently passing:
 - `pnpm test`
 - `pnpm build`
 - `pnpm format:check`
+- `pnpm i18n:check`
 
 The production build completed successfully with Next.js `16.5.0` and Turbopack.
 
@@ -136,7 +153,7 @@ The dev server was started successfully on port `3101`; the home page and develo
 
 - The shadcn monorepo generator was too slow to download on the current network, so the roadmap's fallback path was used: the monorepo structure was created manually.
 - The first app screen is only a neutral foundation placeholder. It is not yet the real disguise interface or survivor-facing product UI.
-- The `en`, `am`, and `om` catalogs currently contain placeholder English text so the i18n package structure can be tested. Real translations are still pending.
+- The `am` and `om` catalogs contain machine-assisted draft translations. They are structurally complete but are not approved content; 98 keys are listed in `packages/i18n/messages/_review.json`, so strict i18n checking intentionally fails until native-speaker review is complete.
 - TypeScript was pinned to `5.9.3` because the current Next.js/typescript-eslint toolchain does not yet accept TypeScript 7 as a peer dependency.
 - ESLint was pinned to `9.39.5` because several required ESLint plugins do not yet accept ESLint 10 as a peer dependency.
 - Prettier was pinned to `3.10.1` instead of the same-day `3.10.2` release to respect release-age safety practices.
@@ -157,7 +174,11 @@ The dev server was started successfully on port `3101`; the home page and develo
 - Remaining Phase 3 sign-off tasks:
   - native-speaker review of the Amharic and Afaan Oromoo sample copy
   - final UI/UX owner review and token lock
-- Phase 4 real `next-intl` integration and translations
+- Phase 4 content completion:
+  - native-speaker review of all `am` and `om` draft translations
+  - removal of reviewed entries from `packages/i18n/messages/_review.json`
+  - `docs/i18n-glossary.md` from Phase 0
+  - final enforcement of the Phase 4 content rules
 - Phase 5 contracts and crypto domain APIs
 - Postgres, Prisma, Docker, and CI setup
 - PWA/service worker setup
@@ -167,10 +188,11 @@ The dev server was started successfully on port `3101`; the home page and develo
 ## Next steps
 
 1. Finish the remaining Phase 3 sign-off tasks listed above before treating tokens as locked.
-2. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
-3. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account.
-4. Confirm team roles and replace the temporary CODEOWNERS fallback.
-5. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
+2. Complete native-speaker review of the Phase 4 `am` and `om` draft translations; `pnpm i18n:check -- --strict` currently fails as intended because drafts remain.
+3. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
+4. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account.
+5. Confirm team roles and replace the temporary CODEOWNERS fallback.
+6. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
 
 ## Notes for collaborators
 

@@ -1,0 +1,9 @@
+{
+  "entries": {
+    "title": "Galmeewwan",
+    "count": "{count, plural, one {# galmee} other {# galmeewwan}}"
+  },
+  "editor": {
+    "saveButton": "Galmee olkaa'i"
+  }
+}

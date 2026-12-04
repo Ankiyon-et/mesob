@@ -1,0 +1,9 @@
+{
+  "entries": {
+    "title": "መዝገቦች",
+    "count": "{count, plural, one {# መዝገብ} other {# መዝገቦች}}"
+  },
+  "editor": {
+    "saveButton": "መዝገብ አስቀምጥ"
+  }
+}

@@ -10,9 +10,12 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "vitest run src/index.test.ts"
+    "check": "tsx scripts/check.ts"
   },
   "devDependencies": {
+    "@types/node": "24.19.4",
+    "next-intl": "4.16.2",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   }

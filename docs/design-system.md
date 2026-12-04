@@ -140,7 +140,7 @@ The primitive set is implemented in `@bruh/ui` in shadcn style. Dialog, sheet, s
 | `ListItem`         | Consistent row layout for entries/resources/settings                       |
 | `StepDots`         | Wizard progress, especially triage                                         |
 | `ConfirmDialog`    | Destructive or consequential confirmation flows                            |
-| `LanguageSwitcher` | Visual language switching shell; real i18n wiring arrives in Phase 4       |
+| `LanguageSwitcher` | Locale selection control wired to the app locale provider in Phase 4       |
 | `ThemeToggle`      | Light/dark/system selection                                                |
 
 ## Do / don't rules

@@ -1,6 +1,23 @@
 {
-  "appName": "Birr Notes",
-  "loading": "Loading",
-  "save": "Save",
-  "cancel": "Cancel"
+  "app": {
+    "name": "Birr Notes",
+    "loading": "Loading",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "copy": "Copy",
+    "copied": "Copied",
+    "call": "Call",
+    "submit": "Submit"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  }
 }

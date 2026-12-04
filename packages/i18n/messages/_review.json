@@ -1,0 +1,494 @@
+{
+  "drafts": [
+    {
+      "locale": "am",
+      "key": "common.app.loading",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.app.language",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.app.theme",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.save",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.cancel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.close",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.back",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.copy",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.copied",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.call",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.submit",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.theme.light",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.theme.dark",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.theme.system",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "disguise.home.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "disguise.home.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "disguise.expense.add",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "disguise.expense.amount",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "disguise.expense.category",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "disguise.expense.note",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "access.lock.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "access.lock.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "access.lock.codeLabel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "exit.quickExit.label",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "exit.quickExit.confirmTitle",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "exit.quickExit.confirmDescription",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "vault.entries.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "vault.entries.count",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "vault.editor.saveButton",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "export.backup.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "export.backup.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "triage.wizard.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "triage.wizard.step",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "triage.wizard.continue",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "allies.list.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "allies.list.empty",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "safetyPlan.plan.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "safetyPlan.plan.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "assistant.chat.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "assistant.chat.inputLabel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "assistant.chat.disclaimer",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "settings.page.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "settings.page.languageLabel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "settings.page.themeLabel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "settings.sample.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "settings.sample.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "partner.portal.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "partner.portal.signIn",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "partner.portal.dashboard",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.app.loading",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.app.language",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.app.theme",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.save",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.cancel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.close",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.back",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.copy",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.copied",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.call",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.submit",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.theme.light",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.theme.dark",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.theme.system",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "disguise.home.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "disguise.home.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "disguise.expense.add",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "disguise.expense.amount",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "disguise.expense.category",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "disguise.expense.note",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "access.lock.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "access.lock.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "access.lock.codeLabel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "exit.quickExit.label",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "exit.quickExit.confirmTitle",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "exit.quickExit.confirmDescription",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "vault.entries.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "vault.entries.count",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "vault.editor.saveButton",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "export.backup.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "export.backup.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "triage.wizard.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "triage.wizard.step",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "triage.wizard.continue",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "allies.list.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "allies.list.empty",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "safetyPlan.plan.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "safetyPlan.plan.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "assistant.chat.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "assistant.chat.inputLabel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "assistant.chat.disclaimer",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "settings.page.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "settings.page.languageLabel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "settings.page.themeLabel",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "settings.sample.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "settings.sample.description",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "partner.portal.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "partner.portal.signIn",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "partner.portal.dashboard",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    }
+  ]
+}

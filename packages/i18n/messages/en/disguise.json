@@ -1,0 +1,12 @@
+{
+  "home": {
+    "title": "Birr Notes foundation",
+    "description": "Simple daily expense notes. Feature modules will be added after the foundation phases are complete."
+  },
+  "expense": {
+    "add": "Add expense",
+    "amount": "Amount",
+    "category": "Category",
+    "note": "Note"
+  }
+}

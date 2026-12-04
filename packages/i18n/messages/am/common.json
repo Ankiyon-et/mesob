@@ -1,6 +1,23 @@
 {
-  "appName": "Birr Notes",
-  "loading": "Loading",
-  "save": "Save",
-  "cancel": "Cancel"
+  "app": {
+    "name": "Birr Notes",
+    "loading": "በመጫን ላይ",
+    "language": "ቋንቋ",
+    "theme": "ገጽታ"
+  },
+  "actions": {
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "close": "ዝጋ",
+    "back": "ተመለስ",
+    "copy": "ቅዳ",
+    "copied": "ተቀድቷል",
+    "call": "ደውል",
+    "submit": "አስገባ"
+  },
+  "theme": {
+    "light": "ብሩህ",
+    "dark": "ጨለማ",
+    "system": "ስርዓት"
+  }
 }

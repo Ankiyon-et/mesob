@@ -1,0 +1,12 @@
+{
+  "home": {
+    "title": "Bu'uura Birr Notes",
+    "description": "Galmeewwan baasii guyyaa salphaa. Feature modules will be added after the foundation phases are complete."
+  },
+  "expense": {
+    "add": "Baasii dabali",
+    "amount": "Hamma",
+    "category": "Ramaddii",
+    "note": "Yaadannoo"
+  }
+}

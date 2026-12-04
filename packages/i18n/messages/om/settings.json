@@ -1,0 +1,11 @@
+{
+  "page": {
+    "title": "Qindaawwan",
+    "languageLabel": "Afaan",
+    "themeLabel": "Agarsiisa"
+  },
+  "sample": {
+    "title": "Agarsiisa afaanii",
+    "description": "These messages come from the shared i18n catalogs."
+  }
+}

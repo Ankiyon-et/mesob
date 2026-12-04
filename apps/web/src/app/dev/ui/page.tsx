@@ -14,7 +14,6 @@ import {
   IconAction,
   Input,
   Label,
-  LanguageSwitcher,
   ListItem,
   PageHeader,
   PinPad,
@@ -32,8 +31,9 @@ import {
   Switch,
   Tabs,
   Textarea,
-  ThemeToggle,
 } from '@bruh/ui';
+import { LanguageSwitcher } from '../../../shared/components/language-switcher';
+import { ThemeToggle } from '../../../shared/components/theme-toggle';
 import { ConfirmDialogDemo } from './confirm-dialog-demo';
 import {
   DialogDemo,
@@ -86,7 +86,7 @@ export default function UiKitchenSinkPage() {
 
         <KitchenSection
           title="Theme and language shells"
-          description="Theme switching is wired now; locale switching is a visual shell until Phase 4."
+          description="Theme and locale switching are wired to the shared providers."
         >
           <div className="flex flex-wrap items-center gap-4">
             <ThemeToggle />

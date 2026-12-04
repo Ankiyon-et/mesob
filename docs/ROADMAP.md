@@ -427,25 +427,25 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 
 ### 4.1 Catalog structure
 
-- [ ] `packages/i18n/messages/{en,am,om}/` with one JSON per namespace: `common.json`, `disguise.json`, `access.json`, `exit.json`, `vault.json`, `export.json`, `triage.json`, `allies.json`, `safetyPlan.json`, `assistant.json`, `settings.json`, `partner.json`.
-- [ ] `packages/i18n/src/index.ts` exports `LOCALES = ['en','am','om'] as const`, `DEFAULT_LOCALE = 'am'`, `LOCALE_LABELS = { en: 'English', am: 'አማርኛ', om: 'Afaan Oromoo' }`, and a `getMessages(locale)` that merges namespaces.
-- [ ] Type-safe keys: generate a `Messages` type from `en` (`typeof import('../messages/en/…')`) and declare it for next-intl (`declare module 'next-intl' { interface AppConfig { Messages: Messages } }`).
-- [ ] Key style: `namespace.section.item` in camelCase, e.g. `vault.editor.saveButton`. ICU for variables/plurals: `"entriesCount": "{count, plural, one {# entry} other {# entries}}"`.
+- [x] `packages/i18n/messages/{en,am,om}/` with one JSON per namespace: `common.json`, `disguise.json`, `access.json`, `exit.json`, `vault.json`, `export.json`, `triage.json`, `allies.json`, `safetyPlan.json`, `assistant.json`, `settings.json`, `partner.json`.
+- [x] `packages/i18n/src/index.ts` exports `LOCALES = ['en','am','om'] as const`, `DEFAULT_LOCALE = 'am'`, `LOCALE_LABELS = { en: 'English', am: 'አማርኛ', om: 'Afaan Oromoo' }`, and a `getMessages(locale)` that merges namespaces.
+- [x] Type-safe keys: generate a `Messages` type from `en` (`typeof import('../messages/en/…')`) and declare it for next-intl (`declare module 'next-intl' { interface AppConfig { Messages: Messages } }`).
+- [x] Key style: `namespace.section.item` in camelCase, e.g. `vault.editor.saveButton`. ICU for variables/plurals: `"entriesCount": "{count, plural, one {# entry} other {# entries}}"`.
 
 ### 4.2 Key-check script (CI-enforced)
 
-- [ ] `packages/i18n/scripts/check.ts`: loads every namespace in every locale, flattens keys, and **fails** if a key is missing/extra in any locale, a value is empty, or ICU placeholders differ between locales. Also prints keys listed in `messages/_review.json` (machine-translated drafts awaiting native review) as warnings; `--strict` makes them errors (used before demo).
-- [ ] `"check": "tsx scripts/check.ts"` in `@bruh/i18n`; root script `pnpm i18n:check`.
+- [x] `packages/i18n/scripts/check.ts`: loads every namespace in every locale, flattens keys, and **fails** if a key is missing/extra in any locale, a value is empty, or ICU placeholders differ between locales. Also prints keys listed in `messages/_review.json` (machine-translated drafts awaiting native review) as warnings; `--strict` makes them errors (used before demo).
+- [x] `"check": "tsx scripts/check.ts"` in `@bruh/i18n`; root script `pnpm i18n:check`.
 
 ### 4.3 Wiring next-intl (no locale in URL)
 
-- [ ] `pnpm --filter web add next-intl`
-- [ ] `apps/web/src/i18n/request.ts` — `getRequestConfig` reads locale from cookie `NEXT_LOCALE` (fallback `DEFAULT_LOCALE`) — used by the **partner portal** and server components.
-- [ ] Add the next-intl plugin in `next.config.ts` (`createNextIntlPlugin('./src/i18n/request.ts')`).
-- [ ] **Survivor app:** `apps/web/src/i18n/LocaleProvider.tsx` (client) — holds `locale` in React state, imports **all three** catalogs statically, renders `<NextIntlClientProvider locale={locale} messages={messages[locale]} timeZone="Africa/Addis_Ababa">`. Changing language = `setLocale()` → instant, no navigation, no reload, vault state preserved.
-- [ ] Persist the choice in `localStorage` under a neutral key (`bn-lang`) and set `document.documentElement.lang` on change (fonts switch via `:lang`).
-- [ ] First run: pick `navigator.languages` match among en/am/om, else `am`.
-- [ ] Wire `LanguageSwitcher` (native names, current one checked) into the kitchen-sink page and the disguise app's settings.
+- [x] `pnpm --filter web add next-intl`
+- [x] `apps/web/src/i18n/request.ts` — `getRequestConfig` reads locale from cookie `NEXT_LOCALE` (fallback `DEFAULT_LOCALE`) — used by the **partner portal** and server components.
+- [x] Add the next-intl plugin in `next.config.ts` (`createNextIntlPlugin('./src/i18n/request.ts')`).
+- [x] **Survivor app:** `apps/web/src/i18n/LocaleProvider.tsx` (client) — holds `locale` in React state, imports **all three** catalogs statically, renders `<NextIntlClientProvider locale={locale} messages={messages[locale]} timeZone="Africa/Addis_Ababa">`. Changing language = `setLocale()` → instant, no navigation, no reload, vault state preserved.
+- [x] Persist the choice in `localStorage` under a neutral key (`bn-lang`) and set `document.documentElement.lang` on change (fonts switch via `:lang`).
+- [x] First run: pick `navigator.languages` match among en/am/om, else `am`.
+- [x] Wire `LanguageSwitcher` (native names, current one checked) into the kitchen-sink page and the disguise app's settings.
 
 ### 4.4 Content rules
 

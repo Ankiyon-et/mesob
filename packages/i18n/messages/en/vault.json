@@ -1,0 +1,9 @@
+{
+  "entries": {
+    "title": "Entries",
+    "count": "{count, plural, one {# entry} other {# entries}}"
+  },
+  "editor": {
+    "saveButton": "Save entry"
+  }
+}

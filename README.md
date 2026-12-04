@@ -13,6 +13,8 @@ An offline-first, privacy-preserving progressive web app prototype for secure pe
 - [Contributing guide](CONTRIBUTING.md) — branching, review, privacy, UI, and i18n rules.
 - [Architecture decisions](docs/adr/) — decision register and ADR stubs.
 - [GitHub setup checklist](docs/github-setup.md) — repository settings, labels, and project-board setup.
+- [Design system](docs/design-system.md) — tokens, themes, fonts, components, and UI rules.
+- [Internationalization](docs/i18n.md) — catalogs, locale runtime behavior, validation, and translation review.
 
 ## Prerequisites
 
@@ -73,7 +75,7 @@ pnpm db:seed
 | `pnpm test`         | Run Vitest unit tests                                                |
 | `pnpm format`       | Format the repository with Prettier                                  |
 | `pnpm format:check` | Check Prettier formatting                                            |
-| `pnpm i18n:check`   | Run the current i18n package validation test                         |
+| `pnpm i18n:check`   | Validate locale catalog keys, empty values, and ICU placeholders     |
 | `pnpm e2e`          | Run Playwright end-to-end tests (requires browser binaries)          |
 | `pnpm db:migrate`   | Planned database migration command; unavailable until Phase 5        |
 | `pnpm db:seed`      | Planned database seed command; unavailable until Phase 5             |
@@ -88,7 +90,7 @@ packages/config/      Shared TypeScript configuration
 packages/contracts/   Shared zod contracts and inferred types
 packages/crypto/      Web Crypto helper package
 packages/db/          Placeholder for Prisma schema, migrations, and seeds
-packages/i18n/        Message catalogs and future i18n validation
+packages/i18n/        Message catalogs, type-safe exports, and i18n validation
 packages/ui/          Shared design-system package
 services/ai/          Placeholder for the optional FastAPI assistant service
 data/resources/       Verified support-resource source data

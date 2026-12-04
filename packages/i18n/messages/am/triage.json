@@ -1,0 +1,7 @@
+{
+  "wizard": {
+    "title": "የድጋፍ አማራጮች",
+    "step": "ደረጃ {current} ከ{total}",
+    "continue": "ቀጥል"
+  }
+}

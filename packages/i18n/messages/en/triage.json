@@ -1,0 +1,7 @@
+{
+  "wizard": {
+    "title": "Support options",
+    "step": "Step {current} of {total}",
+    "continue": "Continue"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "page": {
+    "title": "Settings",
+    "languageLabel": "Language",
+    "themeLabel": "Theme"
+  },
+  "sample": {
+    "title": "Language preview",
+    "description": "These messages come from the shared i18n catalogs."
+  }
+}
