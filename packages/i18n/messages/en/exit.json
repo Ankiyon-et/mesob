@@ -3,5 +3,9 @@
     "label": "Exit",
     "confirmTitle": "Leave this page?",
     "confirmDescription": "You will be taken to another website."
+  },
+  "placeholder": {
+    "title": "Quick exit",
+    "description": "Quick exit settings will be built here."
   }
 }

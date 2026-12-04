@@ -3,5 +3,9 @@
     "title": "የድጋፍ አማራጮች",
     "step": "ደረጃ {current} ከ{total}",
     "continue": "ቀጥል"
+  },
+  "placeholder": {
+    "title": "ድጋፍ",
+    "description": "የድጋፍ ምርመራ መምሪያ መሰረት ዝግጁ ነው።"
   }
 }

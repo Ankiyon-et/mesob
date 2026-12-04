@@ -2,5 +2,9 @@
   "backup": {
     "title": "Kuusaa",
     "description": "Save a copy of your information."
+  },
+  "placeholder": {
+    "title": "Baasii",
+    "description": "Meeshaaleen kuusaa dhahaa fi baasii dubbisuu danda’amu asitti ijaarameera."
   }
 }

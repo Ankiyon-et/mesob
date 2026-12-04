@@ -2,5 +2,9 @@
   "list": {
     "title": "Trusted people",
     "empty": "No trusted people added yet."
+  },
+  "placeholder": {
+    "title": "Trusted contacts",
+    "description": "Trusted-contact preparation tools will be built here."
   }
 }

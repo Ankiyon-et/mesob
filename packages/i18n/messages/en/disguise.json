@@ -8,5 +8,18 @@
     "amount": "Amount",
     "category": "Category",
     "note": "Note"
+  },
+  "title": "Birr Notes",
+  "summary": {
+    "today": "Today",
+    "month": "This month"
+  },
+  "addEntry": "Add expense",
+  "recent": {
+    "title": "Recent expenses",
+    "empty": "No expenses yet."
+  },
+  "settings": {
+    "title": "Settings"
   }
 }

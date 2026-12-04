@@ -1,4 +1,6 @@
+import path from 'node:path';
 import js from '@eslint/js';
+import boundaries from 'eslint-plugin-boundaries';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -73,6 +75,88 @@ export default defineConfig([
             {
               name: '@prisma/client',
               message: 'Database access is restricted to API routes and partner/server code.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  {
+    files: ['apps/web/src/**/*.{ts,tsx}', 'packages/**/*.{ts,tsx}'],
+    plugins: {
+      boundaries,
+    },
+    settings: {
+      'boundaries/root-path': import.meta.dirname,
+      'boundaries/elements': [
+        { type: 'app', pattern: 'apps/web/src/app' },
+        { type: 'module', pattern: 'apps/web/src/modules/*', capture: ['moduleName'] },
+        { type: 'shared', pattern: 'apps/web/src/shared' },
+        { type: 'package', pattern: 'packages/*', capture: ['packageName'] },
+      ],
+      'boundaries/files': [{ pattern: 'apps/web/src/modules/*/index.ts', category: 'public-api' }],
+      'import/resolver': {
+        typescript: {
+          project: [
+            path.join(import.meta.dirname, 'apps/web/tsconfig.json'),
+            path.join(import.meta.dirname, 'packages/*/tsconfig.json'),
+          ],
+        },
+        node: { extensions: ['.js', '.jsx', '.ts', '.tsx', '.mts', '.cts'] },
+      },
+    },
+    rules: {
+      'boundaries/dependencies': [
+        'error',
+        {
+          default: 'allow',
+          policies: [
+            {
+              from: { element: { type: 'shared' } },
+              disallow: { to: { element: { type: 'module' } } },
+            },
+            {
+              from: { element: { type: 'package' } },
+              disallow: { to: { element: { type: 'app' } } },
+            },
+            {
+              from: { element: { type: 'module' } },
+              disallow: {
+                to: { element: { type: 'module' } },
+              },
+              message: 'Modules may import other modules only through their public index.ts API.',
+            },
+            {
+              from: { element: { type: 'module' } },
+              allow: {
+                to: {
+                  element: { type: 'module' },
+                  file: { categories: 'public-api' },
+                },
+              },
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [
+      'apps/web/src/modules/{access,vault,export,triage,assistant,allies,safety-plan,referral}/**/*.{ts,tsx}',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'next/link',
+              message: 'Survivor modules must navigate through app state, never URLs.',
+            },
+            {
+              name: 'next/navigation',
+              message: 'Survivor modules must navigate through app state, never URLs.',
             },
           ],
         },

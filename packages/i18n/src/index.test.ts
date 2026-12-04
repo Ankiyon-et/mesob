@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, getMessages, isLocale, LOCALE_LABELS, LOCALES, messages } from './index';
+import { DEFAULT_LOCALE, getShellMessages, isLocale, LOCALE_LABELS, LOCALES } from './index';
+import { privateMessages as messages } from './private-messages';
 
 function leafKeys(value: unknown, prefix = ''): string[] {
   if (typeof value === 'string') return [prefix];
@@ -111,8 +112,8 @@ describe('@bruh/i18n', () => {
     }
   });
 
-  it('returns the complete catalog for a locale', () => {
-    expect(getMessages('am')).toBe(messages.am);
-    expect(getMessages(DEFAULT_LOCALE).common.app.name).toBe('Birr Notes');
+  it('returns only neutral shell catalogs for the initial locale', () => {
+    expect(Object.keys(getShellMessages('am')).sort()).toEqual(['common', 'disguise', 'settings']);
+    expect(getShellMessages(DEFAULT_LOCALE).common.app.name).toBe('Birr Notes');
   });
 });

@@ -2,5 +2,9 @@
   "plan": {
     "title": "Safety plan",
     "description": "Write down steps that help you stay safer."
+  },
+  "placeholder": {
+    "title": "Safety plan",
+    "description": "The safety planning foundation is ready."
   }
 }

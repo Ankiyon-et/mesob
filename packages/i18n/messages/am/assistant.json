@@ -3,5 +3,9 @@
     "title": "ረዳት",
     "inputLabel": "ጥያቄ ይጠይቁ",
     "disclaimer": "መረጃ ብቻ። ለእርዳታ የታመነ አገልግሎት ማግኘት ይቻላል።"
+  },
+  "placeholder": {
+    "title": "ረዳት",
+    "description": "የረዳት መሰረት ዝግጁ ነው።"
   }
 }

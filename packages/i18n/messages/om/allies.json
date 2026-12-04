@@ -2,5 +2,9 @@
   "list": {
     "title": "Namoota amanamoo",
     "empty": "Namoonni amanamoo hin dabalamne."
+  },
+  "placeholder": {
+    "title": "Quunnamtoota amanamoo",
+    "description": "Meeshaaleen qopheessuu quunnamtoota amanamoo asitti ijaarameera."
   }
 }

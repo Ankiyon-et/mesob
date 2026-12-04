@@ -3,5 +3,9 @@
     "label": "Ba'i",
     "confirmTitle": "Fuula kana ba'uu?",
     "confirmDescription": "Gara websaayitii biraa si geessaa."
+  },
+  "placeholder": {
+    "title": "Ariifataan ba'uu",
+    "description": "Qindaa'inni ariifataan ba'uu asirratti ijaarama."
   }
 }

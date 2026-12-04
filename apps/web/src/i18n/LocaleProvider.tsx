@@ -2,7 +2,7 @@
 
 import {
   DEFAULT_LOCALE,
-  getMessages,
+  getShellMessages,
   isLocale,
   LOCALE_COOKIE,
   LOCALE_STORAGE_KEY,
@@ -81,7 +81,7 @@ export function LocaleProvider({
     <LocalePreferenceContext.Provider value={value}>
       <NextIntlClientProvider
         locale={locale}
-        messages={getMessages(locale)}
+        messages={getShellMessages(locale)}
         timeZone="Africa/Addis_Ababa"
       >
         {children}

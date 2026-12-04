@@ -3,5 +3,10 @@
     "title": "Bani",
     "description": "Koodii kee galchi itti fufuuf.",
     "codeLabel": "Koodii"
+  },
+  "setup": {
+    "title": "Koodii seensaa kee uumi",
+    "description": "Koodii dhugaa fi koodii hatattamaa adda ta'e filadhu. Fuula bu'uuraa kun ammamuu hin kuusu.",
+    "codeStatus": "Lakkoofsa koodii galchan"
   }
 }

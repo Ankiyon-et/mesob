@@ -684,9 +684,9 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 
 ### 8.1 Single-route survivor app (state machine, no sensitive URLs)
 
-- [ ] `pnpm --filter web add zustand dexie`
-- [ ] `apps/web/src/app/page.tsx` renders `<SurvivorApp />` (client component) — the **only** survivor route.
-- [ ] `apps/web/src/shared/app-state/store.ts` (zustand, **no persist**):
+- [x] `pnpm --filter web add zustand dexie`
+- [x] `apps/web/src/app/page.tsx` renders `<SurvivorApp />` (client component) — the **only** survivor route.
+- [x] `apps/web/src/shared/app-state/store.ts` (zustand, **no persist**):
   ```ts
   type Mode = 'disguise' | 'setup' | 'vault' | 'decoy';
   type Screen =
@@ -701,14 +701,14 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
     | 'settings';
   // state: mode, screen, screenParams; actions: unlock(), lock(), goTo(screen, params), wipe()
   ```
-- [ ] Navigation inside the vault = `goTo()` state changes only. **Never** `router.push`, `<Link>`, or `history.pushState` in survivor modules (add an ESLint `no-restricted-imports` rule for `next/link` and `next/navigation` under `modules/{access,vault,export,triage,assistant,allies,safety-plan,referral}`).
-- [ ] Vault screens are loaded with `next/dynamic(() => import(...), { ssr: false })` so their code/strings are **not in the initial HTML** (SPEC FR-01).
-- [ ] `SurvivorApp` renders: `mode === 'disguise'` → `<DisguiseApp/>`; `'setup'` → `<PinSetup/>`; `'vault' | 'decoy'` → `<VaultShell/>` (header with Quick Exit, bottom icon nav, current screen).
-- [ ] Session keys live in a **module-scoped variable** inside `modules/access/lib/session.ts` (not in React state, not in zustand), with `getDek()`, `setDek()`, `clearDek()`.
+- [x] Navigation inside the vault = `goTo()` state changes only. **Never** `router.push`, `<Link>`, or `history.pushState` in survivor modules (add an ESLint `no-restricted-imports` rule for `next/link` and `next/navigation` under `modules/{access,vault,export,triage,assistant,allies,safety-plan,referral}`).
+- [x] Vault screens are loaded with `next/dynamic(() => import(...), { ssr: false })` so their code/strings are **not in the initial HTML** (SPEC FR-01).
+- [x] `SurvivorApp` renders: `mode === 'disguise'` → `<DisguiseApp/>`; `'setup'` → `<PinSetup/>`; `'vault' | 'decoy'` → `<VaultShell/>` (header with Quick Exit, bottom icon nav, current screen).
+- [x] Session keys live in a **module-scoped variable** inside `modules/access/lib/session.ts` (not in React state, not in zustand), with `getDek()`, `setDek()`, `clearDek()`.
 
 ### 8.2 IndexedDB (Dexie) schema with neutral names
 
-- [ ] `apps/web/src/shared/storage/db.ts`:
+- [x] `apps/web/src/shared/storage/db.ts`:
   ```ts
   export const db = new Dexie('birr-notes'); // neutral DB name
   db.version(1).stores({
@@ -718,24 +718,24 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
     files: 'id', // encrypted media blobs { id, iv, data: ArrayBuffer }
   });
   ```
-- [ ] Request persistent storage after vault setup: `navigator.storage.persist?.()` (reduces risk of the browser evicting data).
-- [ ] **Privacy note:** this schema indexes plaintext metadata (`kind`, `createdAt`, `prevId`) outside the encrypted payload. It does not expose entry content, but it can expose record count, timing, type, and ordering to a forensic observer. Record this as accepted residual risk in the threat model. If stronger secrecy is required, store opaque envelopes and decrypt/sort them in memory instead of indexing sensitive metadata.
+- [x] Request persistent storage after vault setup: `navigator.storage.persist?.()` (reduces risk of the browser evicting data).
+- [x] **Privacy note:** this schema indexes plaintext metadata (`kind`, `createdAt`, `prevId`) outside the encrypted payload. It does not expose entry content, but it can expose record count, timing, type, and ordering to a forensic observer. Record this as accepted residual risk in the threat model. If stronger secrecy is required, store opaque envelopes and decrypt/sort them in memory instead of indexing sensitive metadata.
 
 ### 8.3 Service worker & manifest (Serwist)
 
-- [ ] `pnpm --filter web add @serwist/next && pnpm --filter web add -D serwist` — follow Serwist's Next.js guide. _(If your Next.js version builds with Turbopack by default, either use `@serwist/turbopack` or build with `next build --webpack`; decide once and document in ADR-009.)_
-- [ ] `apps/web/src/app/sw.ts`: precache the build manifest (app shell, JS chunks incl. lazy vault chunks, fonts, `/data/resources.json`, icons); runtime caching:
+- [x] `pnpm --filter web add @serwist/next && pnpm --filter web add -D serwist` — follow Serwist's Next.js guide. _(If your Next.js version builds with Turbopack by default, either use `@serwist/turbopack` or build with `next build --webpack`; decide once and document in ADR-009.)_
+- [x] `apps/web/src/app/sw.ts`: precache the build manifest (app shell, JS chunks incl. lazy vault chunks, fonts, `/data/resources.json`, icons); runtime caching:
   - `/api/resources` → StaleWhileRevalidate
   - `/api/assist`, `/api/transcribe`, `/api/referrals`, `/api/partner/*`, `/partner/*` → **NetworkOnly** (never cached)
   - navigation fallback → cached `/`
-- [ ] Disable the SW in `next dev`; test it with `pnpm build && pnpm start` (or the Docker `full` profile).
-- [ ] `apps/web/src/app/manifest.ts`: `name: 'Birr Notes'`, `short_name: 'Birr Notes'`, `description` neutral (e.g., "Simple daily expense notes"), `start_url: '/'`, `scope: '/'`, `display: 'standalone'`, `background_color`/`theme_color` from tokens, `icons` 192/512 + maskable — **neutral wallet/coin icon**.
-- [ ] `layout.tsx` metadata: neutral `title`, `description`, `applicationName`, `appleWebApp` title, icons; `robots: { index: false }`.
-- [ ] Add an "Install app" hint inside the disguise settings (uses `beforeinstallprompt` on Android; iOS shows "Share → Add to Home Screen" instructions).
+- [x] Disable the SW in `next dev`; test it with `pnpm build && pnpm start` (or the Docker `full` profile).
+- [x] `apps/web/src/app/manifest.ts`: `name: 'Birr Notes'`, `short_name: 'Birr Notes'`, `description` neutral (e.g., "Simple daily expense notes"), `start_url: '/'`, `scope: '/'`, `display: 'standalone'`, `background_color`/`theme_color` from tokens, `icons` 192/512 + maskable — **neutral wallet/coin icon**.
+- [x] `layout.tsx` metadata: neutral `title`, `description`, `applicationName`, `appleWebApp` title, icons; `robots: { index: false }`.
+- [x] Add an "Install app" hint inside the disguise settings (uses `beforeinstallprompt` on Android; iOS shows "Share → Add to Home Screen" instructions).
 
 ### 8.4 Security headers (`next.config.ts` → `headers()`)
 
-- [ ] For all routes:
+- [x] For all routes:
   ```ts
   const csp = [
     "default-src 'self'",
@@ -755,11 +755,11 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
   // Permissions-Policy: camera=(self), microphone=(self), geolocation=(), interest-cohort=()
   ```
   _(Nonce-based CSP requires dynamic rendering; `'unsafe-inline'` with zero third-party origins is the pragmatic hackathon choice — note it in ADR.)_
-- [ ] Verify in DevTools: no CSP violations on every screen.
+- [x] Verify in DevTools: no CSP violations on every screen.
 
 ### 8.5 Module skeletons & boundaries
 
-- [ ] Create every module folder from SPEC §6.3 with:
+- [x] Create every module folder from SPEC §6.3 with:
   ```
   modules/<name>/
     components/      # React components (UI only, compose @bruh/ui)
@@ -769,14 +769,14 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
     index.ts         # PUBLIC API — the only file other modules may import
     README.md        # owner, purpose, public API, i18n namespace
   ```
-- [ ] Each `index.ts` exports a placeholder screen component so `SurvivorApp` compiles end-to-end before feature implementation begins.
-- [ ] Configure `eslint-plugin-boundaries`: element types `app`, `module`, `shared`, `package`; rules: `module → module` only via `index.ts`; `shared → module` forbidden; `package → app` forbidden.
-- [ ] Shared utilities (`shared/lib`): `cn`, `useIdleTimer(ms, onIdle)`, `useVisibilityChange(onHidden)`, `formatDate(locale)`, `download(blob, filename)`.
+- [x] Each `index.ts` exports a placeholder screen component so `SurvivorApp` compiles end-to-end before feature implementation begins.
+- [x] Configure `eslint-plugin-boundaries`: element types `app`, `module`, `shared`, `package`; rules: `module → module` only via `index.ts`; `shared → module` forbidden; `package → app` forbidden.
+- [x] Shared utilities (`shared/lib`): `cn`, `useIdleTimer(ms, onIdle)`, `useVisibilityChange(onHidden)`, `formatDate(locale)`, `download(blob, filename)`.
 
 ### 8.6 Foundation gate (everyone verifies on their own machine)
 
-- [ ] Fresh clone → install → `pnpm dev` works. If the backend track is enabled, also verify `docker compose up -d db` → migrate → seed.
-- [ ] Kitchen-sink page OK in light/dark × en/am/om.
+- [x] Fresh clone → install → `pnpm dev` works. If the backend track is enabled, also verify `docker compose up -d db` → migrate → seed.
+- [x] Kitchen-sink page OK in light/dark × en/am/om.
 - [ ] Production build is installable on a phone over HTTPS and opens offline (airplane mode) to the disguise placeholder.
 - [ ] CI green; branch protection on; board populated; everyone knows their module folder.
 

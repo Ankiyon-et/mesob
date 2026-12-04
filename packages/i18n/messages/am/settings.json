@@ -7,5 +7,14 @@
   "sample": {
     "title": "የቋንቋ ቅድመ-እይታ",
     "description": "እነዚህ መልእክቶች ከጋራ የቋንቋ መዝገቦች ይመነጫሉ።"
+  },
+  "language": "ቋንቋ",
+  "theme": "ገጽታ",
+  "install": {
+    "title": "መተግበሪያውን ጫን",
+    "description": "ብር ማስታወሻዎችን ለፈጣን መዳሰሻ በመነሻ ማያ ገጽዎ ላይ ይጨምሩ።",
+    "button": "ጫን",
+    "ios": "በiPhone ወይም iPad ላይ Share ከፍተው Add to Home Screen ይምረጡ።",
+    "unavailable": "ይህን መተግበሪያ በመነሻ ማያ ገጽዎ ላይ ለመጨመር የማሰሻዎን ምናሌ ይጠቀሙ።"
   }
 }

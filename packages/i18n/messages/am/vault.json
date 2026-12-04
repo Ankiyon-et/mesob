@@ -1,9 +1,27 @@
 {
   "entries": {
     "title": "መዝገቦች",
-    "count": "{count, plural, one {# መዝገብ} other {# መዝገቦች}}"
+    "count": "{count, plural, one {# መዝገብ} other {# መዝገቦች}}",
+    "empty": "እስካሁን ምዝገባ የለም።"
   },
   "editor": {
-    "saveButton": "መዝገብ አስቀምጥ"
+    "saveButton": "መዝገብ አስቀምጥ",
+    "title": "አርታዒ"
+  },
+  "title": "የግል ቦታ",
+  "nav": {
+    "label": "የግል ዳስስ",
+    "home": "መነሻ",
+    "entries": "ምዝገባዎች",
+    "triage": "ድጋፍ",
+    "assistant": "ረዳት",
+    "settings": "ቅንብሮች"
+  },
+  "home": {
+    "emptyTitle": "እስካሁን ከዚህ ምንም የለም",
+    "emptyDescription": "የተቀመጡ ነገሮችዎ የvault ባህሪዎች ከተገነቡ በኋላ እዚህ ይታያሉ።"
+  },
+  "placeholder": {
+    "description": "የዚህ ማያ ገጽ መሰረት ዝግጁ ነው። የተመሰጠረ ማከማቻ ባህሪ በኋለኛ ደረጃ ይተገበራል።"
   }
 }

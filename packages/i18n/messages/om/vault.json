@@ -1,9 +1,27 @@
 {
   "entries": {
     "title": "Galmeewwan",
-    "count": "{count, plural, one {# galmee} other {# galmeewwan}}"
+    "count": "{count, plural, one {# galmee} other {# galmeewwan}}",
+    "empty": "Galmeen ammamuu hin jiru."
   },
   "editor": {
-    "saveButton": "Galmee olkaa'i"
+    "saveButton": "Galmee olkaa'i",
+    "title": "Gulaala"
+  },
+  "title": "Bakka dhuunfaa",
+  "nav": {
+    "label": "Qajeelfama dhuunfaa",
+    "home": "Fuula duraa",
+    "entries": "Galmeewwan",
+    "triage": "Deeggarsa",
+    "assistant": "Gargaaraa",
+    "settings": "Qindaa'ina"
+  },
+  "home": {
+    "emptyTitle": "Ammamuu wanti hin jiru",
+    "emptyDescription": "Wantoonni kuufaman tajaajiloonni vault ijaaramanii booda asitti mul'atu."
+  },
+  "placeholder": {
+    "description": "Bu'uuri fuula kanaa qophaa'eera. Kuusaan icciitii hidden phase itti aanu irratti hojjatama."
   }
 }

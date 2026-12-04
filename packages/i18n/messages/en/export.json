@@ -2,5 +2,9 @@
   "backup": {
     "title": "Backup",
     "description": "Save a copy of your information."
+  },
+  "placeholder": {
+    "title": "Export",
+    "description": "Encrypted backup and readable export controls will be built here."
   }
 }

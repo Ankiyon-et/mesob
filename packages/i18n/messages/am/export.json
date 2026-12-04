@@ -2,5 +2,9 @@
   "backup": {
     "title": "ምትክ",
     "description": "የመረጃዎን ቅጂ ያስቀምጡ።"
+  },
+  "placeholder": {
+    "title": "ማውጣት",
+    "description": "የተመሰጠረ ምትክ እና ሊነበብ የሚችል የማውጫ መቆጣጠሪያዎች እዚህ ይገነባሉ።"
   }
 }

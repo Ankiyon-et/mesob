@@ -8,5 +8,18 @@
     "amount": "መጠን",
     "category": "ምድብ",
     "note": "ማስታወሻ"
+  },
+  "title": "ብር ማስታወሻዎች",
+  "summary": {
+    "today": "ዛሬ",
+    "month": "ዚህ ወር"
+  },
+  "addEntry": "ወጪ ጨምር",
+  "recent": {
+    "title": "የቅርብ ጊዜ ወጪዎች",
+    "empty": "እስካሁን ወጪ የለም።"
+  },
+  "settings": {
+    "title": "ቅንብሮች"
   }
 }

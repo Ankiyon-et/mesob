@@ -8,5 +8,18 @@
     "amount": "Hamma",
     "category": "Ramaddii",
     "note": "Yaadannoo"
+  },
+  "title": "Sakaffii Maallaqa",
+  "summary": {
+    "today": "Har'a",
+    "month": "Ji'a kana"
+  },
+  "addEntry": "Baasii dabaluu",
+  "recent": {
+    "title": "Baasii dhiyoo",
+    "empty": "Baasiin ammamuu hin jiru."
+  },
+  "settings": {
+    "title": "Qindaa'ina"
   }
 }

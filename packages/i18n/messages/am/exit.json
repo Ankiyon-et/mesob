@@ -3,5 +3,9 @@
     "label": "ውጣ",
     "confirmTitle": "ከዚህ ገጽ ይውጡ?",
     "confirmDescription": "ወደ ሌላ ድረ-ገጽ ይወሰዳሉ።"
+  },
+  "placeholder": {
+    "title": "ፈጣን መውጫ",
+    "description": "የፈጣን መውጫ ቅንብሮች እዚህ ይገነባሉ።"
   }
 }

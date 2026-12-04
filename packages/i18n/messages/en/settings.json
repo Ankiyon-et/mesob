@@ -7,5 +7,14 @@
   "sample": {
     "title": "Language preview",
     "description": "These messages come from the shared i18n catalogs."
+  },
+  "language": "Language",
+  "theme": "Theme",
+  "install": {
+    "title": "Install app",
+    "description": "Add Birr Notes to your home screen for quicker access.",
+    "button": "Install",
+    "ios": "On iPhone or iPad, open Share and choose Add to Home Screen.",
+    "unavailable": "Use your browser menu to add this app to your home screen."
   }
 }

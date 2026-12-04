@@ -7,5 +7,14 @@
   "sample": {
     "title": "Agarsiisa afaanii",
     "description": "These messages come from the shared i18n catalogs."
+  },
+  "language": "Afaan",
+  "theme": "Bifa",
+  "install": {
+    "title": "App kana fe'i",
+    "description": "Birr Notes gara fuula mana kee dabaluun ariifataan seenuu dandeessu.",
+    "button": "Fe'i",
+    "ios": "iPhone ykn iPad irratti Share banii Add to Home Screen filadhu.",
+    "unavailable": "App kana fuula mana kee irratti dabaluuf menu browser kee fayyadami."
   }
 }

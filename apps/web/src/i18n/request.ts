@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, getMessages, isLocale, LOCALE_COOKIE } from '@bruh/i18n';
+import { DEFAULT_LOCALE, getShellMessages, isLocale, LOCALE_COOKIE } from '@bruh/i18n';
 import { cookies } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
 
@@ -14,6 +14,6 @@ export default getRequestConfig(async ({ locale: requestedLocale }) => {
 
   return {
     locale: resolvedLocale,
-    messages: getMessages(resolvedLocale),
+    messages: getShellMessages(resolvedLocale),
   };
 });

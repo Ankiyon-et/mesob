@@ -3,5 +3,10 @@
     "title": "Unlock",
     "description": "Enter your code to continue.",
     "codeLabel": "Code"
+  },
+  "setup": {
+    "title": "Create your access codes",
+    "description": "Choose a real code and a separate emergency code. This foundation screen does not save them yet.",
+    "codeStatus": "Entered code digits"
   }
 }

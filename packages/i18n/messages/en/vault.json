@@ -1,9 +1,27 @@
 {
   "entries": {
     "title": "Entries",
-    "count": "{count, plural, one {# entry} other {# entries}}"
+    "count": "{count, plural, one {# entry} other {# entries}}",
+    "empty": "No entries yet."
   },
   "editor": {
-    "saveButton": "Save entry"
+    "saveButton": "Save entry",
+    "title": "Editor"
+  },
+  "title": "Private space",
+  "nav": {
+    "label": "Private navigation",
+    "home": "Home",
+    "entries": "Entries",
+    "triage": "Support",
+    "assistant": "Assistant",
+    "settings": "Settings"
+  },
+  "home": {
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "Your saved items will appear here after the vault features are built."
+  },
+  "placeholder": {
+    "description": "This screen foundation is ready. Encrypted storage behavior is implemented in a later phase."
   }
 }

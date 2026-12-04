@@ -25,6 +25,10 @@ Last updated: 2026-12-04
 - Phase 7 — CI pipeline: **in progress**
   - GitHub Actions workflow for web, AI, and Docker validation: **implemented locally**
   - Required-check branch protection and first live GitHub Actions run: **pending GitHub execution/administrator setup**
+- Phase 8 — PWA shell, app architecture, security headers, module skeletons: **in progress**
+  - Single-route survivor state machine, Dexie schema, Serwist service worker/manifest, security headers, module skeletons, and ESLint boundaries: **complete locally**
+  - Phone install + airplane-mode verification over HTTPS: **pending hardware verification**
+  - Live CI run/branch protection/board population: **pending GitHub execution/administrator setup**
 
 ## Deferred Phase 2 follow-ups
 
@@ -155,6 +159,25 @@ These items are intentionally deferred and are not blocking Phase 3, but they mu
 - Example resource and knowledge YAML files added; `pnpm db:snapshot` writes `apps/web/public/data/resources.json`.
 - Database verification succeeded on PostgreSQL 17: 5 migrations applied, 1 resource seeded, 3 resource translations inserted, and 1 knowledge snippet inserted. Resource service lists and audit timestamps are persisted.
 
+### Phase 8 PWA shell, app architecture, security headers, and module skeletons
+
+- `zustand` and `dexie` added to the web app; `apps/web/src/app/page.tsx` now renders `<SurvivorApp />` as the single survivor route.
+- Zustand app-state store (no persistence) in `apps/web/src/shared/app-state/store.ts` with `mode`, `screen`, `screenParams`, `unlock()`, `lock()`, `goTo()`, `wipe()`, and unit tests.
+- Vault navigation is app-state only: `no-restricted-imports` blocks `next/link` and `next/navigation` inside survivor modules, and vault/setup screens load through `next/dynamic` with `ssr: false` so their code and strings are not in the initial HTML (SPEC FR-01).
+- Session keys live in the module-scoped variable in `apps/web/src/modules/access/lib/session.ts` (`getDek`/`setDek`/`clearDek`), outside React state.
+- Dexie database `birr-notes` in `apps/web/src/shared/storage/db.ts` with neutral tables `expenses`, `settings`, `records`, `files`; `requestPersistentStorage()` is invoked from the PIN setup flow; unit tests cover the schema with `fake-indexeddb`.
+- Serwist service worker via `@serwist/turbopack` (decision recorded in ADR-009): `apps/web/src/app/sw.ts` precaches the app shell, chunks, fonts, icons, `/`, and `/data/resources.json` (31 entries verified in the build); `/api/assist`, `/api/transcribe`, `/api/referrals`, `/api/partner`, and `/partner` are `NetworkOnly`; `/api/resources` uses `StaleWhileRevalidate`; navigations fall back to the cached `/`. The service worker is disabled in `next dev`.
+- Neutral PWA manifest (`Birr Notes`, "Simple daily expense notes") with 192/512/maskable icons and neutral layout metadata including `robots: noindex`.
+- Security headers on all routes in `next.config.ts`: self-only CSP (pragmatic `'unsafe-inline'` documented in ADR-012), `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`, restrictive `Permissions-Policy`.
+- "Install app" hint in the disguise settings using `beforeinstallprompt`, with iOS instructions fallback.
+- Module skeletons for `access`, `vault`, `export`, `triage`, `assistant`, `allies`, `safety-plan`, `referral`, `disguise`, `exit`, `settings` with `components/hooks/lib/store` folders, public `index.ts` APIs, placeholder screens, and READMEs.
+- `eslint-plugin-boundaries` configured with `app`/`module`/`shared`/`package` element types: module-to-module imports are allowed only through public `index.ts` APIs, shared-to-module and package-to-app imports are forbidden. Enforcement verified with deliberate-violation probes.
+- Shared utilities in `apps/web/src/shared/lib`: `cn`, `useIdleTimer`, `useVisibilityChange`, `formatDate`, `download`.
+- i18n catalogs split into shell messages (`common`, `disguise`, `settings` — statically bundled) and private messages (all sensitive namespaces — loaded only inside the vault shell through a dynamic chunk), so no sensitive wording ships in the initial HTML/JS.
+- Verified in Microsoft Edge against the production server: zero console errors, zero CSP violations, service worker registers, hidden setup gesture reaches the PIN setup screen, offline reload in airplane-mode simulation renders the disguise, and `/data/resources.json` loads offline.
+- Fixed a disguise-attack-surface issue: the hidden setup trigger previously had a screen-reader `aria-label` revealing the gesture; it now announces only the innocuous visible title.
+- The `/settings` route was removed; settings are a vault/decoy screen inside the single-route survivor app.
+
 ## Verification results
 
 These commands are currently passing:
@@ -210,20 +233,21 @@ The dev server was started successfully on port `3101`; the home page and develo
   - final enforcement of the Phase 4 content rules
 - Low-end Android crypto performance spike and ADR measurement record
 - Full AI retrieval/transcription service implementation
-- PWA/service worker setup
-- Module skeletons for survivor features
+- Phone install of the production build over HTTPS and airplane-mode verification on a real device
 - Phase 9 feature modules
 
 ## Next steps
 
-1. Finish the remaining Phase 3 sign-off tasks listed above before treating tokens as locked.
-2. Run the low-end Android crypto performance spike and record measurements in an ADR.
-3. Complete native-speaker review of the Phase 4 `am` and `om` draft translations; `pnpm i18n:check -- --strict` currently fails as intended because drafts remain.
-4. Re-run `docker compose --profile full up --build` on a machine where host port `3000` is free to verify the exact documented host binding.
-5. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
-6. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account, including the required CI check.
-7. Confirm team roles and replace the temporary CODEOWNERS fallback.
-8. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
+1. Begin Phase 9 feature modules in roadmap lane order (9.2 Access, 9.4 Vault, 9.5 Export first in lane R1).
+2. Install the production build on an Android phone over HTTPS and verify airplane-mode offline launch on real hardware.
+3. Finish the remaining Phase 3 sign-off tasks listed above before treating tokens as locked.
+4. Run the low-end Android crypto performance spike and record measurements in an ADR.
+5. Complete native-speaker review of the Phase 4 `am` and `om` draft translations; `pnpm i18n:check -- --strict` currently fails as intended because drafts remain.
+6. Re-run `docker compose --profile full up --build` on a machine where host port `3000` is free to verify the exact documented host binding.
+7. Install the Playwright Chromium browser when network speed permits so the committed Playwright smoke test can run with its default browser.
+8. Apply the deferred GitHub settings in `docs/github-setup.md` with a repository administrator account, including the required CI check.
+9. Confirm team roles and replace the temporary CODEOWNERS fallback.
+10. Confirm or revise the pending/working-default decisions in `docs/adr/000-decisions.md`.
 
 ## Notes for collaborators
 

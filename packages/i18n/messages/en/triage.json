@@ -3,5 +3,9 @@
     "title": "Support options",
     "step": "Step {current} of {total}",
     "continue": "Continue"
+  },
+  "placeholder": {
+    "title": "Support",
+    "description": "The support triage wizard foundation is ready."
   }
 }

@@ -2,5 +2,9 @@
   "plan": {
     "title": "Karoora nageenyaa",
     "description": "Write down steps that help you stay safer."
+  },
+  "placeholder": {
+    "title": "Karoora nageenyaa",
+    "description": "Bu’uuri karoora nageenyaa asitti ijaarameera."
   }
 }
