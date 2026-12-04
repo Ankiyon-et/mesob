@@ -76,7 +76,7 @@ export function DisguiseHomeScreen({
         )}
       </section>
 
-      <div className="fixed inset-x-0 bottom-6 flex justify-center px-4">
+      <div className="bg-background fixed inset-x-0 bottom-0 z-10 flex justify-center px-4 pt-2 pb-6">
         <div className="flex w-full max-w-md items-center gap-3">
           <Button className="min-h-14 flex-1 text-lg" onClick={onAdd}>
             <Plus aria-hidden className="size-5" />

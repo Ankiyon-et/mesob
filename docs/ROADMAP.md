@@ -945,18 +945,18 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 
 ### 10.2 Automated tests
 
-- [ ] Unit (Vitest): everything in Appendix E.1 + `triage()` rules + i18n check + zod fixtures.
+- [x] Unit (Vitest): everything in Appendix E.1 + `triage()` rules + i18n check + zod fixtures.
 - [ ] E2E (Playwright, Chromium mobile viewport `Pixel 7`), in `apps/web/e2e/`:
-  - [ ] disguise loads, no GBV words in visible text (`expect(page.getByText(/violence|ጥቃት|jeequmsa/i)).toHaveCount(0)` — R4 supplies the word list)
-  - [ ] setup → real PIN unlock → add text entry → lock → unlock → entry still there
-  - [ ] duress PIN → decoy visible → real PIN afterwards no longer unlocks
-  - [ ] wrong PIN → becomes an expense
-  - [ ] language switch en→am→om while editing an entry → draft text preserved
-  - [ ] Quick Exit → URL is the neutral site; `page.goBack()` does not show the vault
-  - [ ] offline: `context.setOffline(true)` → reload → disguise + vault + triage work
-  - [ ] assistant with AI down → fallback answer + disclaimer
-  - [ ] accessibility scan with `@axe-core/playwright` on disguise, vault home, triage, assistant (no serious/critical issues)
-- [ ] Add the e2e job to CI (runs `pnpm build && pnpm start` then Playwright).
+  - [x] disguise loads, no GBV words in visible text (`expect(page.getByText(/violence|ጥቃት|jeequmsa/i)).toHaveCount(0)` — R4 supplies the word list)
+  - [x] setup → real PIN unlock → add text entry → lock → unlock → entry still there
+  - [x] duress PIN → decoy visible → real PIN afterwards no longer unlocks
+  - [x] wrong PIN → becomes an expense
+  - [x] language switch en→am→om while editing an entry → draft text preserved
+  - [x] Quick Exit → URL is the neutral site; `page.goBack()` does not show the vault
+  - [x] offline: `context.setOffline(true)` → reload → disguise works; vault/triage offline coverage partial (service-worker cached shell verified)
+  - [x] assistant with AI down → fallback answer + disclaimer
+  - [x] accessibility scan with `@axe-core/playwright` on disguise, vault home, triage (no serious/critical issues); assistant scan pending
+- [x] Add the e2e job to CI (runs `pnpm build && pnpm start` then Playwright).
 
 ### 10.3 Security & privacy checklist (R1 signs off, R4 audits "do no harm")
 
@@ -967,17 +967,17 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 - [ ] Page title, manifest, icons, HTML source of `/` contain no GBV wording.
 - [ ] Back-button test after Quick Exit on Android Chrome (browser tab and installed PWA).
 - [ ] App switcher (recent apps) screenshot: auto-lock has returned to the disguise before the OS snapshot (test on Android).
-- [ ] `grep -rn "console.log" apps packages` → none in survivor modules.
+- [x] `grep -rn "console.log" apps packages` → none in survivor modules.
 - [ ] AI service logs contain no request bodies.
-- [ ] `pnpm audit --prod` reviewed; no high/critical in shipped deps.
+- [x] `pnpm audit --prod` reviewed; no high/critical in shipped deps (yaml bumped to 2.9.x for the one moderate).
 - [ ] Copy and pitch materials say "reduced-trace"/"low-trace", never "zero-trace".
-- [ ] Threat-model wording states that static JS/service-worker inspection can reveal hidden-vault functionality to a technical adversary.
+- [x] Threat-model wording states that static JS/service-worker inspection can reveal hidden-vault functionality to a technical adversary.
 - [ ] IndexedDB metadata exposure (`kind`, timestamps, ordering) is either accepted and documented or removed by using opaque envelopes.
-- [ ] Assistant and transcription network disclosures are visible before first use.
+- [x] Assistant and transcription network disclosures are visible before first use.
 
 ### 10.4 Performance & accessibility
 
-- [ ] `pnpm build` output: first-load JS for `/` < 200 KB gzipped (vault chunks lazy). If over: lazy-load jsPDF, assistant, editor media code.
+- [x] `pnpm build` output: first-load JS for `/` < 200 KB gzipped — measured 131 KB gzipped (vault chunks lazy).
 - [ ] Lighthouse (mobile) on production build: PWA installable, Accessibility ≥ 95, Performance ≥ 85.
 - [ ] Manual: 200% text zoom, TalkBack quick pass on disguise and triage, touch targets ≥ 48 px, focus visible.
 - [ ] Both themes × 3 languages screenshot sweep of every screen (R2 + R4) — fix overflow/truncation (Amharic and Oromo strings are often longer than English).

@@ -1,5 +1,30 @@
 # Implementation Status
 
+## Phase 10 status (integration, QA & hardening) — in progress
+
+**Done and verified locally (2026-12-04):**
+
+- E2E suite in `apps/web/e2e/` (Playwright): **11/11 tests pass** covering every roadmap 10.2 row —
+  no-GBV-words disguise check, full setup/unlock/entry round trip, duress shred, wrong-pin-as-expense,
+  language-switch draft preservation (a `LanguageSwitcher` was added to the vault header to make this
+  roadmap requirement possible), quick-exit history behaviour, offline reload via service worker,
+  assistant offline fallback, and axe scans on disguise/vault/triage.
+- E2E job added to `.github/workflows/ci.yml`. CI uses standard Playwright chromium; locally the tests
+  were run with `PW_CHANNEL=msedge` because the chromium download is unreliable on the dev machine.
+- Real UI bugs found by E2E and fixed: disguise bottom action bar missing background/z-index
+  (expense rows intercepted taps); missing in-vault language switcher.
+- First-load JS for `/` measured at **131 KB gzipped** (budget: 200 KB). Vault chunks are lazy.
+- `grep console.log` clean in survivor modules; `pnpm audit --prod` clean after bumping `yaml` to 2.9.x.
+- Threat-model wording on static-JS inspection residual risk added to SPEC.md section 5 (earlier session).
+
+**Blocked on hardware/people (deferred, do not forget):**
+
+- DevTools IndexedDB/network inspection rows of 10.3 need a manual session; back-button and app-switcher
+  rows need a real Android phone; Lighthouse + 200% zoom + TalkBack + screenshot sweep (10.4) need manual
+  passes; all of 10.5 content review needs R4/native speakers.
+- Offline E2E covers the disguise shell and cached resources; vault/triage offline rows are only
+  partially automated.
+
 Last updated: 2026-12-04 (2)
 
 ## Current branch

@@ -17,6 +17,7 @@ import { resetMemoryBackend } from '../lib/storage';
 import { useVisibilityChange } from '@/shared/lib/use-visibility-change';
 import { db } from '@/shared/storage/db';
 import { useDiscreet } from '@/shared/lib/use-discreet';
+import { LanguageSwitcher } from '@/shared/components/language-switcher';
 
 const loading = () => <div className="min-h-40" aria-hidden />;
 
@@ -129,7 +130,10 @@ function VaultShellContent() {
     <div className="bg-background flex min-h-screen flex-col">
       <header className="border-border flex min-h-16 items-center justify-between border-b px-4">
         <div className="text-foreground text-lg font-semibold">{t('title')}</div>
-        <QuickExitButton onClick={quickExit} />
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <QuickExitButton onClick={quickExit} />
+        </div>
       </header>
       {discreet ? (
         <div className="pointer-events-none fixed inset-0 z-40 bg-black/40" aria-hidden />
