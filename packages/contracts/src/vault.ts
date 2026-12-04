@@ -16,6 +16,7 @@ export const IncidentPayload = z.object({
   title: z.string().max(120),
   description: z.string().max(10_000),
   occurredAt: z.string().optional(),
+  occurredAtApproximate: z.boolean().optional(),
   location: z.string().max(200).optional(),
   mediaIds: z.array(z.string().uuid()).default([]),
   tags: z

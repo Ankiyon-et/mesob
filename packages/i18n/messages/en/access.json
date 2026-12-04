@@ -6,7 +6,38 @@
   },
   "setup": {
     "title": "Create your access codes",
-    "description": "Choose a real code and a separate emergency code. This foundation screen does not save them yet.",
-    "codeStatus": "Entered code digits"
+    "description": "Choose a real code and a separate emergency code.",
+    "codeStatus": "Entered code digits",
+    "next": "Continue",
+    "finish": "Finish setup",
+    "intro": {
+      "title": "Set up your private space",
+      "line1": "Choose a real code of at least 6 digits. It opens your private space.",
+      "line2": "Choose a different emergency code. Use it only if someone forces you to open the app.",
+      "line3": "No one can tell which code you used. Both codes must be at least 6 digits."
+    },
+    "realPin": {
+      "title": "Your real code",
+      "description": "This code opens your private space. Do not share it with anyone."
+    },
+    "realConfirm": {
+      "title": "Repeat your real code"
+    },
+    "duressPin": {
+      "title": "Your emergency code",
+      "description": "This code must be different from your real code."
+    },
+    "duressConfirm": {
+      "title": "Repeat your emergency code"
+    },
+    "warning": {
+      "title": "Important warning",
+      "description": "If you ever use the emergency code, everything in your private space is permanently destroyed and cannot be recovered. Only use it if you are forced."
+    },
+    "error": {
+      "tooShort": "Codes must be at least 6 digits.",
+      "mismatch": "The codes did not match. Please try again.",
+      "same": "The emergency code must be different from the real code."
+    }
   }
 }

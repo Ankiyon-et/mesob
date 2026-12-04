@@ -1,10 +1,49 @@
 {
+  "title": "Ergi fi kuusa",
   "backup": {
-    "title": "Kuusaa",
-    "description": "Save a copy of your information."
+    "title": "Kuusa iccitiidhaa",
+    "description": "Waan iddoo dhuunfaa kee jiru hundiif kuusaa iccitiidhaan kuusi. Deebisuuf jecha icciitii barbaachisa.",
+    "passphrase": "Jecha icciitii kuusaa (yoo xiqqaate qubee 8)",
+    "create": "Kuusa uumi",
+    "created": "Kuusni buu'ameera.",
+    "tooShort": "Jechi icciitii yoo xiqqaate qubee 8 ta'u qaba."
+  },
+  "import": {
+    "title": "Kuusa deebisi",
+    "description": "Faayilii kuusaa deebisi. Kun waan iddoo dhuunfaa kee jiru hundi bakka bu'a.",
+    "file": "Faayilii kuusaa",
+    "passphrase": "Jecha icciitii kuusaa",
+    "pin": "Codee kee ammaa",
+    "button": "Deebisi",
+    "ok": "Kuusni deebi'ameera.",
+    "badPassphrase": "Jecha icciitii dogongora ykn faayilii cabaa.",
+    "badPin": "Codee ammaa dogongora.",
+    "invalid": "Faayiliin kun kuusa sirrii miti."
+  },
+  "summary": {
+    "title": "Cuunfaa dubbisuu",
+    "description": "Galmeewwan filataman maxxansuuf documantii uumi.",
+    "select": "Galmeewwan filadhu",
+    "print": "Maxxansi",
+    "download": "Buusi",
+    "docTitle": "Cuunfaa galme dhuunfaa",
+    "entry": "Galme",
+    "date": "Guyyaa",
+    "hash": "Haashii galme",
+    "chainHead": "Mataa cinee dhumaa",
+    "integrityOk": "Qorannoon mirkanaa'aa darbeera",
+    "integrityFailed": "Qorannoon mirkanaa'aa hin darbin",
+    "footer": "Documantiin kun asuma uumame. Haashiin jijjiiramaa adda baasuuf gargaara garuu raga seeraa miti.",
+    "empty": "Ammayyuu galmeen ergamu hin jiru."
+  },
+  "confirm": {
+    "title": "Osoo hin ergiin",
+    "readable": "Faayilii kana banu eenyuyyu dubbisuu danda'a. Bakka nagaheettii kuusi.",
+    "encrypted": "Kuusni kun iccitiidhaan kuufame. Bakka nagaheettii kuusi, jecha icciitii kee hin irraanfatin.",
+    "continue": "Itti fufi"
   },
   "placeholder": {
-    "title": "Baasii",
-    "description": "Meeshaaleen kuusaa dhahaa fi baasii dubbisuu danda’amu asitti ijaarameera."
+    "title": "Ergi",
+    "description": "Kuusa iccitiidhaa fi qajeelfamoota asitti hojjetamu."
   }
 }

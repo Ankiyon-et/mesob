@@ -1,0 +1,24 @@
+id: ambulance-emergency-907
+slug: ambulance-emergency-907
+name:
+  en: Ambulance Emergency
+  am: የአምቡላንስ አስቸኳይ
+  om: Ambulaansii Hatattamaa
+description:
+  en: National ambulance emergency line.
+  am: የብሔራዊ የአምቡላንስ አስቸኳይ መስመር።
+  om: Sarara ambulaansii hatattamaa biyya keessaa.
+category: medical
+phones:
+  - '907'
+region: national
+hours:
+  en: 24 hours, every day
+  am: 24 ሰዓት፣ ዕለት ቀን
+  om: Sa'aatii 24, guyyaan guyyaan
+servicesOffered:
+  - emergency medical transport
+isFree: true
+acceptsReferrals: false
+verifiedBy: public-documentation
+lastVerifiedDate: '2026-12-04'

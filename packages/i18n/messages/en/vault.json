@@ -1,13 +1,4 @@
 {
-  "entries": {
-    "title": "Entries",
-    "count": "{count, plural, one {# entry} other {# entries}}",
-    "empty": "No entries yet."
-  },
-  "editor": {
-    "saveButton": "Save entry",
-    "title": "Editor"
-  },
   "title": "Private space",
   "nav": {
     "label": "Private navigation",
@@ -19,7 +10,68 @@
   },
   "home": {
     "emptyTitle": "Nothing here yet",
-    "emptyDescription": "Your saved items will appear here after the vault features are built."
+    "emptyDescription": "Your saved items will appear here.",
+    "welcome": "Your private space",
+    "entriesSummary": "{count, plural, one {# entry} other {# entries}} saved",
+    "newEntry": "New entry",
+    "viewEntries": "View entries",
+    "integrityOk": "Integrity check passed",
+    "integrityFailed": "Integrity check failed",
+    "integrityChecking": "Checking integrity…",
+    "dangerNow": "I'm in danger now"
+  },
+  "tags": {
+    "physical": "Physical",
+    "sexual": "Sexual",
+    "emotional": "Emotional",
+    "economic": "Economic",
+    "online": "Online",
+    "other": "Other"
+  },
+  "entries": {
+    "title": "Entries",
+    "count": "{count, plural, one {# entry} other {# entries}}",
+    "empty": "No entries yet.",
+    "emptyHint": "When you are ready, you can write down what happened. Everything here is encrypted on this device.",
+    "newEntry": "New entry"
+  },
+  "editor": {
+    "saveButton": "Save entry",
+    "title": "Editor",
+    "newTitle": "New entry",
+    "editTitle": "Edit entry",
+    "fieldTitle": "Title",
+    "fieldTitlePlaceholder": "Short title",
+    "whatHappened": "What happened",
+    "whatHappenedPlaceholder": "Write as much or as little as you want.",
+    "when": "When did it happen",
+    "approximate": "The date or time is approximate",
+    "where": "Where",
+    "wherePlaceholder": "Optional",
+    "tagsLabel": "Tags",
+    "addPhoto": "Add photo",
+    "addAudio": "Add audio",
+    "recording": "Recording…",
+    "stopRecording": "Stop",
+    "photoAdded": "Photo attached",
+    "audioAdded": "Audio attached",
+    "removeAttachment": "Remove",
+    "deleteEntry": "Delete entry",
+    "deleteConfirm": "Delete this entry permanently?",
+    "saved": "Saved"
+  },
+  "detail": {
+    "title": "Entry",
+    "integrityOk": "Integrity check passed",
+    "integrityFailed": "Integrity check failed",
+    "integrityNotice": "This check helps detect tampering inside this device. It is not legal proof.",
+    "edit": "Edit",
+    "when": "When",
+    "where": "Where",
+    "approximate": "approximate",
+    "photo": "Photo",
+    "audio": "Audio",
+    "notFound": "This entry could not be found."
   },
   "placeholder": {
     "description": "This screen foundation is ready. Encrypted storage behavior is implemented in a later phase."

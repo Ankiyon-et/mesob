@@ -1,6 +1,6 @@
 # Implementation Status
 
-Last updated: 2026-12-04
+Last updated: 2026-12-04 (2)
 
 ## Current branch
 
@@ -29,6 +29,18 @@ Last updated: 2026-12-04
   - Single-route survivor state machine, Dexie schema, Serwist service worker/manifest, security headers, module skeletons, and ESLint boundaries: **complete locally**
   - Phone install + airplane-mode verification over HTTPS: **pending hardware verification**
   - Live CI run/branch protection/board population: **pending GitHub execution/administrator setup**
+- Phase 9 — Feature modules: **in progress**
+  - 9.1 Disguise shell (expense tracker, seeded expenses, secret trigger): **complete locally**
+  - 9.2 Access (dual PIN, duress crypto-shredding, progressive delay, auto-lock, change PIN, decoy): **complete locally**
+  - 9.3 Quick Exit (Esc-Esc hotkey + wipe): **complete locally**
+  - 9.4 Encrypted vault (repository, chain-verified entries, editor, photo/audio media, integrity badge): **complete locally**
+  - 9.5 Export & backup (`hh-backup/v1` encrypted backup with re-wrap-on-import, printable evidence summary): **complete locally**; client-generated PDF report: **not implemented** (printable HTML summary covers the content; `window.print()` can produce a PDF)
+  - 9.6 Triage & directory (rules engine, 3-question screens, `/api/resources` with ETag, offline-first hook): **complete locally**; resource data is machine-drafted — **R4 must verify all entries** (only 991/907/EWLA-7711 entries are marked verified; AWSAD and the one-stop center ship in YAML but are hidden until verified); "danger now" shortcut on vault home and Copy-number/coded-SMS actions on result cards: **not implemented**
+  - 9.7 Assistant + AI service (FastAPI `/assist` with retrieval-only curated answers, emergency short-circuit, no body logging, offline keyword fallback in client, disclosure consent, `/api/assist` proxy): **complete locally**; pgvector path is implemented but untested without a database (keyword fallback is the tested default); R4 Q&A expansion to 25–40 snippets and evaluation (`services/ai/EVAL.md`): **pending**
+  - 9.8 Trusted allies & coded SMS (encrypted contacts, editable localized coded phrases, `sms:` intent): **complete locally** — the app never sends SMS itself; phrase translations are machine-drafted pending R4 review
+  - 9.9 Safety plan (5-step guided form, encrypted `safetyPlan` envelope, view/edit/print): **complete locally**; content pending R4 review against GBV guidance
+  - 9.10 Settings (language, theme, change PIN, auto-lock 1/2/5 min, backup link, "how to open" help, double-confirm delete-everything): **complete locally**
+  - 9.11–9.14 Could-items (E2E referral + partner portal, voice-to-structured-log, basic-phone fallback, extras): **not started**
 
 ## Deferred Phase 2 follow-ups
 

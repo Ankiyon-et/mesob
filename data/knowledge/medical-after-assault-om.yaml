@@ -1,0 +1,8 @@
+id: medical-after-assault-om
+locale: om
+question: 'Erga na muddamanii booda doktora ilaaluu qabaa?'
+answer: "Eeyyee. Qorannoon fayyaa sa'aatii 72 keessatti muddamii galmeessuu fi kunuunsa barbaachisaa kennuu danda'a. Wiixatni walqixxee kun icciitiin fi bilisaan ni kenna."
+resourceIds:
+  - one-stop-center-addis
+tags:
+  - support

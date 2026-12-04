@@ -1,0 +1,25 @@
+id: awsad-shelter-addis
+slug: awsad-shelter-addis
+name:
+  en: AWSAD Safe House
+  am: የAWSAD ደህና ቤት
+  om: Mana Nageenya AWSAD
+description:
+  en: Association for Women's Sanctuary and Development - shelter and psychosocial support for women.
+  am: የሴቶች መጠለያ እና ልማት ማህበር - ለሴቶች መጠለያ እና ስነ-ልቦናዊ ድጋፍ።
+  om: Waldaa Mana Nageenyaa fi Misooma Dubartootaa - mana nageenyaa fi deeggarsa xiinsammuu dubartootaaf.
+category: shelter
+phones:
+  - '0116670000'
+region: addis-ababa
+hours:
+  en: Monday-Friday, working hours
+  am: ሰኞ-አርብ፣ የስራ ሰዓት
+  om: Wiixata-Jimaata, sa'aatii hojii
+servicesOffered:
+  - safe shelter
+  - psychosocial support
+  - legal support
+isFree: true
+acceptsReferrals: false
+verifiedBy: pending-r4-verification

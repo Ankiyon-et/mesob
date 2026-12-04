@@ -1,0 +1,50 @@
+[
+  {
+    "id": "legal-help-am",
+    "locale": "am",
+    "question": "ነጻ የሕግ እርዳታ የት ማግኘት እችላለሁ?",
+    "answer": "የኢትዮጵያ ሴት ህግ ባለሙያዎች ማህበር (EWLA) ለሴቶች ነጻ የሕግ ምክር በእርዳታ መስመሩ ይሰጣል። እንዲሁም የሕግ አማራጮችዎን ለማወቅ የአንድ-ጫፍ ማዕከል መጎብኘት ይችላሉ።",
+    "resourceIds": ["ewla-helpline-7711"],
+    "tags": ["support"]
+  },
+  {
+    "id": "medical-after-assault-am",
+    "locale": "am",
+    "question": "ከደበደቡኝ በኋላ ሐኪም ማየት አለብኝ?",
+    "answer": "አዎ። በ72 ሰዓት ውስጥ የሚደረግ የሕክምና ምርመራ ጉዳቶችን መመዝገብ እና አስፈላጊ እንክብካቤ መስጠት ይችላል። የአንድ-ጫፍ ማዕከሎች ይህንን በሚስጥራዊነት እና በነጻ ይሰጣሉ።",
+    "resourceIds": ["one-stop-center-addis"],
+    "tags": ["support"]
+  },
+  {
+    "id": "police-what-happens-am",
+    "locale": "am",
+    "question": "ወደ ፖሊስ ከሄድኩ ምን ይከሰታል?",
+    "answer": "991 በመደወል ወይም ጣቢያ በመሄድ ለፖሊስ ሪፖርት ማድረግ ይችላሉ። ከሴት ፖሊስ ጋር መነጋገር መጠየቅ ይችላሉ። መስክርዎን የመስጠት እና የሪፖርቱን ቅጂ የመውሰድ መብት አለዎት።",
+    "resourceIds": ["police-emergency-991"],
+    "tags": ["support"]
+  },
+  {
+    "id": "reporting-cost-am",
+    "locale": "am",
+    "question": "ሪፖርት ማድረግ ወይም እርዳታ ማግኘት ወጪ አለው?",
+    "answer": "በዚህ መተግበሪያ ውስጥ የተዘረዘሩ አገልግሎቶች፣ የፖሊስ አስቸኳይ መስመሮችን፣ የEWLA እርዳታ መስመርን እና የአንድ-ጫፍ ማዕከሎችን ጨምሮ፣ በነጻ ናቸው።",
+    "resourceIds": ["ewla-helpline-7711"],
+    "tags": ["support"]
+  },
+  {
+    "id": "shelter-am",
+    "locale": "am",
+    "question": "ቤት ደህና ካልሆነ የት መቆየት እችላለሁ?",
+    "answer": "እንደ AWSAD ያሉ የመጠለያ ቤቶች ለሴቶች ሚስጥራዊ መጠለያ ይሰጣሉ። እንዴት በደህና መድረስ እንደሚችሉ እንዲገዙዎ መጀመሪያ በስልክ ያግኙ።",
+    "resourceIds": ["awsad-shelter-addis"],
+    "tags": ["support"]
+  },
+  {
+    "id": "someone-to-talk-am",
+    "locale": "am",
+    "question": "ስለሚከሰትብኝ ከማን ጋር መነጋገር እችላለሁ?",
+    "answer": "በሴቶች ድጋፍ ድርጅቶች እና በአንድ-ጫፍ ማዕከሎች የሰለጠኑ አማካሪዎች ነጻ የስነ-ልቦና ድጋፍ ይሰጣሉ። ምክር ለመቀበል ለፖሊስ ሪፖርት ማድረግ አያስፈልግዎትም።",
+    "resourceIds": ["ewla-helpline-7711", "one-stop-center-addis"],
+    "tags": ["support"]
+  }
+]

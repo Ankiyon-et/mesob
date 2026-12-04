@@ -6,5 +6,38 @@
   "placeholder": {
     "title": "Safety plan",
     "description": "The safety planning foundation is ready."
+  },
+  "wizard": {
+    "step": "Step {current} of {total}",
+    "back": "Back",
+    "continue": "Continue",
+    "save": "Save plan"
+  },
+  "steps": {
+    "warningSigns": {
+      "title": "Warning signs",
+      "hint": "What situations or behaviors tell you danger may be coming?"
+    },
+    "safePlaces": {
+      "title": "Safe places to go",
+      "hint": "Where can you go quickly if you need to leave? A neighbor, family member, or public place."
+    },
+    "trustedPeople": {
+      "title": "Trusted people",
+      "hint": "Who can you call or go to? Write their names and how to reach them."
+    },
+    "documents": {
+      "title": "Documents and items to keep ready",
+      "hint": "ID, keys, money, medications, children’s documents — what should be ready to take?"
+    },
+    "codeWord": {
+      "title": "Code word",
+      "hint": "A word or phrase you can say or text to a trusted person that means 'I need help now' without alerting others."
+    }
+  },
+  "view": {
+    "title": "Your safety plan",
+    "edit": "Edit",
+    "print": "Print"
   }
 }

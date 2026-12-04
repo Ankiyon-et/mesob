@@ -1,0 +1,8 @@
+id: shelter-om
+locale: om
+question: "Yoo mana kee nageenya qabba miti eessaa turuu nan danda'a?"
+answer: 'Manni nageenyaa AWSAD akka kan dubartootaaf mana nageenyaa icciitiin kenna. Akkamitti nageenyaan gahuu akka dandeessan qajeelfamuuf duraan bilbilaa.'
+resourceIds:
+  - awsad-shelter-addis
+tags:
+  - support

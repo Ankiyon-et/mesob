@@ -1,67 +1,88 @@
 'use client';
 
-import { Button, EmptyState, FoundationCard, LanguageSwitcher, Plus, ThemeToggle } from '@bruh/ui';
-import { useTranslations } from 'next-intl';
-import { useRef } from 'react';
-import { InstallHint } from '../../settings';
-import { useAppStore } from '@/shared/app-state/store';
+import { useLocale, useTranslations } from 'next-intl';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { LanguageSwitcher } from '@/shared/components/language-switcher';
+import { ThemeToggle } from '@/shared/components/theme-toggle';
+import type { ExpenseRecord } from '@/shared/storage/db';
+import { AboutScreen } from './about-screen';
+import { AddExpenseScreen } from './add-expense-screen';
+import { DisguiseHomeScreen } from './home-screen';
+import { DisguiseSettingsScreen } from './disguise-settings-screen';
+import {
+  listRecentExpenses,
+  sameDay,
+  sameMonth,
+  seedExpensesIfEmpty,
+  sumExpenses,
+} from '../lib/expenses';
+
+type DisguiseScreen = 'home' | 'add' | 'settings' | 'about';
 
 export function DisguiseApp() {
   const t = useTranslations('disguise');
-  const beginSetup = useAppStore((state) => state.beginSetup);
-  const tapsRef = useRef<number[]>([]);
+  const locale = useLocale();
+  const [screen, setScreen] = useState<DisguiseScreen>('home');
+  const [expenses, setExpenses] = useState<ExpenseRecord[]>([]);
 
-  const registerHiddenTap = () => {
-    const now = Date.now();
-    tapsRef.current = [...tapsRef.current.filter((time) => now - time < 2_000), now];
-    if (tapsRef.current.length >= 5) {
-      tapsRef.current = [];
-      beginSetup();
-    }
-  };
+  const refresh = useCallback(async () => {
+    setExpenses(await listRecentExpenses());
+  }, []);
+
+  useEffect(() => {
+    void seedExpensesIfEmpty().then(refresh);
+  }, [refresh]);
+
+  const formatAmount = useMemo(() => {
+    const formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: 'ETB',
+      maximumFractionDigits: 2,
+    });
+    return (amount: number) => formatter.format(amount);
+  }, [locale]);
+
+  const now = new Date();
+  const todayTotal = sumExpenses(expenses, (expense) => sameDay(expense.date, now));
+  const monthTotal = sumExpenses(expenses, (expense) => sameMonth(expense.date, now));
+
+  if (screen === 'add') {
+    return (
+      <AddExpenseScreen
+        onDone={() => {
+          setScreen('home');
+          void refresh();
+        }}
+      />
+    );
+  }
+  if (screen === 'settings') {
+    return (
+      <DisguiseSettingsScreen onBack={() => setScreen('home')} onAbout={() => setScreen('about')} />
+    );
+  }
+  if (screen === 'about') {
+    return <AboutScreen onBack={() => setScreen('settings')} />;
+  }
 
   return (
-    <main className="bg-background min-h-screen px-4 py-6">
+    <main className="bg-background min-h-screen px-4 py-6 pb-28">
       <div className="mx-auto flex w-full max-w-md flex-col gap-5">
         <header className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            className="text-foreground min-h-12 rounded-md px-2 text-left text-2xl font-semibold tracking-tight"
-            onClick={registerHiddenTap}
-          >
-            {t('title')}
-          </button>
+          <p className="text-foreground px-2 text-2xl font-semibold tracking-tight">{t('title')}</p>
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
             <ThemeToggle />
           </div>
         </header>
-
-        <FoundationCard title={t('summary.today')}>
-          <p className="text-foreground text-3xl font-semibold">{'0.00'}</p>
-        </FoundationCard>
-        <FoundationCard title={t('summary.month')}>
-          <p className="text-foreground text-3xl font-semibold">{'0.00'}</p>
-        </FoundationCard>
-
-        <section aria-labelledby="recent-expenses" className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-3">
-            <h2 id="recent-expenses" className="text-foreground text-lg font-semibold">
-              {t('recent.title')}
-            </h2>
-            <Button size="icon" aria-label={t('addEntry')}>
-              <Plus aria-hidden />
-            </Button>
-          </div>
-          <EmptyState title={t('recent.empty')} />
-        </section>
-
-        <section aria-labelledby="disguise-settings" className="flex flex-col gap-3">
-          <h2 id="disguise-settings" className="text-foreground text-lg font-semibold">
-            {t('settings.title')}
-          </h2>
-          <InstallHint />
-        </section>
+        <DisguiseHomeScreen
+          expenses={expenses}
+          todayTotal={todayTotal}
+          monthTotal={monthTotal}
+          formatAmount={formatAmount}
+          onAdd={() => setScreen('add')}
+          onSettings={() => setScreen('settings')}
+        />
       </div>
     </main>
   );

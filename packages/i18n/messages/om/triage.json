@@ -1,11 +1,38 @@
 {
   "wizard": {
-    "title": "Filannoo deeggarsa",
+    "title": "Filannoo deeggarsaa",
     "step": "Tarkaanfii {current} irraa {total}",
     "continue": "Itti fufi"
   },
   "placeholder": {
     "title": "Deeggarsa",
-    "description": "Bu’uuri wixinee filannoo deeggarsaa asitti ijaarameera."
+    "description": "Hundeessa qajeelfama deeggarsaa qophaa'eera."
+  },
+  "q1": {
+    "title": "Amma nageenyaan jirtaa?",
+    "safe": "Eeyyee, amma nageenyaan jira",
+    "unsafe": "Lakki, balaa keessa jira"
+  },
+  "q2": {
+    "title": "Gargaarsa akkamiin feeta?",
+    "emergency": "Gargaarsa hatattamaa",
+    "legal": "Gorsa seeraa",
+    "medical": "Tajaajila fayyaa",
+    "shelter": "Bakka nageenya qabu turuuf",
+    "someone-to-talk-to": "Nama waliin haasofuuf"
+  },
+  "q3": {
+    "title": "Essessa jirta?",
+    "addis-ababa": "Finfinnee",
+    "oromia": "Oromiyaa",
+    "other": "Bakka biraa"
+  },
+  "result": {
+    "title": "Tajaajiloota gargaaruu danda'an",
+    "urgentTitle": "Amma balaa keessa yoo jirta",
+    "disclaimer": "Kunoo tajaajiloota mirkanaa'anii. Quunnamuun isaa filannoo kee — homaan ofumaan hin qoodi.",
+    "emptyTitle": "Tajaajilli walhimaatu hin jiru",
+    "empty": "Deebii kee waliin walhimaatu tajaajilli mirkanaa'e hin jiru. Haa ta'u lakkoofsa hatattamaa biyya keessaa bilbiluu dandeessa.",
+    "restart": "Irra deebi'ii jalqabi"
   }
 }

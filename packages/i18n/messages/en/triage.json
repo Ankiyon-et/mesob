@@ -7,5 +7,32 @@
   "placeholder": {
     "title": "Support",
     "description": "The support triage wizard foundation is ready."
+  },
+  "q1": {
+    "title": "Are you safe right now?",
+    "safe": "Yes, I am safe right now",
+    "unsafe": "No, I am in danger"
+  },
+  "q2": {
+    "title": "What kind of help do you need?",
+    "emergency": "Emergency help",
+    "legal": "Legal advice",
+    "medical": "Medical care",
+    "shelter": "A safe place to stay",
+    "someone-to-talk-to": "Someone to talk to"
+  },
+  "q3": {
+    "title": "Where are you?",
+    "addis-ababa": "Addis Ababa",
+    "oromia": "Oromia",
+    "other": "Somewhere else"
+  },
+  "result": {
+    "title": "Services that can help",
+    "urgentTitle": "If you are in danger now",
+    "disclaimer": "These are verified support services. You choose whether to contact them — nothing is shared automatically.",
+    "emptyTitle": "No matching services",
+    "empty": "No verified services match yet for your answers. You can still call the national emergency numbers.",
+    "restart": "Start over"
   }
 }

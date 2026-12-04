@@ -1,0 +1,24 @@
+id: police-emergency-991
+slug: police-emergency-991
+name:
+  en: Police Emergency
+  am: የፖሊስ አስቸኳይ
+  om: Poolisii Hatattamaa
+description:
+  en: National police emergency line for immediate danger.
+  am: ለአፋጣኝ አደጋ የብሔራዊ የፖሊስ አስቸኳይ መስመር።
+  om: Sarara balaa hatattamaa poolisii biyya keessaa.
+category: police
+phones:
+  - '991'
+region: national
+hours:
+  en: 24 hours, every day
+  am: 24 ሰዓት፣ ዕለት ቀን
+  om: Sa'aatii 24, guyyaan guyyaan
+servicesOffered:
+  - emergency response
+isFree: true
+acceptsReferrals: false
+verifiedBy: public-documentation
+lastVerifiedDate: '2026-12-04'

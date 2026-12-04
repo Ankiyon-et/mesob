@@ -1,0 +1,24 @@
+id: police-oromia-991
+slug: police-oromia-991
+name:
+  en: Police Emergency (Oromia)
+  am: የፖሊስ አስቸኳይ (ኦሮሚያ)
+  om: Poolisii Hatattamaa (Oromiyaa)
+description:
+  en: Police emergency line in the Oromia region.
+  am: በኦሮሚያ ክልል የፖሊስ አስቸኳይ መስመር።
+  om: Sarara poolisii hatattamaa naannoo Oromiyaa.
+category: police
+phones:
+  - '991'
+region: oromia
+hours:
+  en: 24 hours, every day
+  am: 24 ሰዓት፣ ዕለት ቀን
+  om: Sa'aatii 24, guyyaan guyyaan
+servicesOffered:
+  - emergency response
+isFree: true
+acceptsReferrals: false
+verifiedBy: public-documentation
+lastVerifiedDate: '2026-12-04'

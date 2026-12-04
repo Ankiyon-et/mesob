@@ -16,5 +16,41 @@
     "button": "Install",
     "ios": "On iPhone or iPad, open Share and choose Add to Home Screen.",
     "unavailable": "Use your browser menu to add this app to your home screen."
+  },
+  "autoLock": {
+    "title": "Auto-lock",
+    "minutes1": "1 min",
+    "minutes2": "2 min",
+    "minutes5": "5 min"
+  },
+  "pin": {
+    "title": "Change PIN",
+    "current": "Current PIN",
+    "new": "New PIN (6+ digits)",
+    "submit": "Change PIN",
+    "changed": "PIN changed.",
+    "wrongCurrent": "The current PIN is incorrect.",
+    "tooShort": "The new PIN is too short."
+  },
+  "backup": {
+    "title": "Backup and export",
+    "body": "Create an encrypted backup or export a readable summary of your entries.",
+    "open": "Open export and backup"
+  },
+  "help": {
+    "title": "How to open this space",
+    "body": "Open the expense tracker, enter your PIN on the keypad, then press and hold the save button. Nothing in the app store, browser history, or app name reveals this space."
+  },
+  "danger": {
+    "title": "Delete everything",
+    "body": "This permanently deletes all entries, contacts, plans, and settings on this device. This cannot be undone.",
+    "button": "Delete everything",
+    "cancel": "Cancel",
+    "confirm1Title": "Delete everything?",
+    "confirm1Body": "All encrypted data on this device will be permanently erased.",
+    "confirm1Button": "Yes, continue",
+    "confirm2Title": "Are you absolutely sure?",
+    "confirm2Body": "There is no way to recover anything after this step.",
+    "confirm2Button": "Delete permanently"
   }
 }

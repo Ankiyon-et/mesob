@@ -1,12 +1,43 @@
 {
   "lock": {
     "title": "Bani",
-    "description": "Koodii kee galchi itti fufuuf.",
-    "codeLabel": "Koodii"
+    "description": "Itti fufuuf codee kee galchi.",
+    "codeLabel": "Codee"
   },
   "setup": {
-    "title": "Koodii seensaa kee uumi",
-    "description": "Koodii dhugaa fi koodii hatattamaa adda ta'e filadhu. Fuula bu'uuraa kun ammamuu hin kuusu.",
-    "codeStatus": "Lakkoofsa koodii galchan"
+    "title": "Codeewwan kee uumi",
+    "description": "Codee dhugaa fi codee hatattamaa addaa filadhu.",
+    "codeStatus": "Lakkoofsota codee galchite",
+    "next": "Itti fufi",
+    "finish": "Xumuri",
+    "intro": {
+      "title": "Iddoo dhuunfaa kee qopheessi",
+      "line1": "Lakkoofsota 6 ol ta'an codee dhugaa filadhu. Kun iddoo dhuunfaa kee bana.",
+      "line2": "Codee hatattamaa addaa filadhu. Namni si forceessuu malee ati hin fayyadamin.",
+      "line3": "Codee kamiin fayyadame beeka hin jiru. Codeewwan lamaanuu lakkoofsota 6 ol ta'u qabu."
+    },
+    "realPin": {
+      "title": "Codee dhugaa kee",
+      "description": "Codeen kun iddoo dhuunfaa kee bana. Eenyuun waliin hin qoodi."
+    },
+    "realConfirm": {
+      "title": "Codee dhugaa kee irra deebi'i"
+    },
+    "duressPin": {
+      "title": "Codee hatattamaa kee",
+      "description": "Codeen kun codee dhugaa kee irraa adda ta'u qaba."
+    },
+    "duressConfirm": {
+      "title": "Codee hatattamaa kee irra deebi'i"
+    },
+    "warning": {
+      "title": "Akeekkachiisa barbaachisaa",
+      "description": "Codee hatattamaa yoo fayyadame, waan iddoo dhuunfaa kee jiru hundi kan hin deebi'inetti ni badha. Forceessamanii malee hin fayyadami."
+    },
+    "error": {
+      "tooShort": "Codeewwan lakkoofsota 6 ol ta'u qabu.",
+      "mismatch": "Codeewwan wal hin simanne. Irra deebi'ii yaali.",
+      "same": "Codeen hatattamaa codee dhugaa irraa adda ta'u qaba."
+    }
   }
 }

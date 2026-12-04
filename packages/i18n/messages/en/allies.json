@@ -6,5 +6,27 @@
   "placeholder": {
     "title": "Trusted contacts",
     "description": "Trusted-contact preparation tools will be built here."
+  },
+  "intro": {
+    "title": "Trusted allies",
+    "body": "Add people you trust. Sending the coded phrase opens your messaging app with a pre-written, harmless-looking text. The app never sends anything by itself."
+  },
+  "add": {
+    "title": "Add a trusted person",
+    "name": "Name or nickname",
+    "phone": "Phone number",
+    "phrase": "Coded phrase (optional)",
+    "submit": "Add"
+  },
+  "errors": {
+    "maxReached": "You can add up to 5 trusted people."
+  },
+  "sendSms": "Send coded text",
+  "delete": "Remove",
+  "confirmDelete": {
+    "title": "Remove this person?",
+    "body": "Their details will be deleted from this device.",
+    "confirm": "Remove",
+    "cancel": "Cancel"
   }
 }

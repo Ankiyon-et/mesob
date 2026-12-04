@@ -5,7 +5,28 @@
     "disclaimer": "Information only. Consider reaching out to a trusted service for help."
   },
   "placeholder": {
-    "title": "Gargaaraa",
-    "description": "Bu’uuri gargaaraa asitti ijaarameera."
+    "title": "Gaafadhu",
+    "description": "Hundeessa gargaaraa qophaa'eera."
+  },
+  "empty": {
+    "title": "Gaaffii gaafadhu",
+    "body": "Waa'ee tajaajiloota deeggarsaa, filannoo kee ykn tarkaanfiiwwan fudhachuu dandeessu gaafadhu. Deebiin odeeffannoo mirkanaa'e irraa qofa dhufa."
+  },
+  "consent": {
+    "title": "Osoo hin gaafatin dura",
+    "body": "Deebii kennuuf, gaaffiin kee barreeffama ifa ta'een gara sirverii keenyaatti ergamuu danda'a. Nuzaree hin kuufamu ykn hin galmeessamuu. Ta'usaa meeshaa kana irratti qofa oflaain deebii argachuu dandeessa, kun garuu xiqqoo sirrii ta'uu dhiisuu danda'a.",
+    "online": "Gaaffii nagaan ergi",
+    "offline": "Hunda meeshaa kana irratti bulchi"
+  },
+  "thinking": "Yaadaa jira…",
+  "suggestions": {
+    "legal": "Gargaarsa seeraa bilisaa eessaa argachuu nan danda'a?",
+    "police": "Poolisii biyyuutti maal ta'a?",
+    "medical": "Erga na muddamanii booda doktora ilaaluu qabaa?",
+    "shelter": "Yoo mana kee nageenya qabba miti eessaa turuu nan danda'a?"
+  },
+  "input": {
+    "placeholder": "Gaaffii kee barreessi…",
+    "send": "Ergi"
   }
 }

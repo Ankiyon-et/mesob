@@ -1,0 +1,8 @@
+id: legal-help-am
+locale: am
+question: 'ነጻ የሕግ እርዳታ የት ማግኘት እችላለሁ?'
+answer: 'የኢትዮጵያ ሴት ህግ ባለሙያዎች ማህበር (EWLA) ለሴቶች ነጻ የሕግ ምክር በእርዳታ መስመሩ ይሰጣል። እንዲሁም የሕግ አማራጮችዎን ለማወቅ የአንድ-ጫፍ ማዕከል መጎብኘት ይችላሉ።'
+resourceIds:
+  - ewla-helpline-7711
+tags:
+  - support

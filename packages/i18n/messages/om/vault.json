@@ -1,27 +1,79 @@
 {
-  "entries": {
-    "title": "Galmeewwan",
-    "count": "{count, plural, one {# galmee} other {# galmeewwan}}",
-    "empty": "Galmeen ammamuu hin jiru."
-  },
-  "editor": {
-    "saveButton": "Galmee olkaa'i",
-    "title": "Gulaala"
-  },
-  "title": "Bakka dhuunfaa",
+  "title": "Iddoo dhuunfaa",
   "nav": {
-    "label": "Qajeelfama dhuunfaa",
-    "home": "Fuula duraa",
+    "label": "Sakalle dhuunfaa",
+    "home": "Fuulaa",
     "entries": "Galmeewwan",
     "triage": "Deeggarsa",
     "assistant": "Gargaaraa",
-    "settings": "Qindaa'ina"
+    "settings": "Sajoo"
   },
   "home": {
-    "emptyTitle": "Ammamuu wanti hin jiru",
-    "emptyDescription": "Wantoonni kuufaman tajaajiloonni vault ijaaramanii booda asitti mul'atu."
+    "emptyTitle": "Ammayyuu waan hin jiru",
+    "emptyDescription": "Waan kuusitan asitti mul'ata.",
+    "welcome": "Iddoo dhuunfaa kee",
+    "entriesSummary": "{count, plural, one {# galme} other {# galmeewwan}} kuufameera",
+    "newEntry": "Galme haaraa",
+    "viewEntries": "Galmeewwan ilaali",
+    "integrityOk": "Qorannoon mirkanaa'aa darbeera",
+    "integrityFailed": "Qorannoon mirkanaa'aa hin darbin",
+    "integrityChecking": "Mirkanaa'umsa qorachaa…",
+    "dangerNow": "Amma balaa keessa jira"
+  },
+  "tags": {
+    "physical": "Qaamaa",
+    "sexual": "Saalaa",
+    "emotional": "Emooshinaa",
+    "economic": "Diinagdee",
+    "online": "Onlaayinii",
+    "other": "Kan biraa"
+  },
+  "entries": {
+    "title": "Galmeewwan",
+    "count": "{count, plural, one {# galme} other {# galmeewwan}}",
+    "empty": "Ammayyuu galmeen hin jiru.",
+    "emptyHint": "Waan ta'e barreessuu dandeessa. Wanti asii jiru hundi meeshaa kana irratti iccitiidhaan kuufama.",
+    "newEntry": "Galme haaraa"
+  },
+  "editor": {
+    "saveButton": "Galme kuusi",
+    "title": "Gulaalaa",
+    "newTitle": "Galme haaraa",
+    "editTitle": "Galme gulaali",
+    "fieldTitle": "Mata duree",
+    "fieldTitlePlaceholder": "Mata duree gabaabaa",
+    "whatHappened": "Waan ta'e",
+    "whatHappenedPlaceholder": "Akkuma barbaaddetti barreessi.",
+    "when": "Yoom ta'e",
+    "approximate": "Guyyaan ykn yeroo tilmaamaa",
+    "where": "Eessa",
+    "wherePlaceholder": "Filatamaa",
+    "tagsLabel": "Mallattoo",
+    "addPhoto": "Suuraa dabali",
+    "addAudio": "Sagalee dabali",
+    "recording": "Sagalee waraabaa…",
+    "stopRecording": "Dhaabi",
+    "photoAdded": "Suraan dabalameera",
+    "audioAdded": "Sagaleen dabalameera",
+    "removeAttachment": "Haqi",
+    "deleteEntry": "Galme haqi",
+    "deleteConfirm": "Galme kana kan hin deebi'inetti haquu?",
+    "saved": "Kuufameera"
+  },
+  "detail": {
+    "title": "Galme",
+    "integrityOk": "Qorannoon mirkanaa'aa darbeera",
+    "integrityFailed": "Qorannoon mirkanaa'aa hin darbin",
+    "integrityNotice": "Qorannoon kun meeshaa kana keessatti jijjiiramaa adda baasuuf gargaara. Raga seeraa miti.",
+    "edit": "Gulaali",
+    "when": "Yoom",
+    "where": "Eessa",
+    "approximate": "tilmaamaa",
+    "photo": "Suuraa",
+    "audio": "Sagalee",
+    "notFound": "Galmeen kun argachuu hin dandeenye."
   },
   "placeholder": {
-    "description": "Bu'uuri fuula kanaa qophaa'eera. Kuusaan icciitii hidden phase itti aanu irratti hojjatama."
+    "description": "Bu'uura iskiriniin kun qophiidha. Kuusduun iccitiidhaa weggii itti aanuu itti hojiirra oola."
   }
 }

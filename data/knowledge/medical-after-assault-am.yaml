@@ -1,0 +1,8 @@
+id: medical-after-assault-am
+locale: am
+question: 'ከደበደቡኝ በኋላ ሐኪም ማየት አለብኝ?'
+answer: 'አዎ። በ72 ሰዓት ውስጥ የሚደረግ የሕክምና ምርመራ ጉዳቶችን መመዝገብ እና አስፈላጊ እንክብካቤ መስጠት ይችላል። የአንድ-ጫፍ ማዕከሎች ይህንን በሚስጥራዊነት እና በነጻ ይሰጣሉ።'
+resourceIds:
+  - one-stop-center-addis
+tags:
+  - support

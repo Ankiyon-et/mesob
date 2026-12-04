@@ -1,7 +1,46 @@
 {
+  "title": "Export and backup",
   "backup": {
-    "title": "Backup",
-    "description": "Save a copy of your information."
+    "title": "Encrypted backup",
+    "description": "Save an encrypted copy of everything in your private space. You need the passphrase to restore it.",
+    "passphrase": "Backup passphrase (at least 8 characters)",
+    "create": "Create backup",
+    "created": "Backup downloaded.",
+    "tooShort": "The passphrase must be at least 8 characters."
+  },
+  "import": {
+    "title": "Restore backup",
+    "description": "Restore a backup file. This replaces everything currently in your private space.",
+    "file": "Backup file",
+    "passphrase": "Backup passphrase",
+    "pin": "Your current code",
+    "button": "Restore",
+    "ok": "Backup restored.",
+    "badPassphrase": "Wrong passphrase or damaged file.",
+    "badPin": "Wrong current code.",
+    "invalid": "This file is not a valid backup."
+  },
+  "summary": {
+    "title": "Readable summary",
+    "description": "Create a printable document of selected entries.",
+    "select": "Select entries",
+    "print": "Print",
+    "download": "Download",
+    "docTitle": "Personal record summary",
+    "entry": "Entry",
+    "date": "Date",
+    "hash": "Record hash",
+    "chainHead": "Latest chain head",
+    "integrityOk": "Integrity check passed",
+    "integrityFailed": "Integrity check failed",
+    "footer": "This document was created locally. Hashes help detect changes but are not legal proof.",
+    "empty": "No entries to export yet."
+  },
+  "confirm": {
+    "title": "Before you export",
+    "readable": "This file will be readable by anyone who opens it. Keep it somewhere safe.",
+    "encrypted": "This backup is encrypted. Keep it somewhere safe and remember your passphrase.",
+    "continue": "Continue"
   },
   "placeholder": {
     "title": "Export",

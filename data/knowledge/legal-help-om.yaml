@@ -1,0 +1,8 @@
+id: legal-help-om
+locale: om
+question: "Gargaarsa seeraa bilisaa eessaa argachuu nan danda'a?"
+answer: 'Waldaan Abukaattoota Dubartootaa Itoophiyaa (EWLA) gorsa seeraa bilisaa dubartootaaf sarara gargaarsa isaanii kenna. Wiixata walqixxee immoo filannoo seeraa kee beekuuf daawwachuu dandeessa.'
+resourceIds:
+  - ewla-helpline-7711
+tags:
+  - support

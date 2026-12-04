@@ -16,5 +16,41 @@
     "button": "Fe'i",
     "ios": "iPhone ykn iPad irratti Share banii Add to Home Screen filadhu.",
     "unavailable": "App kana fuula mana kee irratti dabaluuf menu browser kee fayyadami."
+  },
+  "autoLock": {
+    "title": "Of cufuu",
+    "minutes1": "1 min",
+    "minutes2": "2 min",
+    "minutes5": "5 min"
+  },
+  "pin": {
+    "title": "PIN jijjiiri",
+    "current": "PIN ammaa",
+    "new": "PIN haaraa (dijitaala 6+)",
+    "submit": "PIN jijjiiri",
+    "changed": "PIN jijjiirameera.",
+    "wrongCurrent": "PIN ammaan sirrii miti.",
+    "tooShort": "PIN haaraan gabaabaa dha."
+  },
+  "backup": {
+    "title": "Kuusaa fi baasuu",
+    "body": "Kuusaa icciitii uumuu ykn cuqulla galmeewwan kee dubbifamuu danda’u baasi.",
+    "open": "Baasuu fi kuusaa bani"
+  },
+  "help": {
+    "title": "Bakka kana akkamitti banuu",
+    "body": "Appii baasii bani, PIN kee qabxii irratti galchi, achiis qabxii kuusaa tuqiin turii qabadhu. App store, seenaa browser, ykn maqaan appii bakka kana hin mul’isu."
+  },
+  "danger": {
+    "title": "Hunda haqi",
+    "body": "Kun galmee, qunnamtii, karoora fi qindaa’ina meeshaa kana irra jiru hunda dhaabbataadhaan haqa. Deebisee hin argamne.",
+    "button": "Hunda haqi",
+    "cancel": "Dhiisi",
+    "confirm1Title": "Hunda haquu?",
+    "confirm1Body": "Deetaan icciitii meeshaa kana irra jiru hundi dhaabbataadhaan ni haqama.",
+    "confirm1Button": "Eeyyee, itti fufi",
+    "confirm2Title": "Guutummaatti mirkaneessitaa?",
+    "confirm2Body": "Tarkaanfii kana booda homaan deebisee argachuu hin danda’amuu.",
+    "confirm2Button": "Dhaabbataadhaan haqi"
   }
 }

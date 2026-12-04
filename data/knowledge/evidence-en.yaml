@@ -1,0 +1,7 @@
+id: evidence-en
+locale: en
+question: 'How can I keep evidence safe?'
+answer: 'You can write down what happened with dates and details, keep photos of injuries, and store them somewhere the person harming you cannot access. This app stores entries encrypted on your own device.'
+resourceIds: []
+tags:
+  - support

@@ -6,5 +6,38 @@
   "placeholder": {
     "title": "Karoora nageenyaa",
     "description": "Bu’uuri karoora nageenyaa asitti ijaarameera."
+  },
+  "wizard": {
+    "step": "Tarkaanfii {current} irraa {total}",
+    "back": "Duubatti",
+    "continue": "Itti fufi",
+    "save": "Karoora qabadhu"
+  },
+  "steps": {
+    "warningSigns": {
+      "title": "Mallattoo akeekkachiisaa",
+      "hint": "Haalli ykn amalli akkamiin balaan dhufaa jira akka isin beeksisu?"
+    },
+    "safePlaces": {
+      "title": "Bakka nageenya qabu deemuuf",
+      "hint": "Yoo bahuu barbaaddan saffisaan eessa deemuu dandeessa? Olla, maatii ykn bakka ummataa."
+    },
+    "trustedPeople": {
+      "title": "Namoota amanamoo",
+      "hint": "Eenyuu bilbiluu ykn isa bira deemuu dandeessa? Maqaa fi akkamitti isaan qunnamu akka dandeessu barreessi."
+    },
+    "documents": {
+      "title": "Dokumentoota fi meeshaalee qophii ta’an",
+      "hint": "Waa’ee, furtuu, maallaqa, qoricha, dokumentoota ijoollee — maal qopheessuu qabda?"
+    },
+    "codeWord": {
+      "title": "Jecha icciitii",
+      "hint": "Jecha ykn himicha nama amanamaaf ‘amma gargaarsa nan barbaada’ jechuun, warra kaan osoo hin beeksiisin, dubbachuu ykn erguu dandeessu."
+    }
+  },
+  "view": {
+    "title": "Karoora nageenyaa kee",
+    "edit": "Gulaali",
+    "print": "Maxxansi"
   }
 }

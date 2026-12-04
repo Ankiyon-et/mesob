@@ -5,7 +5,28 @@
     "disclaimer": "Information only. Consider reaching out to a trusted service for help."
   },
   "placeholder": {
-    "title": "Assistant",
+    "title": "Ask",
     "description": "The assistant foundation is ready."
+  },
+  "empty": {
+    "title": "Ask a question",
+    "body": "Ask about support services, your options, or what steps you can take. Answers come only from verified information."
+  },
+  "consent": {
+    "title": "Before you ask",
+    "body": "To answer, your question can be sent in plain text to our server. It is never stored or logged. You can instead answer offline on this device only, which may be less accurate.",
+    "online": "Send question securely",
+    "offline": "Keep everything on this device"
+  },
+  "thinking": "Thinking…",
+  "suggestions": {
+    "legal": "Where can I get free legal help?",
+    "police": "What happens if I go to the police?",
+    "medical": "Should I see a doctor after an assault?",
+    "shelter": "Where can I stay if home is not safe?"
+  },
+  "input": {
+    "placeholder": "Type your question…",
+    "send": "Send"
   }
 }

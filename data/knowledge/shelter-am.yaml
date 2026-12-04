@@ -1,0 +1,8 @@
+id: shelter-am
+locale: am
+question: 'ቤት ደህና ካልሆነ የት መቆየት እችላለሁ?'
+answer: 'እንደ AWSAD ያሉ የመጠለያ ቤቶች ለሴቶች ሚስጥራዊ መጠለያ ይሰጣሉ። እንዴት በደህና መድረስ እንደሚችሉ እንዲገዙዎ መጀመሪያ በስልክ ያግኙ።'
+resourceIds:
+  - awsad-shelter-addis
+tags:
+  - support

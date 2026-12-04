@@ -1,0 +1,8 @@
+id: reporting-cost-am
+locale: am
+question: 'ሪፖርት ማድረግ ወይም እርዳታ ማግኘት ወጪ አለው?'
+answer: 'በዚህ መተግበሪያ ውስጥ የተዘረዘሩ አገልግሎቶች፣ የፖሊስ አስቸኳይ መስመሮችን፣ የEWLA እርዳታ መስመርን እና የአንድ-ጫፍ ማዕከሎችን ጨምሮ፣ በነጻ ናቸው።'
+resourceIds:
+  - ewla-helpline-7711
+tags:
+  - support

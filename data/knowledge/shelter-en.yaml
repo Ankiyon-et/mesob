@@ -1,0 +1,8 @@
+id: shelter-en
+locale: en
+question: 'Where can I stay if home is not safe?'
+answer: 'Safe houses such as AWSAD provide confidential shelter for women. Contact them by phone first so they can guide you on how to arrive safely.'
+resourceIds:
+  - awsad-shelter-addis
+tags:
+  - support

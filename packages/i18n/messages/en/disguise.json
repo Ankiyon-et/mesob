@@ -21,5 +21,18 @@
   },
   "settings": {
     "title": "Settings"
+  },
+  "categories": {
+    "food": "Food",
+    "transport": "Transport",
+    "coffee": "Coffee",
+    "phone": "Phone credit",
+    "market": "Market",
+    "other": "Other"
+  },
+  "about": {
+    "title": "About",
+    "description": "A simple app for writing down daily expenses. Your notes stay on this device.",
+    "version": "Version {version}"
   }
 }

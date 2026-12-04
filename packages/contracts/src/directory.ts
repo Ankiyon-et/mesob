@@ -25,6 +25,9 @@ export const HelpResource = z.object({
   acceptsReferrals: z.boolean().default(false),
   publicKey: z.string().optional(),
   verifiedBy: z.string().min(1),
-  lastVerifiedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  lastVerifiedDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
 });
 export type HelpResource = z.infer<typeof HelpResource>;

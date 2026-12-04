@@ -1,0 +1,8 @@
+id: police-what-happens-am
+locale: am
+question: 'ወደ ፖሊስ ከሄድኩ ምን ይከሰታል?'
+answer: '991 በመደወል ወይም ጣቢያ በመሄድ ለፖሊስ ሪፖርት ማድረግ ይችላሉ። ከሴት ፖሊስ ጋር መነጋገር መጠየቅ ይችላሉ። መስክርዎን የመስጠት እና የሪፖርቱን ቅጂ የመውሰድ መብት አለዎት።'
+resourceIds:
+  - police-emergency-991
+tags:
+  - support

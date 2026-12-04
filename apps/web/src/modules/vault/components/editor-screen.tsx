@@ -1,14 +1,298 @@
 'use client';
 
-import { FoundationCard } from '@bruh/ui';
+import { Button, cn, ConfirmDialog, Input, Label, Textarea } from '@bruh/ui';
+import { Camera, ChevronLeft, Mic, Square } from '@bruh/ui';
 import { useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+import { useAppStore } from '@/shared/app-state/store';
+import {
+  addEntry,
+  deleteEntry,
+  getEntry,
+  saveMedia,
+  updateEntry,
+  type VaultEntry,
+} from '../lib/repo';
+import { createAudioRecorder, downscaleImage } from '../lib/media';
+
+const TAGS = ['physical', 'sexual', 'emotional', 'economic', 'online', 'other'] as const;
+
+type Attachment = Readonly<{ id: string; kind: 'photo' | 'audio' }>;
 
 export function EditorScreen() {
   const t = useTranslations('vault');
+  const tCommon = useTranslations('common');
+  const goTo = useAppStore((state) => state.goTo);
+  const params = useAppStore((state) => state.screenParams);
+  const editId = typeof params?.id === 'string' ? params.id : null;
+
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [occurredAt, setOccurredAt] = useState('');
+  const [approximate, setApproximate] = useState(false);
+  const [location, setLocation] = useState('');
+  const [tags, setTags] = useState<string[]>([]);
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const [recording, setRecording] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [loaded, setLoaded] = useState<VaultEntry | null>(null);
+  const recorderRef = useRef<ReturnType<typeof createAudioRecorder> | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!editId) return;
+    void getEntry(editId).then((entry) => {
+      if (!entry) return;
+      setLoaded(entry);
+      setTitle(entry.payload.title);
+      setDescription(entry.payload.description);
+      setOccurredAt(entry.payload.occurredAt ?? '');
+      setApproximate(Boolean(entry.payload.occurredAtApproximate));
+      setLocation(entry.payload.location ?? '');
+      setTags([...(entry.payload.tags ?? [])]);
+      setAttachments((entry.payload.mediaIds ?? []).map((id) => ({ id, kind: 'photo' as const })));
+    });
+  }, [editId]);
+
+  const toggleTag = (tag: string) => {
+    setTags((current) =>
+      current.includes(tag) ? current.filter((item) => item !== tag) : [...current, tag],
+    );
+  };
+
+  const onPhotoPicked = async (file: File) => {
+    setBusy(true);
+    try {
+      const bytes = await downscaleImage(file);
+      const id = await saveMedia(bytes);
+      setAttachments((current) => [...current, { id, kind: 'photo' }]);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const startRecording = () => {
+    recorderRef.current = createAudioRecorder(
+      (bytes) => {
+        setRecording(false);
+        void saveMedia(bytes).then((id) => {
+          setAttachments((current) => [...current, { id, kind: 'audio' }]);
+        });
+      },
+      () => setRecording(false),
+    );
+    setRecording(true);
+    void recorderRef.current.start();
+  };
+
+  const stopRecording = () => {
+    recorderRef.current?.stop();
+    recorderRef.current = null;
+  };
+
+  const save = async () => {
+    if (!title.trim() && !description.trim()) return;
+    setBusy(true);
+    try {
+      const payload = {
+        title: title.trim(),
+        description: description.trim(),
+        occurredAt: occurredAt || undefined,
+        occurredAtApproximate: approximate || undefined,
+        location: location.trim() || undefined,
+        tags: tags as Array<(typeof TAGS)[number]>,
+        mediaIds: attachments.map((attachment) => attachment.id),
+      };
+      if (editId) await updateEntry(editId, payload);
+      else await addEntry(payload);
+      goTo('entries');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const remove = async () => {
+    if (!editId) return;
+    setBusy(true);
+    try {
+      await deleteEntry(editId);
+      goTo('entries');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
-    <FoundationCard title={t('editor.title')}>
-      <p>{t('placeholder.description')}</p>
-    </FoundationCard>
+    <div className="flex flex-col gap-4 pb-8">
+      <div className="flex items-center gap-3">
+        <Button variant="ghost" className="min-h-12" onClick={() => goTo('entries')}>
+          <ChevronLeft aria-hidden className="size-5" />
+          {tCommon('actions.back')}
+        </Button>
+        <h1 className="text-foreground text-xl font-semibold">
+          {editId ? t('editor.editTitle') : t('editor.newTitle')}
+        </h1>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="entry-title">{t('editor.fieldTitle')}</Label>
+        <Input
+          id="entry-title"
+          value={title}
+          maxLength={120}
+          placeholder={t('editor.fieldTitlePlaceholder')}
+          onChange={(event) => setTitle(event.target.value)}
+        />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="entry-body">{t('editor.whatHappened')}</Label>
+        <Textarea
+          id="entry-body"
+          value={description}
+          rows={6}
+          maxLength={10_000}
+          placeholder={t('editor.whatHappenedPlaceholder')}
+          onChange={(event) => setDescription(event.target.value)}
+        />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="entry-when">{t('editor.when')}</Label>
+        <Input
+          id="entry-when"
+          type="datetime-local"
+          value={occurredAt}
+          onChange={(event) => setOccurredAt(event.target.value)}
+        />
+        <label className="text-muted-foreground flex min-h-12 items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={approximate}
+            onChange={(event) => setApproximate(event.target.checked)}
+            className="size-5"
+          />
+          {t('editor.approximate')}
+        </label>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="entry-where">{t('editor.where')}</Label>
+        <Input
+          id="entry-where"
+          value={location}
+          maxLength={200}
+          placeholder={t('editor.wherePlaceholder')}
+          onChange={(event) => setLocation(event.target.value)}
+        />
+      </div>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="text-foreground text-sm font-medium">{t('editor.tagsLabel')}</legend>
+        <div className="flex flex-wrap gap-2">
+          {TAGS.map((tag) => (
+            <Button
+              key={tag}
+              type="button"
+              variant={tags.includes(tag) ? 'default' : 'secondary'}
+              className={cn('min-h-12')}
+              onClick={() => toggleTag(tag)}
+            >
+              {t(`tags.${tag}`)}
+            </Button>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) void onPhotoPicked(file);
+            event.target.value = '';
+          }}
+        />
+        <Button
+          type="button"
+          variant="secondary"
+          className="min-h-12"
+          disabled={busy}
+          onClick={() => fileInputRef.current?.click()}
+        >
+          <Camera aria-hidden className="size-5" />
+          {t('editor.addPhoto')}
+        </Button>
+        {recording ? (
+          <Button type="button" variant="destructive" className="min-h-12" onClick={stopRecording}>
+            <Square aria-hidden className="size-5" />
+            {t('editor.stopRecording')}
+          </Button>
+        ) : (
+          <Button type="button" variant="secondary" className="min-h-12" onClick={startRecording}>
+            <Mic aria-hidden className="size-5" />
+            {t('editor.addAudio')}
+          </Button>
+        )}
+        {recording ? (
+          <span className="text-destructive text-sm" role="status">
+            {t('editor.recording')}
+          </span>
+        ) : null}
+      </div>
+
+      {attachments.length > 0 ? (
+        <ul className="flex flex-wrap gap-2">
+          {attachments.map((attachment) => (
+            <li
+              key={attachment.id}
+              className="border-border flex items-center gap-2 rounded-md border px-3 py-2 text-sm"
+            >
+              {attachment.kind === 'photo' ? t('editor.photoAdded') : t('editor.audioAdded')}
+              <button
+                type="button"
+                className="text-muted-foreground underline"
+                onClick={() =>
+                  setAttachments((current) => current.filter((item) => item.id !== attachment.id))
+                }
+              >
+                {t('editor.removeAttachment')}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <Button className="min-h-14 w-full text-lg" disabled={busy} onClick={() => void save()}>
+        {t('editor.saveButton')}
+      </Button>
+
+      {editId && loaded ? (
+        <Button
+          variant="destructive"
+          className="min-h-12"
+          disabled={busy}
+          onClick={() => setConfirmDelete(true)}
+        >
+          {t('editor.deleteEntry')}
+        </Button>
+      ) : null}
+
+      <ConfirmDialog
+        open={confirmDelete}
+        title={t('editor.deleteEntry')}
+        description={t('editor.deleteConfirm')}
+        confirmLabel={t('editor.deleteEntry')}
+        cancelLabel={tCommon('actions.cancel')}
+        destructive
+        onConfirm={() => void remove()}
+        onCancel={() => setConfirmDelete(false)}
+      />
+    </div>
   );
 }

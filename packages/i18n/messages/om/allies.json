@@ -6,5 +6,27 @@
   "placeholder": {
     "title": "Quunnamtoota amanamoo",
     "description": "Meeshaaleen qopheessuu quunnamtoota amanamoo asitti ijaarameera."
+  },
+  "intro": {
+    "title": "Namoota amanamoo",
+    "body": "Namoota amanamtaan itti amantu dabali. Himichaan icciitii erguun appii ergaa keessan barreeffama salphaa duraanii qophaa’e saaqe ni bana. Appiin ofumaan homaa hin ergu."
+  },
+  "add": {
+    "title": "Nama amanamaa dabali",
+    "name": "Maqaa ykn maqaa mijataa",
+    "phone": "Lakkoofsa bilbilaa",
+    "phrase": "Himicha icciitii (filannoo)",
+    "submit": "Dabali"
+  },
+  "errors": {
+    "maxReached": "Namoota amanamoo 5 hanga dabala dandeessa."
+  },
+  "sendSms": "Ergaa icciitii ergi",
+  "delete": "Baasi",
+  "confirmDelete": {
+    "title": "Nama kana baasuu?",
+    "body": "Odeeffannoon isaa meeshaa kana irraa ni haqama.",
+    "confirm": "Baasi",
+    "cancel": "Dhiisi"
   }
 }

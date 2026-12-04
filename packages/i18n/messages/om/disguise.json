@@ -21,5 +21,18 @@
   },
   "settings": {
     "title": "Qindaa'ina"
+  },
+  "categories": {
+    "food": "Nyaata",
+    "transport": "Geejjiba",
+    "coffee": "Buna",
+    "phone": "Kaardii bilbilaa",
+    "market": "Gabaa",
+    "other": "Kan biraa"
+  },
+  "about": {
+    "title": "Waaʼee appii",
+    "description": "Baasii guyyaa guyyaan galmeessuuf appii salphaa. Hafteen kee meeshaa kana irratti qofa turan.",
+    "version": "Haala {version}"
   }
 }

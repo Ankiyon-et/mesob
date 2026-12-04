@@ -120,22 +120,29 @@ export async function nextChainHash(
   return sha256(encoder.encode(prev + iv + ciphertext + createdAt));
 }
 
+export const CHAIN_GENESIS = '0'.repeat(64);
+
+/**
+ * Verifies a full hash chain starting from the genesis value. Every envelope's
+ * chainHash is recomputed, including the first — passing a subset that does not
+ * start at the real first envelope correctly fails verification.
+ */
 export async function verifyChain(envelopes: readonly ChainEnvelope[], expectedChainHead?: string) {
   if (expectedChainHead !== undefined) {
     const latest = envelopes.at(-1);
     if (!latest || latest.chainHash !== expectedChainHead) return false;
   }
 
-  for (let index = 1; index < envelopes.length; index += 1) {
-    const previous = envelopes[index - 1]!;
-    const current = envelopes[index]!;
+  let previousChainHash = CHAIN_GENESIS;
+  for (const envelope of envelopes) {
     const expected = await nextChainHash(
-      previous.chainHash,
-      current.iv,
-      current.ciphertext,
-      current.createdAt,
+      previousChainHash,
+      envelope.iv,
+      envelope.ciphertext,
+      envelope.createdAt,
     );
-    if (expected !== current.chainHash) return false;
+    if (expected !== envelope.chainHash) return false;
+    previousChainHash = envelope.chainHash;
   }
   return true;
 }

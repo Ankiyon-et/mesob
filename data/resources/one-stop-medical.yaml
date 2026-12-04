@@ -1,0 +1,24 @@
+id: one-stop-center-addis
+slug: one-stop-center-addis
+name:
+  en: One-Stop Center (Hospital-Based)
+  am: የአንድ-ጫፍ ማዕከል (በሆስፒታል)
+  om: Wiixata Walqixxee (Hospitaala)
+description:
+  en: Hospital-based one-stop center for survivors offering medical examination, documentation and psychosocial first aid.
+  am: ለተጎዱ ሰዎች የሕክምና ምርመራ፣ ሰነድ እና የስነ-ልቦና የመጀመሪያ እርዳታ የሚሰጥ በሆስፒታል የሚገኝ የአንድ-ጫፍ ማዕከል።
+  om: Wiixata walqixxee muddamaa ta'e kan qorannoo fayyaa, dokumentii fi gargaarsa xiinsammuu jalqabaa kennu.
+category: medical
+phones:
+  - '0115510000'
+region: addis-ababa
+hours:
+  en: 24 hours, every day
+  am: 24 ሰዓት፣ ዕለት ቀን
+  om: Sa'aatii 24, guyyaan guyyaan
+servicesOffered:
+  - medical examination
+  - psychosocial first aid
+isFree: true
+acceptsReferrals: false
+verifiedBy: pending-r4-verification

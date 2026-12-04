@@ -21,5 +21,18 @@
   },
   "settings": {
     "title": "ቅንብሮች"
+  },
+  "categories": {
+    "food": "ምግብ",
+    "transport": "ትራንስፖርት",
+    "coffee": "ቡና",
+    "phone": "የስልክ ክረዲት",
+    "market": "ገበያ",
+    "other": "ሌላ"
+  },
+  "about": {
+    "title": "ስለ መተግበሪያው",
+    "description": "የዕለት ወጪዎችን ለመመዝገብ ቀላል መተግበሪያ። ማስታወሻዎችዎ በዚህ መሣሪያ ላይ ብቻ ይቀመጣሉ።",
+    "version": "ስሪት {version}"
   }
 }

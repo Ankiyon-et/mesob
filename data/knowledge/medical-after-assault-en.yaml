@@ -1,0 +1,8 @@
+id: medical-after-assault-en
+locale: en
+question: 'Should I see a doctor after an assault?'
+answer: 'Yes. A medical examination within 72 hours can document injuries and provide important care, including emergency contraception and infection prevention. One-stop centers provide this confidentially and free of charge.'
+resourceIds:
+  - one-stop-center-addis
+tags:
+  - support

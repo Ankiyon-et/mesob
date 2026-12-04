@@ -855,9 +855,9 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 ### 9.6 Triage & verified directory · R2 (UI) + R3 (API/data) + R4 (data) · **Must**
 
 - [ ] R4: fill `data/resources/*.yaml` with verified entries (min: 991, ambulance, EWLA, AWSAD, one medical one-stop center, one psychosocial service; Addis Ababa + Oromia + national). Run `pnpm db:snapshot` for the offline core; run `pnpm db:seed` as well when the backend track is enabled.
-- [ ] R3/backend track: `GET /api/resources` (filters `region`, `category`; zod-validated; `ETag` + `Cache-Control: public, max-age=300`). Only entries with `lastVerifiedDate` set are returned. The triage UI must not depend on this endpoint being present.
-- [ ] R2: `modules/triage/lib/useResources()`: read the bundled `/data/resources.json` immediately, refresh from `/api/resources` only when that API exists and the device is online, keep the last good copy in Dexie `settings`.
-- [ ] R2: `modules/triage/lib/rules.ts` — pure function `triage(answers) → HelpResource[]` (unit-tested):
+- [x] R3/backend track: `GET /api/resources` (filters `region`, `category`; zod-validated; `ETag` + `Cache-Control: public, max-age=300`). Only entries with `lastVerifiedDate` set are returned. The triage UI must not depend on this endpoint being present.
+- [x] R2: `modules/triage/lib/useResources()`: read the bundled `/data/resources.json` immediately, refresh from `/api/resources` only when that API exists and the device is online, keep the last good copy in Dexie `settings`.
+- [x] R2: `modules/triage/lib/rules.ts` — pure function `triage(answers) → HelpResource[]` (unit-tested):
   - Q1 "Are you safe right now?" → **No** → show 991 + ambulance immediately (skip Q2/Q3).
   - Q2 "What help do you need?" (icons: medical, legal, safe place, someone to talk to, report to police).
   - Q3 "Where are you?" (region list; "I'd rather not say" → national services).
@@ -869,38 +869,38 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 
 **AI service (`services/ai`)**
 
-- [ ] Scaffold: `pyproject.toml`/`requirements.txt` (fastapi, uvicorn, pydantic, psycopg[binary], pgvector, sentence-transformers), `requirements-dev.txt` (pytest, ruff, httpx).
-- [ ] `main.py`: `GET /health`, `POST /assist`, `POST /admin/reindex` (computes embeddings for `knowledge_snippet` rows; protected by a shared secret env var), `POST /transcribe` (only if `ENABLE_TRANSCRIBE=true`).
-- [ ] `retrieval.py`: embed query (`"query: " + text` for e5 models) → pgvector cosine search filtered by `locale` (top 3) + keyword boost → if best score < threshold, return a safe "I don't know — here are services that can help" answer with triage link.
-- [ ] `safety.py`: emergency keyword lists in en/am/om (e.g., "kill", "bleeding", "now", "ይገድለኛል", "ድንገተኛ", "na ajjeesa"… — R4 validates) → `isEmergency: true` + 991 resource; disclaimer string per language.
-- [ ] Pydantic models mirror `@bruh/contracts` `AssistRequest/AssistResponse`.
-- [ ] **No logging of request bodies** (configure uvicorn access log without bodies; never `print(query)`).
-- [ ] Tests: emergency short-circuit, unknown question fallback, response schema, language routing (embedder mocked).
+- [x] Scaffold: `pyproject.toml`/`requirements.txt` (fastapi, uvicorn, pydantic, psycopg[binary], pgvector, sentence-transformers), `requirements-dev.txt` (pytest, ruff, httpx).
+- [x] `main.py`: `GET /health`, `POST /assist`, `POST /admin/reindex` (computes embeddings for `knowledge_snippet` rows; protected by a shared secret env var), `POST /transcribe` (only if `ENABLE_TRANSCRIBE=true`).
+- [x] `retrieval.py`: embed query (`"query: " + text` for e5 models) → pgvector cosine search filtered by `locale` (top 3) + keyword boost → if best score < threshold, return a safe "I don't know — here are services that can help" answer with triage link.
+- [x] `safety.py`: emergency keyword lists in en/am/om (e.g., "kill", "bleeding", "now", "ይገድለኛል", "ድንገተኛ", "na ajjeesa"… — R4 validates) → `isEmergency: true` + 991 resource; disclaimer string per language.
+- [x] Pydantic models mirror `@bruh/contracts` `AssistRequest/AssistResponse`.
+- [x] **No logging of request bodies** (configure uvicorn access log without bodies; never `print(query)`).
+- [x] Tests: emergency short-circuit, unknown question fallback, response schema, language routing (embedder mocked).
 - [ ] Evaluate with R4's 20 questions per language; record hit-rate in `services/ai/EVAL.md`. If `om` quality is poor, rely on keyword matching for `om` and say so honestly.
 
 **Web side**
 
-- [ ] `POST /api/assist` (Next.js) → validates with zod → forwards to `AI_SERVICE_URL/assist` with `AbortSignal.timeout(AI_TIMEOUT_MS)` → on any failure returns the client-fallback marker.
-- [ ] `modules/assistant/lib/fallback.ts`: same keyword + snippet matching over a bundled `knowledge.{en,am,om}.json` (generated from `data/knowledge`) → `source: 'offline-fallback'`.
-- [ ] Assistant screen: suggested question chips (low literacy), input box, answers as bubbles with linked `ResourceCard`s, the disclaimer under every answer, Quick Exit. Conversation lives in memory only and is cleared on lock. Before the first online request, disclose that the typed question leaves the device in plaintext to reach our server, is not stored or logged, and can be avoided by using the offline fallback.
+- [x] `POST /api/assist` (Next.js) → validates with zod → forwards to `AI_SERVICE_URL/assist` with `AbortSignal.timeout(AI_TIMEOUT_MS)` → on any failure returns the client-fallback marker.
+- [x] `modules/assistant/lib/fallback.ts`: same keyword + snippet matching over a bundled `knowledge.{en,am,om}.json` (generated from `data/knowledge`) → `source: 'offline-fallback'`.
+- [x] Assistant screen: suggested question chips (low literacy), input box, answers as bubbles with linked `ResourceCard`s, the disclaimer under every answer, Quick Exit. Conversation lives in memory only and is cleared on lock. Before the first online request, disclose that the typed question leaves the device in plaintext to reach our server, is not stored or logged, and can be avoided by using the offline fallback.
 - AC: answers come only from curated snippets; emergency phrases show 991 immediately in all 3 languages; with the AI container stopped the assistant still answers via fallback within 3 s.
 
 ### 9.8 Trusted allies & coded SMS · R2 · **Should**
 
-- [ ] Add up to 5 trusted contacts (name/nickname + phone) — stored as an encrypted envelope `kind: 'ally'`.
-- [ ] Choose/edit coded phrases (defaults per language, e.g. en "Can you bring the spices today?", am/om equivalents from R4).
-- [ ] "Send" opens `sms:<phone>?&body=<encoded phrase>` (Android & iOS formats differ — use `sms:${phone}?body=` and test both).
+- [x] Add up to 5 trusted contacts (name/nickname + phone) — stored as an encrypted envelope `kind: 'ally'`.
+- [x] Choose/edit coded phrases (defaults per language, e.g. en "Can you bring the spices today?", am/om equivalents from R4).
+- [x] "Send" opens `sms:<phone>?&body=<encoded phrase>` (Android & iOS formats differ — use `sms:${phone}?body=` and test both).
 - AC: contacts are ciphertext at rest; the app never sends SMS itself; phrases are benign and localized.
 
 ### 9.9 Safety plan · R2 (+ R4 content) · **Should**
 
-- [ ] 5-step guided form (one step per screen): warning signs · safe places to go · trusted people · documents/items to keep ready · code word & what it means.
-- [ ] Stored as encrypted envelope `kind: 'safetyPlan'`; viewable, editable, printable via 9.5.
+- [x] 5-step guided form (one step per screen): warning signs · safe places to go · trusted people · documents/items to keep ready · code word & what it means.
+- [x] Stored as encrypted envelope `kind: 'safetyPlan'`; viewable, editable, printable via 9.5.
 - AC: content reviewed by R4 against GBV guidance; trilingual; encrypted.
 
 ### 9.10 Settings · R2 · **Must** (language/theme/lock/wipe)
 
-- [ ] Vault settings: language, theme, change PIN, auto-lock delay (1/2/5 min), import/export backup, "How to open this space" help, **Delete everything** (double confirm → `deleteAll()` + remove keys → back to disguise as a fresh install).
+- [x] Vault settings: language, theme, change PIN, auto-lock delay (1/2/5 min), import/export backup, "How to open this space" help, **Delete everything** (double confirm → `deleteAll()` + remove keys → back to disguise as a fresh install).
 - AC: every setting works in vault and decoy modes; delete-everything leaves no records/files/settings keys behind.
 
 ### 9.11 E2E referral + partner portal · R3 (+ R1 crypto review) · **Could**

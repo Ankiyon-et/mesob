@@ -5,11 +5,17 @@ import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import type { ComponentType } from 'react';
 import { clearDek } from '../../access';
-import { useQuickExit } from '../../exit';
+import { useQuickExit, useQuickExitHotkey } from '../../exit';
 import { PrivateMessagesProvider } from '@/shared/i18n/private-messages-provider';
 import { useAppStore, type Screen } from '@/shared/app-state/store';
 import { useIdleTimer } from '@/shared/lib/use-idle-timer';
+import { useLocale } from 'next-intl';
+import { useEffect, useState } from 'react';
+import { seedDecoyEntries } from '../lib/decoy';
+import { revokeAllBlobUrls } from '../lib/media';
+import { resetMemoryBackend } from '../lib/storage';
 import { useVisibilityChange } from '@/shared/lib/use-visibility-change';
+import { db } from '@/shared/storage/db';
 
 const loading = () => <div className="min-h-40" aria-hidden />;
 
@@ -84,14 +90,33 @@ function VaultShellContent() {
   const lock = useAppStore((state) => state.lock);
   const quickExit = useQuickExit();
   const ActiveScreen = screens[screen] ?? VaultHomeScreen;
+  const mode = useAppStore((state) => state.mode);
+  const locale = useLocale();
+
+  useEffect(() => {
+    if (mode === 'decoy' && (locale === 'en' || locale === 'am' || locale === 'om')) {
+      void seedDecoyEntries(locale);
+    }
+  }, [mode, locale]);
 
   const lockVault = () => {
+    revokeAllBlobUrls();
+    resetMemoryBackend();
     clearDek();
     lock();
   };
 
-  useIdleTimer(120_000, lockVault);
+  const [autoLockMs, setAutoLockMs] = useState(120_000);
+  useEffect(() => {
+    void db.settings.get('cfg_autolock_ms').then((row) => {
+      const value = (row?.value as { ms?: number } | undefined)?.ms;
+      if (typeof value === 'number') setAutoLockMs(value);
+    });
+  }, [screen]);
+
+  useIdleTimer(autoLockMs, lockVault);
   useVisibilityChange(lockVault);
+  useQuickExitHotkey(quickExit);
 
   return (
     <div className="bg-background flex min-h-screen flex-col">

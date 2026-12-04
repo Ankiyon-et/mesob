@@ -1,0 +1,8 @@
+id: police-what-happens-om
+locale: om
+question: "Poolisii biyyuutti maal ta'a?"
+answer: '991 bilbiluun ykn buufatti deemuun poolisiif gabaasuu dandeessa. Dubartii poolisii waliin haasofuu gaafachuu dandeessa. Mirga ibsa kee kennuu fi galmee gabaasaa fudhachuu qabda.'
+resourceIds:
+  - police-emergency-991
+tags:
+  - support

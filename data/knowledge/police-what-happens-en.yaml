@@ -1,0 +1,8 @@
+id: police-what-happens-en
+locale: en
+question: 'What happens if I go to the police?'
+answer: 'You can report to the police by calling 991 or visiting a station. You can ask to speak with a female officer. You have the right to give your statement and receive a copy of the report.'
+resourceIds:
+  - police-emergency-991
+tags:
+  - support

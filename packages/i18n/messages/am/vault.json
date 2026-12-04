@@ -1,27 +1,79 @@
 {
-  "entries": {
-    "title": "መዝገቦች",
-    "count": "{count, plural, one {# መዝገብ} other {# መዝገቦች}}",
-    "empty": "እስካሁን ምዝገባ የለም።"
-  },
-  "editor": {
-    "saveButton": "መዝገብ አስቀምጥ",
-    "title": "አርታዒ"
-  },
   "title": "የግል ቦታ",
   "nav": {
-    "label": "የግል ዳስስ",
+    "label": "የግል አሰሳ",
     "home": "መነሻ",
-    "entries": "ምዝገባዎች",
+    "entries": "መዝገቦች",
     "triage": "ድጋፍ",
     "assistant": "ረዳት",
     "settings": "ቅንብሮች"
   },
   "home": {
-    "emptyTitle": "እስካሁን ከዚህ ምንም የለም",
-    "emptyDescription": "የተቀመጡ ነገሮችዎ የvault ባህሪዎች ከተገነቡ በኋላ እዚህ ይታያሉ።"
+    "emptyTitle": "እስካሁን ካለ ነገር የለም",
+    "emptyDescription": "የተቀመጡት ነገሮች እዚህ ይታያሉ።",
+    "welcome": "የግል ቦታዎ",
+    "entriesSummary": "{count, plural, one {# መዝገብ} other {# መዝገቦች}} ተቀምጧል",
+    "newEntry": "አዲስ መዝገብ",
+    "viewEntries": "መዝገቦችን ይመልከቱ",
+    "integrityOk": "የታማኝነት ማረጋገጫ አልፏል",
+    "integrityFailed": "የታማኝነት ማረጋገጫ አላለፈም",
+    "integrityChecking": "ታማኝነት በመፈተሽ ላይ…",
+    "dangerNow": "አሁን በአደጋ ላይ ነኝ"
+  },
+  "tags": {
+    "physical": "አካላዊ",
+    "sexual": "ወሲባዊ",
+    "emotional": "ስሜታዊ",
+    "economic": "ኢኮኖሚያዊ",
+    "online": "የመስመር ላይ",
+    "other": "ሌላ"
+  },
+  "entries": {
+    "title": "መዝገቦች",
+    "count": "{count, plural, one {# መዝገብ} other {# መዝገቦች}}",
+    "empty": "እስካሁን ምንም መዝገብ የለም።",
+    "emptyHint": "ዝግጁ ሲሆኑ የሆነውን ነገር መጻፍ ይችላሉ። እዚህ ያለ ሁሉ ነገር በዚህ መሣሪያ ላይ ምስጢራዊ በመሆኑ ነው የሚቀመጠው።",
+    "newEntry": "አዲስ መዝገብ"
+  },
+  "editor": {
+    "saveButton": "መዝገብ አስቀምጥ",
+    "title": "አርታዒ",
+    "newTitle": "አዲስ መዝገብ",
+    "editTitle": "መዝገብ አርትዕ",
+    "fieldTitle": "ርዕስ",
+    "fieldTitlePlaceholder": "አጭር ርዕስ",
+    "whatHappened": "ምን ሆነ",
+    "whatHappenedPlaceholder": "የሚፈልጉትን መጠን ይጻፉ።",
+    "when": "መቼ ሆነ",
+    "approximate": "ቀኑ ወይም ሰዓቱ ግምት ነው",
+    "where": "የት",
+    "wherePlaceholder": "አማራጭ",
+    "tagsLabel": "መለያዎች",
+    "addPhoto": "ፎቶ ጨምር",
+    "addAudio": "ድምጽ ጨምር",
+    "recording": "በመቅረጽ ላይ…",
+    "stopRecording": "አቁም",
+    "photoAdded": "ፎቶ ተያይዟል",
+    "audioAdded": "ድምጽ ተያይዟል",
+    "removeAttachment": "አስወግድ",
+    "deleteEntry": "መዝገብ ሰርዝ",
+    "deleteConfirm": "ይህን መዝገብ እስከማይመለስ ድረስ ልሰርዝ?",
+    "saved": "ተቀምጧል"
+  },
+  "detail": {
+    "title": "መዝገብ",
+    "integrityOk": "የታማኝነት ማረጋገጫ አልፏል",
+    "integrityFailed": "የታማኝነት ማረጋገጫ አላለፈም",
+    "integrityNotice": "ይህ ማረጋገጫ በዚህ መሣሪያ ውስጥ መቀየርን ለመለየት ይረዳል። ህጋዊ ማስረጃ አይደለም።",
+    "edit": "አርትዕ",
+    "when": "መቼ",
+    "where": "የት",
+    "approximate": "ግምት",
+    "photo": "ፎቶ",
+    "audio": "ድምጽ",
+    "notFound": "ይህ መዝገብ ሊገኝ አልቻለም።"
   },
   "placeholder": {
-    "description": "የዚህ ማያ ገጽ መሰረት ዝግጁ ነው። የተመሰጠረ ማከማቻ ባህሪ በኋለኛ ደረጃ ይተገበራል።"
+    "description": "የዚህ ማያ መሰረት ዝግጁ ነው። የተመሰጠረ ማስቀመጫ በሚቀጥለው ደረጃ ይተገበራል።"
   }
 }

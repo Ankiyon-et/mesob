@@ -1,0 +1,9 @@
+id: someone-to-talk-en
+locale: en
+question: 'Who can I talk to about what happened?'
+answer: 'Trained counselors at women support organizations and one-stop centers provide free psychosocial support. You do not have to report to the police to receive counseling.'
+resourceIds:
+  - ewla-helpline-7711
+  - one-stop-center-addis
+tags:
+  - support

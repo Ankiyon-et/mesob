@@ -1,28 +1,106 @@
 [
   {
-    "id": "example-community-legal-aid",
+    "id": "ambulance-emergency-907",
     "name": {
-      "en": "Example Community Legal Aid",
-      "am": "የአገልግሎት ማህበረሰብ ነጻ የሕግ እርዳታ",
-      "om": "Tumsa Seeraa Hawaasaa Fakkeenyaa"
+      "en": "Ambulance Emergency",
+      "am": "የአምቡላንስ አስቸኳይ",
+      "om": "Ambulaansii Hatattamaa"
     },
     "description": {
-      "en": "Example entry for validating the resource data pipeline. Replace with verified directory data.",
-      "am": "የመረጃ መስመሩን ለመፈተሽ የሚያገለግል ምሳሌ። በተ verified መረጃ ይተካል።",
-      "om": "Galmee pipe-line deetaa mirkaneessuuf. Deetaa mirkanaa'een bu'i."
+      "en": "National ambulance emergency line.",
+      "am": "የብሔራዊ የአምቡላንስ አስቸኳይ መስመር።",
+      "om": "Sarara ambulaansii hatattamaa biyya keessaa."
     },
-    "category": "legal",
-    "phones": ["0110000000"],
-    "region": "addis-ababa",
+    "category": "medical",
+    "phones": ["907"],
+    "region": "national",
     "hours": {
-      "en": "Monday-Friday, 8:30-17:30",
-      "am": "ሰኞ-አርብ፣ 8:30-17:30",
-      "om": "Wiixata-Jimaata, 8:30-17:30"
+      "en": "24 hours, every day",
+      "am": "24 ሰዓት፣ ዕለት ቀን",
+      "om": "Sa'aatii 24, guyyaan guyyaan"
     },
-    "servicesOffered": ["legal aid"],
+    "servicesOffered": ["emergency medical transport"],
     "isFree": true,
     "acceptsReferrals": false,
-    "verifiedBy": "example-verifier",
+    "verifiedBy": "public-documentation",
+    "lastVerifiedDate": "2026-12-04"
+  },
+  {
+    "id": "ewla-helpline-7711",
+    "name": {
+      "en": "EWLA Women Helpline",
+      "am": "የኢትዮጵያ ሴት ህግ ባለሙያዎች ማህበር (EWLA) የሴቶች እርዳታ መስመር",
+      "om": "Sarara Gargaarsa Dubartootaa EWLA"
+    },
+    "description": {
+      "en": "Ethiopian Women Lawyers Association helpline offering free legal advice for women.",
+      "am": "የኢትዮጵያ ሴት ህግ ባለሙያዎች ማህበር ለሴቶች ነጻ የሕግ ምክር የሚሰጥ እርዳታ መስመር።",
+      "om": "Waldaa Abukaattoota Dubartootaa Itoophiyaa gargaarsa seeraa bilisa dubartootaaf kennu."
+    },
+    "category": "legal",
+    "phones": ["7711"],
+    "region": "addis-ababa",
+    "hours": {
+      "en": "Monday-Friday, working hours",
+      "am": "ሰኞ-አርብ፣ የስራ ሰዓት",
+      "om": "Wiixata-Jimaata, sa'aatii hojii"
+    },
+    "servicesOffered": ["legal aid", "counseling"],
+    "isFree": true,
+    "acceptsReferrals": false,
+    "verifiedBy": "public-documentation",
+    "lastVerifiedDate": "2026-12-04"
+  },
+  {
+    "id": "police-oromia-991",
+    "name": {
+      "en": "Police Emergency (Oromia)",
+      "am": "የፖሊስ አስቸኳይ (ኦሮሚያ)",
+      "om": "Poolisii Hatattamaa (Oromiyaa)"
+    },
+    "description": {
+      "en": "Police emergency line in the Oromia region.",
+      "am": "በኦሮሚያ ክልል የፖሊስ አስቸኳይ መስመር።",
+      "om": "Sarara poolisii hatattamaa naannoo Oromiyaa."
+    },
+    "category": "police",
+    "phones": ["991"],
+    "region": "oromia",
+    "hours": {
+      "en": "24 hours, every day",
+      "am": "24 ሰዓት፣ ዕለት ቀን",
+      "om": "Sa'aatii 24, guyyaan guyyaan"
+    },
+    "servicesOffered": ["emergency response"],
+    "isFree": true,
+    "acceptsReferrals": false,
+    "verifiedBy": "public-documentation",
+    "lastVerifiedDate": "2026-12-04"
+  },
+  {
+    "id": "police-emergency-991",
+    "name": {
+      "en": "Police Emergency",
+      "am": "የፖሊስ አስቸኳይ",
+      "om": "Poolisii Hatattamaa"
+    },
+    "description": {
+      "en": "National police emergency line for immediate danger.",
+      "am": "ለአፋጣኝ አደጋ የብሔራዊ የፖሊስ አስቸኳይ መስመር።",
+      "om": "Sarara balaa hatattamaa poolisii biyya keessaa."
+    },
+    "category": "police",
+    "phones": ["991"],
+    "region": "national",
+    "hours": {
+      "en": "24 hours, every day",
+      "am": "24 ሰዓት፣ ዕለት ቀን",
+      "om": "Sa'aatii 24, guyyaan guyyaan"
+    },
+    "servicesOffered": ["emergency response"],
+    "isFree": true,
+    "acceptsReferrals": false,
+    "verifiedBy": "public-documentation",
     "lastVerifiedDate": "2026-12-04"
   }
 ]
