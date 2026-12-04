@@ -15,6 +15,7 @@ import { changePin, deleteEverything, MIN_PIN_LENGTH } from '../../access';
 import { useAppStore } from '@/shared/app-state/store';
 import { db } from '@/shared/storage/db';
 import { InstallHint } from './install-hint';
+import { useDiscreet } from '@/shared/lib/use-discreet';
 
 const AUTOLOCK_KEY = 'cfg_autolock_ms';
 
@@ -27,6 +28,7 @@ export function SettingsScreen() {
   const [confirmWipe, setConfirmWipe] = useState(false);
   const [confirmWipeFinal, setConfirmWipeFinal] = useState(false);
   const goTo = useAppStore((state) => state.goTo);
+  const [discreet, setDiscreet] = useDiscreet();
 
   useEffect(() => {
     void db.settings.get(AUTOLOCK_KEY).then((row) => {
@@ -145,6 +147,18 @@ export function SettingsScreen() {
 
       <FoundationCard title={t('help.title')}>
         <p className="text-muted-foreground text-sm whitespace-pre-wrap">{t('help.body')}</p>
+      </FoundationCard>
+
+      <FoundationCard title={t('discreet.title')}>
+        <p className="text-muted-foreground mb-3 text-sm">{t('discreet.body')}</p>
+        <Button
+          type="button"
+          variant={discreet ? 'default' : 'outline'}
+          className="min-h-12 w-full"
+          onClick={() => void setDiscreet(!discreet)}
+        >
+          {discreet ? t('discreet.on') : t('discreet.off')}
+        </Button>
       </FoundationCard>
 
       <InstallHint />

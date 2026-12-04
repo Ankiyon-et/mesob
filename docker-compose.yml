@@ -56,3 +56,14 @@ services:
 
 volumes:
   db-data:
+
+  telegram:
+    build:
+      context: .
+      dockerfile: docker/telegram.Dockerfile
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      RESOURCES_DIR: /app/data/resources
+    depends_on:
+      - db
+    profiles: ['full']

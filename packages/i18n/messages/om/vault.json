@@ -75,5 +75,15 @@
   },
   "placeholder": {
     "description": "Bu'uura iskiriniin kun qophiidha. Kuusduun iccitiidhaa weggii itti aanuu itti hojiirra oola."
+  },
+  "voice": {
+    "button": "Sagalee koo irraa qophaa'i",
+    "working": "Barreessaa jira…",
+    "error": "Barreessuun hin milkaa'ine. Sagaleen kee eessaa hin kuufamne.",
+    "consentTitle": "Sagalee barreessuuf erguu?",
+    "consentBody": "Sagaleen kee meeshaa kana irraa sirverii keenyatti ergama, yaadata keessatti qofa hojjetama, hin kuufamu. Qophaa'in gulaalamuu ni danda'ama.",
+    "consentConfirm": "Nan hubadhe, sagalee filadhu",
+    "consentCancel": "Dhiisi",
+    "unavailableOm": "Qophaa'iin sagalee Afaan Oromootti ammatti hin jiru."
   }
 }

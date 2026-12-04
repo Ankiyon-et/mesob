@@ -52,5 +52,11 @@
     "confirm2Title": "Guutummaatti mirkaneessitaa?",
     "confirm2Body": "Tarkaanfii kana booda homaan deebisee argachuu hin danda’amuu.",
     "confirm2Button": "Dhaabbataadhaan haqi"
+  },
+  "discreet": {
+    "title": "Haala dhoksuu",
+    "body": "Iskiriniin ni dukkanaa'a, jal'ina galmeewwanii tarree keessatti ni dhoksa.",
+    "on": "Baname",
+    "off": "Cufame"
   }
 }

@@ -6,7 +6,7 @@ from typing import Optional
 
 import psycopg
 import yaml  # type: ignore[import-untyped]
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from pydantic import BaseModel
 
 from models import AssistRequest, AssistResponse
@@ -178,10 +178,50 @@ def reindex(x_admin_secret: Optional[str] = Header(default=None)) -> ReindexResu
 
 class TranscribeResponse(BaseModel):
     transcript: str
+    date: str = ""
+    location: str = ""
+    summary: str = ""
+
+
+def extract_fields(transcript: str) -> dict[str, str]:
+    """Simple rule-based extraction of date/location/summary hints."""
+    import re
+
+    date_match = re.search(
+        r"(yesterday|today|last night|\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4})",
+        transcript,
+        re.IGNORECASE,
+    )
+    location = ""
+    loc_match = re.search(r"(?:in|at|near)\s+([A-Z][A-Za-z ]{2,30})", transcript)
+    if loc_match:
+        location = loc_match.group(1).strip()
+    summary = transcript[:120].strip()
+    return {"date": date_match.group(0) if date_match else "", "location": location, "summary": summary}
 
 
 @app.post("/transcribe", response_model=TranscribeResponse)
-def transcribe() -> TranscribeResponse:
+async def transcribe(file: UploadFile | None = File(default=None)) -> TranscribeResponse:
     if os.environ.get("ENABLE_TRANSCRIBE", "false").lower() != "true":
         raise HTTPException(status_code=404, detail="transcription disabled")
-    raise HTTPException(status_code=501, detail="transcription not implemented in this build")
+    if file is None:
+        raise HTTPException(status_code=400, detail="audio file required")
+    try:
+        from faster_whisper import WhisperModel  # lazy: heavy dependency
+    except ImportError as exc:
+        raise HTTPException(status_code=503, detail="whisper not installed") from exc
+    audio = await file.read()  # processed in memory only, never written or logged
+    if len(audio) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="audio too large")
+    import io
+
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    segments, _info = model.transcribe(io.BytesIO(audio))
+    transcript = " ".join(segment.text for segment in segments).strip()
+    fields = extract_fields(transcript)
+    return TranscribeResponse(
+        transcript=transcript,
+        date=fields["date"],
+        location=fields["location"],
+        summary=fields["summary"],
+    )

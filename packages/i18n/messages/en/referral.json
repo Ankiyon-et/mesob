@@ -1,0 +1,40 @@
+{
+  "intro": {
+    "title": "Share with an organization",
+    "body": "Choose exactly which entries to share. They are encrypted on this device so only the organization you pick can read them. Nothing is shared until you confirm."
+  },
+  "offline": {
+    "title": "You are offline",
+    "body": "Sharing with an organization needs a one-time internet connection. Your entries stay safely encrypted on this device."
+  },
+  "noOrgs": {
+    "title": "No organizations available",
+    "body": "No verified organizations are reachable right now. Try again when you are online."
+  },
+  "pick": {
+    "title": "Choose what to share",
+    "empty": "You have no entries yet.",
+    "continue": "Continue"
+  },
+  "preview": {
+    "title": "Review before sending",
+    "body": "This is exactly what {org} will receive. Nothing else leaves this device.",
+    "back": "Back",
+    "confirm": "Encrypt and send"
+  },
+  "sending": {
+    "title": "Encrypting and sending…",
+    "body": "Your entries are being encrypted on this device before upload."
+  },
+  "error": {
+    "title": "Sending failed",
+    "body": "The referral could not be sent. Nothing was shared.",
+    "retry": "Try again"
+  },
+  "done": {
+    "title": "Shared securely",
+    "body": "Your entries were encrypted and sent. Give the organization this case code when you contact them:",
+    "instructions": "Write this code down or remember it. The organization uses it to find your referral.",
+    "close": "Done"
+  }
+}

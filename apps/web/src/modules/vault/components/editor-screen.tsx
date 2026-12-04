@@ -4,6 +4,7 @@ import { Button, cn, ConfirmDialog, Input, Label, Textarea } from '@bruh/ui';
 import { Camera, ChevronLeft, Mic, Square } from '@bruh/ui';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
+import { VoiceDraftButton } from './voice-draft-button';
 import { useAppStore } from '@/shared/app-state/store';
 import {
   addEntry,
@@ -137,6 +138,14 @@ export function EditorScreen() {
 
       <div className="flex flex-col gap-2">
         <Label htmlFor="entry-title">{t('editor.fieldTitle')}</Label>
+        <VoiceDraftButton
+          onDraft={(draft) => {
+            if (draft.summary && !title) setTitle(draft.summary.slice(0, 120));
+            if (draft.transcript && !description) setDescription(draft.transcript);
+            if (draft.location && !location) setLocation(draft.location);
+            if (draft.date && !occurredAt) setOccurredAt(draft.date);
+          }}
+        />
         <Input
           id="entry-title"
           value={title}

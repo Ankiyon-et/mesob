@@ -38,7 +38,43 @@ async function main() {
   );
   const knowledge = readYamlFiles(path.join(repoRoot, 'data/knowledge'), validateKnowledge);
 
-  for (const resource of resources) {
+  const seedable = resources.filter((resource) => Boolean(resource.lastVerifiedDate));
+  if (seedable.length !== resources.length) {
+    // Demo partner organization + staff user for the referral flow.
+    // The demo private key is a static test key for local development only.
+    const demoPublicJwk = process.env.DEMO_ORG_PUBLIC_JWK;
+    if (demoPublicJwk) {
+      const org = await db.organization.upsert({
+        where: { id: 'demo-org' },
+        update: { publicKeyJwk: demoPublicJwk },
+        create: {
+          id: 'demo-org',
+          name: 'Demo Partner Organization',
+          publicKeyJwk: demoPublicJwk,
+          isVerified: true,
+        },
+      });
+      const { scryptSync, randomBytes } = await import('node:crypto');
+      const salt = randomBytes(16).toString('hex');
+      const hash = scryptSync(process.env.DEMO_ORG_PASSWORD ?? 'demo-password', salt, 64).toString(
+        'hex',
+      );
+      await db.partnerUser.upsert({
+        where: { email: 'demo@example.org' },
+        update: {},
+        create: {
+          orgId: org.id,
+          email: 'demo@example.org',
+          passwordHash: `${salt}:${hash}`,
+          role: 'staff',
+        },
+      });
+      process.stdout.write('seeded demo org + staff user\n');
+    }
+
+    process.stdout.write(`skipping ${resources.length - seedable.length} unverified resource(s)\n`);
+  }
+  for (const resource of seedable) {
     await db.resource.upsert({
       where: { id: resource.id },
       update: {

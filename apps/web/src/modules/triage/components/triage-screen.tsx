@@ -4,6 +4,7 @@ import { Button, FoundationCard, Phone } from '@bruh/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useResources } from '../hooks/use-resources';
+import { useAppStore } from '@/shared/app-state/store';
 import { triageResources, type TriageAnswers } from '../lib/rules';
 
 type Step = 0 | 1 | 2 | 3;
@@ -12,6 +13,7 @@ export function TriageScreen() {
   const t = useTranslations('triage');
   const resources = useResources();
   const locale = useLocale();
+  const goTo = useAppStore((state) => state.goTo);
   const [step, setStep] = useState<Step>(0);
   const [answers, setAnswers] = useState<Partial<TriageAnswers>>({});
 
@@ -42,6 +44,16 @@ export function TriageScreen() {
                   resource.description.en}
               </p>
               <div className="flex flex-col gap-2">
+                {resource.acceptsReferrals ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="min-h-12 w-full"
+                    onClick={() => goTo('referral')}
+                  >
+                    {t('result.refer')}
+                  </Button>
+                ) : null}
                 {resource.phones.map((phone) => (
                   <a
                     key={phone}

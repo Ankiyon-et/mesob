@@ -1,0 +1,40 @@
+{
+  "intro": {
+    "title": "Dhaabbata waliin qoodi",
+    "body": "Galmeewwan akkamii qooduu akka feetu sirriitti filadhu. Dhaabbanni filatte qofa dubbisu akka danda'uuf meeshaa kana irratti ni icciitama. Ati hin mirkaneessinnee homaan hin qoodi."
+  },
+  "offline": {
+    "title": "Oflaain jirta",
+    "body": "Dhaabbata waliin qooduuf walqabsiisa interneetaa yeroo tokkoo barbaachisa. Galmeewwan kee meeshaa kana irratti nagaan icciitamani turu."
+  },
+  "noOrgs": {
+    "title": "Dhaabbatni hin argamne",
+    "body": "Amma dhaabbata mirkanaa'e qunnamuu hin dandeenye. Onlaain yeroo taate irra deebi'ii yaali."
+  },
+  "pick": {
+    "title": "Maal qooduu akka feetu filadhu",
+    "empty": "Galmeewwan hin qabdu.",
+    "continue": "Itti fufi"
+  },
+  "preview": {
+    "title": "Osoo hin ergin dura ilaali",
+    "body": "{org} kun sirriitti isa argatu. Homaa biraa meeshaa kana irraa hin ba'u.",
+    "back": "Duubatti",
+    "confirm": "Iccitiiti ergi"
+  },
+  "sending": {
+    "title": "Iccitii godhaa ergaa jira…",
+    "body": "Galmeewwan kee ergamuu dura meeshaa kana irratti icciitamoo jiru."
+  },
+  "error": {
+    "title": "Erguun hin milkaa'ine",
+    "body": "Rifeeraali erguu hin dandeenye. Homaa hin qoodi.",
+    "retry": "Irra deebi'ii yaali"
+  },
+  "done": {
+    "title": "Nagaan qoodame",
+    "body": "Galmeewwan kee icciitamani ergaman. Dhaabata quunnamuutti koodii kanaaniis kenni:",
+    "instructions": "Koodii kana barreessi ykn niitii. Dhaabbatni rifeeraala kee argachuuf itti fayyada.",
+    "close": "Xumurame"
+  }
+}

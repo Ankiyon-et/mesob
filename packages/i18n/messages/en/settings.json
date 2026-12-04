@@ -52,5 +52,11 @@
     "confirm2Title": "Are you absolutely sure?",
     "confirm2Body": "There is no way to recover anything after this step.",
     "confirm2Button": "Delete permanently"
+  },
+  "discreet": {
+    "title": "Discreet mode",
+    "body": "Dims the screen and hides entry previews in the list.",
+    "on": "On",
+    "off": "Off"
   }
 }

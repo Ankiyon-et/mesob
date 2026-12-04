@@ -905,33 +905,33 @@ Ask the organizers: _"Is it allowed to prepare the repository, boilerplate, desi
 
 ### 9.11 E2E referral + partner portal · R3 (+ R1 crypto review) · **Could**
 
-- [ ] `@bruh/crypto`: `generateOrgKeyPair`, `encryptForOrg`, `decryptFromSurvivor` (+ round-trip test).
-- [ ] Partner auth (Better Auth or Auth.js credentials provider, password hashing, httpOnly session cookie) under `/partner`; seed one demo org + staff user.
+- [x] `@bruh/crypto`: `generateOrgKeyPair`, `encryptForOrg`, `decryptFromSurvivor` (+ round-trip test).
+- [x] Partner auth (Better Auth or Auth.js credentials provider, password hashing, httpOnly session cookie) under `/partner`; seed one demo org + staff user.
 - [ ] Partner onboarding: generate key pair **in the browser** → upload public JWK → private key exported as a passphrase-encrypted file the org keeps (and kept in their IndexedDB).
-- [ ] Survivor flow (from a resource card with `acceptsReferrals`): pick entries → preview exactly what will be shared → confirm → encrypt → `POST /api/referrals` → show **case code** (e.g., 6 characters, no ambiguous letters) + "Call them and give this code".
-- [ ] Partner inbox: list referrals (code, date, status) → open → decrypt in browser → mark opened/closed. Writes `AuditLog`.
+- [x] Survivor flow (from a resource card with `acceptsReferrals`): pick entries → preview exactly what will be shared → confirm → encrypt → `POST /api/referrals` → show **case code** (e.g., 6 characters, no ambiguous letters) + "Call them and give this code".
+- [x] Partner inbox: list referrals (code, date, status) → open → decrypt in browser → mark opened/closed. Writes `AuditLog`.
 - [ ] Partner directory editor: edit own org's resource entries (requires re-verification flag for admin).
 - AC: DB inspection shows referral payloads as ciphertext with only the documented routing metadata visible; only the right org can decrypt; survivor sees exactly what is shared before sending.
 
 ### 9.12 Voice-to-structured-log · R3 · **Could**
 
-- [ ] AI service `/transcribe`: `faster-whisper` (`small`, CPU int8), language `am` or `en`; simple rule-based extraction of date/location/summary; returns `TranscribeResponse`. Audio is processed in memory and discarded.
-- [ ] Web: in the entry editor, "Draft from my voice note" → explicit consent dialog ("Your recording will leave this device in plaintext, be sent to our server to be transcribed, processed in memory, and not stored") → fills editable fields.
-- [ ] `om` selected → button hidden with message "Voice drafting is not available in Afaan Oromoo yet."
+- [x] AI service `/transcribe`: `faster-whisper` (`small`, CPU int8), language `am` or `en`; simple rule-based extraction of date/location/summary; returns `TranscribeResponse`. Audio is processed in memory and discarded.
+- [x] Web: in the entry editor, "Draft from my voice note" → explicit consent dialog ("Your recording will leave this device in plaintext, be sent to our server to be transcribed, processed in memory, and not stored") → fills editable fields.
+- [x] `om` selected → button hidden with message "Voice drafting is not available in Afaan Oromoo yet."
 - AC: draft is always editable; failure leaves the encrypted audio untouched.
 
 ### 9.13 Basic-phone fallback (pick ONE) · R3 · **Could**
 
 - [ ] **Option A — USSD (Africa's Talking sandbox):** `POST /api/ussd` route in Next.js implementing the AT USSD protocol (`CON`/`END` text responses): language → need → region → list of verified numbers. Data from Postgres.
-- [ ] **Option B — Telegram bot:** small service (Python `python-telegram-bot` or Node `grammy`) as a Compose service: `/start` → language → need → region → numbers. No message storage.
+- [x] **Option B — Telegram bot:** small service (Python `python-telegram-bot` or Node `grammy`) as a Compose service: `/start` → language → need → region → numbers. No message storage.
 - AC: demoable from the AT simulator or Telegram on stage; same verified data as the app.
 
 ### 9.14 Extras · **Could**
 
 - [ ] Tigrinya (`ti`): add `messages/ti/*`, `ti` in `LOCALES`, `ti` values in data; font already supports Ethiopic.
-- [ ] Ethiopian calendar display in disguise + reports (vetted converter library or a small, tested conversion function).
+- [x] Ethiopian calendar display in disguise + reports (vetted converter library or a small, tested conversion function).
 - [ ] Pre-recorded audio prompts for triage questions in am/om (`<audio>` files, precached, ≤ 30 KB each).
-- [ ] Discreet mode: lowers screen brightness feel (dim overlay) and hides previews in the entries list.
+- [x] Discreet mode: lowers screen brightness feel (dim overlay) and hides previews in the entries list.
 
 ---
 

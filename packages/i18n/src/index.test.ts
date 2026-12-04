@@ -55,6 +55,7 @@ describe('@bruh/i18n', () => {
         'assistant',
         'settings',
         'partner',
+        'referral',
       ].sort(),
     );
 

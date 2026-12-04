@@ -75,5 +75,15 @@
   },
   "placeholder": {
     "description": "This screen foundation is ready. Encrypted storage behavior is implemented in a later phase."
+  },
+  "voice": {
+    "button": "Draft from my voice note",
+    "working": "Transcribing…",
+    "error": "Transcription failed. Your audio was not saved anywhere.",
+    "consentTitle": "Send audio for transcription?",
+    "consentBody": "Your recording will leave this device in plain text form, be sent to our server to be transcribed, processed in memory, and not stored. The draft stays editable.",
+    "consentConfirm": "I understand, choose audio",
+    "consentCancel": "Cancel",
+    "unavailableOm": "Voice drafting is not available in Afaan Oromoo yet."
   }
 }

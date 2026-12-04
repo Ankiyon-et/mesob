@@ -11,6 +11,7 @@ export type Screen =
   | 'safetyPlan'
   | 'allies'
   | 'export'
+  | 'referral'
   | 'settings';
 
 export type ScreenParams = Readonly<Record<string, string | number | boolean | undefined>>;

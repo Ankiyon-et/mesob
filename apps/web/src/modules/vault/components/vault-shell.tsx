@@ -16,6 +16,7 @@ import { revokeAllBlobUrls } from '../lib/media';
 import { resetMemoryBackend } from '../lib/storage';
 import { useVisibilityChange } from '@/shared/lib/use-visibility-change';
 import { db } from '@/shared/storage/db';
+import { useDiscreet } from '@/shared/lib/use-discreet';
 
 const loading = () => <div className="min-h-40" aria-hidden />;
 
@@ -47,6 +48,10 @@ const AlliesScreen = dynamic(() => import('../../allies').then((mod) => mod.Alli
   ssr: false,
   loading,
 });
+const ReferralScreen = dynamic(() => import('../../referral').then((mod) => mod.ReferralScreen), {
+  ssr: false,
+  loading,
+});
 const ExportScreen = dynamic(() => import('../../export').then((mod) => mod.ExportScreen), {
   ssr: false,
   loading,
@@ -65,6 +70,7 @@ const screens: Record<Screen, ComponentType> = {
   safetyPlan: SafetyPlanScreen,
   allies: AlliesScreen,
   export: ExportScreen,
+  referral: ReferralScreen,
   settings: SettingsScreen,
 };
 
@@ -107,6 +113,7 @@ function VaultShellContent() {
   };
 
   const [autoLockMs, setAutoLockMs] = useState(120_000);
+  const [discreet] = useDiscreet();
   useEffect(() => {
     void db.settings.get('cfg_autolock_ms').then((row) => {
       const value = (row?.value as { ms?: number } | undefined)?.ms;
@@ -124,6 +131,9 @@ function VaultShellContent() {
         <div className="text-foreground text-lg font-semibold">{t('title')}</div>
         <QuickExitButton onClick={quickExit} />
       </header>
+      {discreet ? (
+        <div className="pointer-events-none fixed inset-0 z-40 bg-black/40" aria-hidden />
+      ) : null}
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5 pb-24">
         <ActiveScreen />
       </main>

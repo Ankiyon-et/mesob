@@ -1,3 +1,5 @@
+export { formatEthiopianDate } from './ethiopian-date';
+
 export function formatDate(
   locale: string,
   value: Date | string | number,
