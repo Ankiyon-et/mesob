@@ -47,7 +47,7 @@
     },
     "servicesOffered": ["legal aid", "counseling"],
     "isFree": true,
-    "acceptsReferrals": false,
+    "acceptsReferrals": true,
     "verifiedBy": "public-documentation",
     "lastVerifiedDate": "2026-12-04"
   },

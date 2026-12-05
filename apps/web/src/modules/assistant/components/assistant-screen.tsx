@@ -3,9 +3,13 @@
 import type { AssistResponse } from '@bruh/contracts';
 import { Button, FoundationCard, Input } from '@bruh/ui';
 import { useLocale, useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useResources } from '../../triage';
 import { fallbackAssist, type KnowledgeSnippet } from '../lib/fallback';
+import { db } from '@/shared/storage/db';
+
+const CONSENT_KEY = 'cfg_assistant_consent';
+type ConsentChoice = 'unset' | 'online' | 'offline';
 
 type Message = Readonly<{
   role: 'user' | 'assistant';
@@ -35,9 +39,19 @@ export function AssistantScreen() {
   const [messages, setMessages] = useState<readonly Message[]>([]);
   const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
-  const [disclosed, setDisclosed] = useState(false);
+  const [consentChoice, setConsentChoice] = useState<ConsentChoice>('unset');
   const [consentOpen, setConsentOpen] = useState(false);
   const pendingQuestion = useRef<string | null>(null);
+
+  useEffect(() => {
+    void db.settings
+      .get(CONSENT_KEY)
+      .then((row) => {
+        const value = (row?.value as { online?: boolean } | undefined)?.online;
+        if (typeof value === 'boolean') setConsentChoice(value ? 'online' : 'offline');
+      })
+      .catch(() => undefined);
+  }, []);
 
   const answerOffline = async (question: string): Promise<AssistResponse> => {
     const snippets = await loadSnippets(locale);
@@ -72,17 +86,18 @@ export function AssistantScreen() {
     const trimmed = question.trim();
     if (!trimmed || pending) return;
     setInput('');
-    if (!disclosed && navigator.onLine) {
+    if (consentChoice === 'unset' && navigator.onLine) {
       pendingQuestion.current = trimmed;
       setConsentOpen(true);
       return;
     }
-    void ask(trimmed, disclosed);
+    void ask(trimmed, consentChoice === 'online');
   };
 
   const consent = (allowOnline: boolean) => {
     setConsentOpen(false);
-    setDisclosed(allowOnline);
+    setConsentChoice(allowOnline ? 'online' : 'offline');
+    void db.settings.put({ key: CONSENT_KEY, value: { online: allowOnline } });
     const question = pendingQuestion.current;
     pendingQuestion.current = null;
     if (question) void ask(question, allowOnline);
@@ -168,6 +183,16 @@ export function AssistantScreen() {
           </Button>
         ))}
       </div>
+
+      {consentChoice !== 'unset' && !consentOpen ? (
+        <button
+          type="button"
+          className="text-muted-foreground self-start text-xs underline"
+          onClick={() => setConsentOpen(true)}
+        >
+          {t('consent.change')}
+        </button>
+      ) : null}
 
       <form
         className="flex gap-2"

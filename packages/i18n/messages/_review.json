@@ -1839,6 +1839,96 @@
       "locale": "om",
       "key": "vault.title",
       "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.lock",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.showPassword",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "common.actions.hidePassword",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "settings.tools.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "settings.tools.safetyPlan",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "settings.tools.allies",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "export.summary.includeMedia",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "assistant.consent.change",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "am",
+      "key": "vault.editor.futureDate",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.lock",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.showPassword",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "common.actions.hidePassword",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "settings.tools.title",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "settings.tools.safetyPlan",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "settings.tools.allies",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "export.summary.includeMedia",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "assistant.consent.change",
+      "reason": "Machine-assisted draft; requires native-speaker review"
+    },
+    {
+      "locale": "om",
+      "key": "vault.editor.futureDate",
+      "reason": "Machine-assisted draft; requires native-speaker review"
     }
   ]
 }

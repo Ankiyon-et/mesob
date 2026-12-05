@@ -15,7 +15,12 @@ export type EncryptedEnvelope = z.infer<typeof EncryptedEnvelope>;
 export const IncidentPayload = z.object({
   title: z.string().max(120),
   description: z.string().max(10_000),
-  occurredAt: z.string().optional(),
+  occurredAt: z
+    .string()
+    .refine((value) => new Date(value).getTime() <= Date.now(), {
+      message: 'occurredAt must not be in the future',
+    })
+    .optional(),
   occurredAtApproximate: z.boolean().optional(),
   location: z.string().max(200).optional(),
   mediaIds: z.array(z.string().uuid()).default([]),

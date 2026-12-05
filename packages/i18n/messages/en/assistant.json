@@ -16,7 +16,8 @@
     "title": "Before you ask",
     "body": "To answer, your question can be sent in plain text to our server. It is never stored or logged. You can instead answer offline on this device only, which may be less accurate.",
     "online": "Send question securely",
-    "offline": "Keep everything on this device"
+    "offline": "Keep everything on this device",
+    "change": "Change"
   },
   "thinking": "Thinking…",
   "suggestions": {

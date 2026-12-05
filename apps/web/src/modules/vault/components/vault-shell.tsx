@@ -92,6 +92,7 @@ const navigationItems: readonly NavigationItem[] = [
 
 function VaultShellContent() {
   const t = useTranslations('vault');
+  const tCommon = useTranslations('common');
   const screen = useAppStore((state) => state.screen);
   const goTo = useAppStore((state) => state.goTo);
   const lock = useAppStore((state) => state.lock);
@@ -132,6 +133,16 @@ function VaultShellContent() {
         <div className="text-foreground text-lg font-semibold">{t('title')}</div>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-12"
+            onClick={lockVault}
+            title={tCommon('actions.lock')}
+          >
+            <Lock aria-hidden className="size-5" />
+            {tCommon('actions.lock')}
+          </Button>
           <QuickExitButton onClick={quickExit} />
         </div>
       </header>

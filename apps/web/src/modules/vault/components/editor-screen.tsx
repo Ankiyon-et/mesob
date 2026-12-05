@@ -20,6 +20,11 @@ const TAGS = ['physical', 'sexual', 'emotional', 'economic', 'online', 'other'] 
 
 type Attachment = Readonly<{ id: string; kind: 'photo' | 'audio' }>;
 
+function toLocalDateTimeInput(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export function EditorScreen() {
   const t = useTranslations('vault');
   const tCommon = useTranslations('common');
@@ -37,6 +42,7 @@ export function EditorScreen() {
   const [recording, setRecording] = useState(false);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [dateError, setDateError] = useState('');
   const [loaded, setLoaded] = useState<VaultEntry | null>(null);
   const recorderRef = useRef<ReturnType<typeof createAudioRecorder> | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -94,6 +100,11 @@ export function EditorScreen() {
 
   const save = async () => {
     if (!title.trim() && !description.trim()) return;
+    if (occurredAt && new Date(occurredAt).getTime() > Date.now()) {
+      setDateError(t('editor.futureDate'));
+      return;
+    }
+    setDateError('');
     setBusy(true);
     try {
       const payload = {
@@ -172,9 +183,18 @@ export function EditorScreen() {
         <Input
           id="entry-when"
           type="datetime-local"
+          max={toLocalDateTimeInput(new Date())}
           value={occurredAt}
-          onChange={(event) => setOccurredAt(event.target.value)}
+          onChange={(event) => {
+            setOccurredAt(event.target.value);
+            setDateError('');
+          }}
         />
+        {dateError ? (
+          <p role="alert" className="text-destructive text-sm">
+            {dateError}
+          </p>
+        ) : null}
         <label className="text-muted-foreground flex min-h-12 items-center gap-3 text-sm">
           <input
             type="checkbox"

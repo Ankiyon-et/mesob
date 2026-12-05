@@ -21,11 +21,15 @@ export type SummaryLabels = Readonly<{
   footer: string;
 }>;
 
+export type SummaryMediaItem = Readonly<{ url: string; kind: 'image' | 'audio' }>;
+export type SummaryMedia = ReadonlyMap<string, readonly SummaryMediaItem[]>;
+
 /** Builds a printable HTML document of the selected entries in the given language. */
 export async function buildSummaryHtml(
   entries: readonly VaultEntry[],
   locale: string,
   labels: SummaryLabels,
+  media?: SummaryMedia,
 ): Promise<string> {
   const integrity = await verifyIntegrity();
   const chainHead = await latestChainHead();
@@ -35,11 +39,19 @@ export async function buildSummaryHtml(
   const sections = entries
     .map((entry) => {
       const { payload } = entry;
+      const mediaHtml = (media?.get(entry.entryId) ?? [])
+        .map((item) =>
+          item.kind === 'image'
+            ? `<p><img src="${item.url}" style="max-width:100%;border-radius:8px;" alt=""/></p>`
+            : `<p><audio controls src="${item.url}"></audio></p>`,
+        )
+        .join('\n');
       return `<section>
   <h2>${escapeHtml(payload.title || labels.entry)}</h2>
   <p class="meta">${escapeHtml(labels.date)}: ${escapeHtml(formatDate(locale, entry.createdAt))}</p>
   ${payload.occurredAt ? `<p class="meta">${escapeHtml(formatDate(locale, payload.occurredAt))}${payload.occurredAtApproximate ? ' (~)' : ''}</p>` : ''}
   <p>${escapeHtml(payload.description).replaceAll('\n', '<br/>')}</p>
+  ${mediaHtml}
   <p class="hash">${escapeHtml(labels.hash)}: ${escapeHtml(payload.plaintextSha256)}</p>
   <p class="meta">${escapeHtml(labels.date)} (UTC): ${escapeHtml(entry.createdAt)}</p>
 </section>`;

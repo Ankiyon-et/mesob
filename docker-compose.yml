@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-    ports: ['5432:5432']
+    ports: ['${POSTGRES_PORT:-5432}:5432']
     volumes: [db-data:/var/lib/postgresql/data]
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
@@ -54,9 +54,6 @@ services:
         condition: service_healthy
     profiles: ['ai', 'full']
 
-volumes:
-  db-data:
-
   telegram:
     build:
       context: .
@@ -67,3 +64,6 @@ volumes:
     depends_on:
       - db
     profiles: ['full']
+
+volumes:
+  db-data:

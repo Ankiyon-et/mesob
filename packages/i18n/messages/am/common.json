@@ -13,7 +13,10 @@
     "copy": "ቅዳ",
     "copied": "ተቀድቷል",
     "call": "ደውል",
-    "submit": "አስገባ"
+    "submit": "አስገባ",
+    "lock": "መቆልፈል",
+    "showPassword": "ይለዥ ቃል አሳይ",
+    "hidePassword": "ይለዥ ቃል ደብቅ"
   },
   "theme": {
     "light": "ብሩህ",

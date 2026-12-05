@@ -6,6 +6,8 @@ export {
   Copy,
   Delete,
   Download,
+  Eye,
+  EyeOff,
   FileText,
   Globe,
   HeartHandshake,

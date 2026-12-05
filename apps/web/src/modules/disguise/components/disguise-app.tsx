@@ -30,7 +30,9 @@ export function DisguiseApp() {
   }, []);
 
   useEffect(() => {
-    void seedExpensesIfEmpty().then(refresh);
+    void seedExpensesIfEmpty()
+      .then(refresh)
+      .catch(() => setExpenses([]));
   }, [refresh]);
 
   const formatAmount = useMemo(() => {

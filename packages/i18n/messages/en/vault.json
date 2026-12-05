@@ -58,7 +58,8 @@
     "removeAttachment": "Remove",
     "deleteEntry": "Delete entry",
     "deleteConfirm": "Delete this entry permanently?",
-    "saved": "Saved"
+    "saved": "Saved",
+    "futureDate": "That date is in the future — pick a past date or mark it as approximate"
   },
   "detail": {
     "title": "Entry",

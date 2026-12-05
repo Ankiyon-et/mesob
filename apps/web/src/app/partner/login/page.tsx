@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Input, Label } from '@bruh/ui';
+import { Button, Input, Label, PasswordInput } from '@bruh/ui';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -51,9 +51,8 @@ export default function PartnerLoginPage() {
       </div>
       <div>
         <Label htmlFor="password">Password</Label>
-        <Input
+        <PasswordInput
           id="password"
-          type="password"
           autoComplete="current-password"
           className="min-h-12"
           value={password}

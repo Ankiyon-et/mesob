@@ -34,7 +34,8 @@
     "integrityOk": "Integrity check passed",
     "integrityFailed": "Integrity check failed",
     "footer": "This document was created locally. Hashes help detect changes but are not legal proof.",
-    "empty": "No entries to export yet."
+    "empty": "No entries to export yet.",
+    "includeMedia": "Include photos and audio in the file"
   },
   "confirm": {
     "title": "Before you export",

@@ -1,13 +1,19 @@
 'use client';
 
-import { Button, ConfirmDialog, Input, Label } from '@bruh/ui';
-import { Download, Printer } from '@bruh/ui';
+import { Button, ConfirmDialog, Label, PasswordInput } from '@bruh/ui';
+import { Download, Printer, Upload } from '@bruh/ui';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
-import { listEntries, type VaultEntry } from '../../vault';
+import { useEffect, useRef, useState } from 'react';
+import { listEntries, loadMedia, type VaultEntry } from '../../vault';
+import { MIN_PIN_LENGTH } from '../../access';
 import { download } from '@/shared/lib/download';
-import { createBackup, MIN_PASSPHRASE_LENGTH } from '../lib/backup';
-import { buildSummaryHtml, printSummary } from '../lib/summary';
+import {
+  createBackup,
+  importBackup,
+  MIN_PASSPHRASE_LENGTH,
+  type ImportResult,
+} from '../lib/backup';
+import { buildSummaryHtml, printSummary, type SummaryMedia } from '../lib/summary';
 
 export function ExportScreen() {
   const t = useTranslations('export');
@@ -23,6 +29,14 @@ export function ExportScreen() {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [confirmSummary, setConfirmSummary] = useState<null | 'print' | 'download'>(null);
   const [busy, setBusy] = useState(false);
+  const [includeMedia, setIncludeMedia] = useState(false);
+
+  const importFileRef = useRef<HTMLInputElement>(null);
+  const [importFile, setImportFile] = useState<File | null>(null);
+  const [importPass, setImportPass] = useState('');
+  const [importPin, setImportPin] = useState('');
+  const [importResult, setImportResult] = useState<ImportResult | null>(null);
+  const [confirmImport, setConfirmImport] = useState(false);
 
   useEffect(() => {
     void listEntries()
@@ -57,9 +71,53 @@ export function ExportScreen() {
     footer: t('summary.footer'),
   });
 
+  const doImport = async () => {
+    if (!importFile) return;
+    setBusy(true);
+    try {
+      const json = await importFile.text();
+      const result = await importBackup(json, importPass, importPin);
+      setImportResult(result);
+      if (result === 'ok') {
+        setImportFile(null);
+        setImportPass('');
+        setImportPin('');
+        if (importFileRef.current) importFileRef.current.value = '';
+      }
+    } finally {
+      setBusy(false);
+      setConfirmImport(false);
+    }
+  };
+
+  const collectMedia = async (chosen: readonly VaultEntry[]): Promise<SummaryMedia> => {
+    const media = new Map<string, { url: string; kind: 'image' | 'audio' }[]>();
+    for (const entry of chosen) {
+      const items: { url: string; kind: 'image' | 'audio' }[] = [];
+      for (const mediaId of entry.payload.mediaIds ?? []) {
+        const bytes = await loadMedia(mediaId);
+        if (!bytes) continue;
+        const view = new Uint8Array(bytes);
+        const isJpeg = view[0] === 0xff && view[1] === 0xd8;
+        const mime = isJpeg ? 'image/jpeg' : 'audio/webm';
+        let binary = '';
+        for (let i = 0; i < view.length; i += 0x8000) {
+          binary += String.fromCharCode(...view.subarray(i, i + 0x8000));
+        }
+        items.push({
+          url: `data:${mime};base64,${btoa(binary)}`,
+          kind: isJpeg ? 'image' : 'audio',
+        });
+      }
+      if (items.length > 0) media.set(entry.entryId, items);
+    }
+    return media;
+  };
+
   const buildSelected = async () => {
     const chosen = entries.filter((entry) => selected.has(entry.entryId));
-    return buildSummaryHtml(chosen, locale, summaryLabels());
+    const media = includeMedia ? await collectMedia(chosen) : undefined;
+    return buildSummaryHtml(chosen, locale, summaryLabels(), media);
   };
 
   const doSummary = async (mode: 'print' | 'download') => {
@@ -96,9 +154,8 @@ export function ExportScreen() {
         <h2 className="text-foreground text-lg font-medium">{t('backup.title')}</h2>
         <p className="text-muted-foreground text-sm leading-6">{t('backup.description')}</p>
         <Label htmlFor="backup-pass">{t('backup.passphrase')}</Label>
-        <Input
+        <PasswordInput
           id="backup-pass"
-          type="password"
           value={passphrase}
           autoComplete="off"
           onChange={(event) => {
@@ -119,6 +176,64 @@ export function ExportScreen() {
         >
           <Download aria-hidden className="size-5" />
           {t('backup.create')}
+        </Button>
+      </section>
+
+      <section className="border-border flex flex-col gap-3 rounded-lg border p-4">
+        <h2 className="text-foreground text-lg font-medium">{t('import.title')}</h2>
+        <p className="text-muted-foreground text-sm leading-6">{t('import.description')}</p>
+        <div>
+          <Label htmlFor="import-file">{t('import.file')}</Label>
+          <input
+            ref={importFileRef}
+            id="import-file"
+            type="file"
+            accept=".hh,.json,application/json"
+            className="block min-h-12 w-full text-sm"
+            onChange={(event) => {
+              setImportFile(event.target.files?.[0] ?? null);
+              setImportResult(null);
+            }}
+          />
+        </div>
+        <div>
+          <Label htmlFor="import-pass">{t('import.passphrase')}</Label>
+          <PasswordInput
+            id="import-pass"
+            value={importPass}
+            autoComplete="off"
+            onChange={(event) => setImportPass(event.target.value)}
+          />
+        </div>
+        <div>
+          <Label htmlFor="import-pin">{t('import.pin')}</Label>
+          <PasswordInput
+            id="import-pin"
+            inputMode="numeric"
+            value={importPin}
+            autoComplete="off"
+            onChange={(event) => setImportPin(event.target.value)}
+          />
+        </div>
+        {importResult ? (
+          <p
+            role="status"
+            className={importResult === 'ok' ? 'text-success text-sm' : 'text-destructive text-sm'}
+          >
+            {t(`import.${importResult}`)}
+          </p>
+        ) : null}
+        <Button
+          type="button"
+          variant="secondary"
+          className="min-h-12"
+          disabled={
+            busy || !importFile || importPass.length < 1 || importPin.length < MIN_PIN_LENGTH
+          }
+          onClick={() => setConfirmImport(true)}
+        >
+          <Upload aria-hidden className="size-5" />
+          {t('import.button')}
         </Button>
       </section>
 
@@ -147,6 +262,15 @@ export function ExportScreen() {
                 </label>
               ))}
             </fieldset>
+            <label className="text-foreground flex min-h-12 items-center gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="size-5"
+                checked={includeMedia}
+                onChange={(event) => setIncludeMedia(event.target.checked)}
+              />
+              {t('summary.includeMedia')}
+            </label>
             <div className="flex flex-wrap gap-2">
               <Button
                 variant="secondary"
@@ -179,6 +303,15 @@ export function ExportScreen() {
         cancelLabel={tCommon('actions.cancel')}
         onConfirm={() => void doBackup()}
         onCancel={() => setConfirmBackup(false)}
+      />
+      <ConfirmDialog
+        open={confirmImport}
+        title={t('import.title')}
+        description={t('import.description')}
+        confirmLabel={t('confirm.continue')}
+        cancelLabel={tCommon('actions.cancel')}
+        onConfirm={() => void doImport()}
+        onCancel={() => setConfirmImport(false)}
       />
       <ConfirmDialog
         open={confirmSummary !== null}

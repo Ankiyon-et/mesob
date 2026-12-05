@@ -4,9 +4,9 @@ import {
   Button,
   ConfirmDialog,
   FoundationCard,
-  Input,
   Label,
   LanguageSwitcher,
+  PasswordInput,
   ThemeToggle,
 } from '@bruh/ui';
 import { useTranslations } from 'next-intl';
@@ -99,9 +99,8 @@ export function SettingsScreen() {
         <div className="flex flex-col gap-3">
           <div>
             <Label htmlFor="old-pin">{t('pin.current')}</Label>
-            <Input
+            <PasswordInput
               id="old-pin"
-              type="password"
               inputMode="numeric"
               autoComplete="off"
               className="min-h-12"
@@ -111,9 +110,8 @@ export function SettingsScreen() {
           </div>
           <div>
             <Label htmlFor="new-pin">{t('pin.new')}</Label>
-            <Input
+            <PasswordInput
               id="new-pin"
-              type="password"
               inputMode="numeric"
               autoComplete="off"
               className="min-h-12"
@@ -143,6 +141,27 @@ export function SettingsScreen() {
         >
           {t('backup.open')}
         </Button>
+      </FoundationCard>
+
+      <FoundationCard title={t('tools.title')}>
+        <div className="flex flex-col gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-12 w-full"
+            onClick={() => goTo('safetyPlan')}
+          >
+            {t('tools.safetyPlan')}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-12 w-full"
+            onClick={() => goTo('allies')}
+          >
+            {t('tools.allies')}
+          </Button>
+        </div>
       </FoundationCard>
 
       <FoundationCard title={t('help.title')}>

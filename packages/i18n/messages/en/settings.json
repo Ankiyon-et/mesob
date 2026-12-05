@@ -58,5 +58,10 @@
     "body": "Dims the screen and hides entry previews in the list.",
     "on": "On",
     "off": "Off"
+  },
+  "tools": {
+    "title": "Your tools",
+    "safetyPlan": "Safety plan",
+    "allies": "Trusted contacts"
   }
 }

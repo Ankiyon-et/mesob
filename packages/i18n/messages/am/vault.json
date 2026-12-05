@@ -58,7 +58,8 @@
     "removeAttachment": "አስወግድ",
     "deleteEntry": "መዝገብ ሰርዝ",
     "deleteConfirm": "ይህን መዝገብ እስከማይመለስ ድረስ ልሰርዝ?",
-    "saved": "ተቀምጧል"
+    "saved": "ተቀምጧል",
+    "futureDate": "የወደፊት ቀን አይፈቀድም — ያለፈ ቀን ይምረጡ ወይም ግምት እንደሆነ ይምረጡ"
   },
   "detail": {
     "title": "መዝገብ",

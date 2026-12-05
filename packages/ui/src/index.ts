@@ -16,6 +16,7 @@ export * from './components/label';
 export * from './components/language-switcher';
 export * from './components/list-item';
 export * from './components/page-header';
+export * from './components/password-input';
 export * from './components/pin-pad';
 export * from './components/progress';
 export * from './components/quick-exit-button';

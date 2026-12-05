@@ -34,7 +34,8 @@
     "integrityOk": "Qorannoon mirkanaa'aa darbeera",
     "integrityFailed": "Qorannoon mirkanaa'aa hin darbin",
     "footer": "Documantiin kun asuma uumame. Haashiin jijjiiramaa adda baasuuf gargaara garuu raga seeraa miti.",
-    "empty": "Ammayyuu galmeen ergamu hin jiru."
+    "empty": "Ammayyuu galmeen ergamu hin jiru.",
+    "includeMedia": "Suuraa fi sagalee sanada keessatti dabaladhu"
   },
   "confirm": {
     "title": "Osoo hin ergiin",

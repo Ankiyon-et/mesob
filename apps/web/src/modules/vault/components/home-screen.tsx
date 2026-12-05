@@ -9,6 +9,7 @@ import { listEntries, verifyIntegrity } from '../lib/repo';
 export function VaultHomeScreen() {
   const t = useTranslations('vault');
   const goTo = useAppStore((state) => state.goTo);
+  const mode = useAppStore((state) => state.mode);
   const [count, setCount] = useState<number | null>(null);
   const [integrity, setIntegrity] = useState<boolean | null>(null);
 
@@ -25,14 +26,16 @@ export function VaultHomeScreen() {
     <div className="flex flex-col gap-5">
       <h1 className="text-foreground text-xl font-semibold">{t('home.welcome')}</h1>
 
-      <Button
-        variant="destructive"
-        className="min-h-14 w-full text-lg"
-        onClick={() => goTo('triage', { danger: true })}
-      >
-        <AlertTriangle aria-hidden className="size-5" />
-        {t('home.dangerNow')}
-      </Button>
+      {mode === 'decoy' ? null : (
+        <Button
+          variant="destructive"
+          className="min-h-14 w-full text-lg"
+          onClick={() => goTo('triage', { danger: true })}
+        >
+          <AlertTriangle aria-hidden className="size-5" />
+          {t('home.dangerNow')}
+        </Button>
+      )}
 
       <div className="border-border flex flex-col gap-3 rounded-lg border p-4">
         <p className="text-foreground text-sm">
