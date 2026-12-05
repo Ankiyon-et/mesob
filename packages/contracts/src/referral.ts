@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const ReferralStatus = z.enum(['new', 'opened', 'closed']);
+export const ReferralStatus = z.enum(['new', 'opened', 'contacted', 'closed']);
 export type ReferralStatus = z.infer<typeof ReferralStatus>;
 
 export const EncryptedReferral = z.object({

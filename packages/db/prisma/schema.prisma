@@ -91,6 +91,7 @@ model Referral {
   iv                 String
   ciphertext         String
   status             String       @default("new")
+  notes              String       @default("")
   organization       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
   createdAt          DateTime     @default(now())
   updatedAt          DateTime     @default(now()) @updatedAt

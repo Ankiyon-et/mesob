@@ -18,6 +18,7 @@ export async function GET() {
       ephemeralPublicKey: true,
       iv: true,
       ciphertext: true,
+      notes: true,
     },
   });
   return NextResponse.json({ referrals });

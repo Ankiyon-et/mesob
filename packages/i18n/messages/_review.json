@@ -1930,5 +1930,19 @@
       "key": "vault.editor.futureDate",
       "reason": "Machine-assisted draft; requires native-speaker review"
     }
-  ]
+  ],
+  "am": {
+    "referral": {
+      "pick.includeMedia": true,
+      "preview.mediaNote": true,
+      "error.tooLarge": true
+    }
+  },
+  "om": {
+    "referral": {
+      "pick.includeMedia": true,
+      "preview.mediaNote": true,
+      "error.tooLarge": true
+    }
+  }
 }

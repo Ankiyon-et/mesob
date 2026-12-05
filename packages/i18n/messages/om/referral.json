@@ -14,13 +14,15 @@
   "pick": {
     "title": "Maal qooduu akka feetu filadhu",
     "empty": "Galmeewwan hin qabdu.",
-    "continue": "Itti fufi"
+    "continue": "Itti fufi",
+    "includeMedia": "Suuraa fi sagalee galmee filatamaniin walqabatee qaqqabumaa ergaa"
   },
   "preview": {
     "title": "Osoo hin ergin dura ilaali",
     "body": "{org} kun sirriitti isa argatu. Homaa biraa meeshaa kana irraa hin ba'u.",
     "back": "Duubatti",
-    "confirm": "Iccitiiti ergi"
+    "confirm": "Iccitiiti ergi",
+    "mediaNote": "Suuraan fi sagaleen galmee kanaan walqabatee qaqqabumaa ergama."
   },
   "sending": {
     "title": "Iccitii godhaa ergaa jira…",
@@ -29,7 +31,8 @@
   "error": {
     "title": "Erguun hin milkaa'ine",
     "body": "Rifeeraali erguu hin dandeenye. Homaa hin qoodi.",
-    "retry": "Irra deebi'ii yaali"
+    "retry": "Irra deebi'ii yaali",
+    "tooLarge": "Suuraan fi sagaleen qaqqabatee erguuf baay'ee guddaa dha. Deebi'aa mediaa filannoo haasii, ykn galmee xiqqaa filadhu."
   },
   "done": {
     "title": "Nagaan qoodame",

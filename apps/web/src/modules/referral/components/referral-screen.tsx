@@ -21,12 +21,15 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { formatDate } from '@/shared/lib/format-date';
-import { listEntries, type VaultEntry } from '../../vault';
+import { listEntries, loadMedia, type VaultEntry } from '../../vault';
 import { useAppStore } from '@/shared/app-state/store';
+import { mediaBytesToDataUrl } from '@/shared/lib/media';
 
 type Org = Readonly<{ id: string; name: string; publicKeyJwk: string }>;
 
 type Stage = 'pick-org' | 'pick-entries' | 'preview' | 'sending' | 'done' | 'error';
+
+const MAX_MEDIA_BYTES = 8 * 1024 * 1024;
 
 export function ReferralScreen() {
   const t = useTranslations('referral');
@@ -38,6 +41,8 @@ export function ReferralScreen() {
   const [org, setOrg] = useState<Org | null>(null);
   const [entries, setEntries] = useState<readonly VaultEntry[]>([]);
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  const [includeMedia, setIncludeMedia] = useState(false);
+  const [mediaTooLarge, setMediaTooLarge] = useState(false);
   const [caseCode, setCaseCode] = useState('');
   const [online] = useState(() => typeof navigator === 'undefined' || navigator.onLine);
 
@@ -75,17 +80,42 @@ export function ReferralScreen() {
 
   const send = async () => {
     if (!org) return;
-    setStage('sending');
+    setMediaTooLarge(false);
     try {
-      const payload = {
-        sharedAt: new Date().toISOString(),
-        entries: chosen.map((entry) => ({
-          createdAt: entry.createdAt,
-          title: entry.payload.title,
-          description: entry.payload.description,
-          tags: entry.payload.tags,
-        })),
-      };
+      let mediaBytes = 0;
+      const entries = await Promise.all(
+        chosen.map(async (entry) => {
+          const item: {
+            createdAt: string;
+            title: string;
+            description?: string;
+            tags?: readonly string[];
+            media?: readonly { kind: 'image' | 'audio'; dataUrl: string }[];
+          } = {
+            createdAt: entry.createdAt,
+            title: entry.payload.title,
+            description: entry.payload.description,
+            tags: entry.payload.tags,
+          };
+          if (includeMedia) {
+            const media: { kind: 'image' | 'audio'; dataUrl: string }[] = [];
+            for (const mediaId of entry.payload.mediaIds ?? []) {
+              const bytes = await loadMedia(mediaId);
+              if (!bytes) continue;
+              mediaBytes += bytes.byteLength;
+              media.push(mediaBytesToDataUrl(bytes));
+            }
+            if (media.length > 0) item.media = media;
+          }
+          return item;
+        }),
+      );
+      if (mediaBytes > MAX_MEDIA_BYTES) {
+        setMediaTooLarge(true);
+        return;
+      }
+      setStage('sending');
+      const payload = { sharedAt: new Date().toISOString(), entries };
       const plaintext = new TextEncoder().encode(JSON.stringify(payload));
       const encrypted = await encryptForOrg(org.publicKeyJwk, plaintext);
       const response = await fetch('/api/referrals', {
@@ -182,6 +212,13 @@ export function ReferralScreen() {
             {entries.length === 0 ? (
               <p className="text-muted-foreground text-sm">{t('pick.empty')}</p>
             ) : null}
+            <label className="border-border mt-2 flex min-h-12 cursor-pointer items-center gap-3 border-t pt-3 text-sm">
+              <Checkbox
+                checked={includeMedia}
+                onChange={(event) => setIncludeMedia(event.target.checked)}
+              />
+              <span>{t('pick.includeMedia')}</span>
+            </label>
           </CardContent>
         </Card>
         <Button
@@ -222,6 +259,10 @@ export function ReferralScreen() {
               ) : null}
             </Card>
           ))}
+          {includeMedia ? (
+            <p className="text-muted-foreground text-sm">{t('preview.mediaNote')}</p>
+          ) : null}
+          {mediaTooLarge ? <p className="text-destructive text-sm">{t('error.tooLarge')}</p> : null}
         </div>
         <div className="flex gap-3">
           <Button

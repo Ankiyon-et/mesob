@@ -14,13 +14,15 @@
   "pick": {
     "title": "Choose what to share",
     "empty": "You have no entries yet.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "includeMedia": "Also send the photos and audio attached to the selected entries"
   },
   "preview": {
     "title": "Review before sending",
     "body": "This is exactly what {org} will receive. Nothing else leaves this device.",
     "back": "Back",
-    "confirm": "Encrypt and send"
+    "confirm": "Encrypt and send",
+    "mediaNote": "Photos and audio attached to these entries are also included."
   },
   "sending": {
     "title": "Encrypting and sending…",
@@ -29,7 +31,8 @@
   "error": {
     "title": "Sending failed",
     "body": "The referral could not be sent. Nothing was shared.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "tooLarge": "The attached photos and audio are too large to send. Go back and uncheck media, or select fewer entries."
   },
   "done": {
     "title": "Shared securely",

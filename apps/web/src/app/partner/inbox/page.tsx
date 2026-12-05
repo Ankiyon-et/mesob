@@ -27,6 +27,7 @@ type ReferralRow = Readonly<{
   ephemeralPublicKey: string;
   iv: string;
   ciphertext: string;
+  notes: string;
 }>;
 
 type ReferralPayload = Readonly<{
@@ -36,6 +37,7 @@ type ReferralPayload = Readonly<{
     title: string;
     description?: string;
     tags?: readonly string[];
+    media?: readonly { kind: 'image' | 'audio'; dataUrl: string }[];
   }[];
 }>;
 
@@ -78,6 +80,7 @@ export default function PartnerInboxPage() {
   const [privateKey, setPrivateKey] = useState<CryptoKey | null>(null);
   const [passphrase, setPassphrase] = useState('');
   const [decrypted, setDecrypted] = useState<Record<string, ReferralPayload>>({});
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -127,13 +130,22 @@ export default function PartnerInboxPage() {
     }
   };
 
-  const close = async (id: string) => {
+  const setStatus = async (id: string, status: 'contacted' | 'closed') => {
     await fetch(`/api/partner/referrals/${id}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: 'closed' }),
+      body: JSON.stringify({ status }),
     });
-    setReferrals((prev) => prev.map((r) => (r.id === id ? { ...r, status: 'closed' } : r)));
+    setReferrals((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
+  };
+
+  const saveNote = async (id: string, note: string) => {
+    await fetch(`/api/partner/referrals/${id}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ note }),
+    });
+    setReferrals((prev) => prev.map((r) => (r.id === id ? { ...r, notes: note } : r)));
   };
 
   return (
@@ -230,18 +242,80 @@ export default function PartnerInboxPage() {
                             {entry.description}
                           </p>
                         ) : null}
+                        {(entry.media ?? []).map((item, mediaIndex) =>
+                          item.kind === 'image' ? (
+                            // eslint-disable-next-line @next/next/no-img-element -- data URLs from decrypted payloads, not remote images
+                            <img
+                              key={mediaIndex}
+                              src={item.dataUrl}
+                              alt=""
+                              className="mt-2 max-h-48 rounded-md"
+                            />
+                          ) : (
+                            <audio
+                              key={mediaIndex}
+                              controls
+                              src={item.dataUrl}
+                              className="mt-2 w-full"
+                            />
+                          ),
+                        )}
                       </div>
                     ))}
-                    {referral.status !== 'closed' ? (
+                    <div className="border-border rounded-md border p-3">
+                      <p className="mb-2 text-sm font-medium">Next steps</p>
+                      <ol className="text-muted-foreground list-decimal space-y-1 pl-5 text-sm">
+                        <li>Wait for the survivor to contact you and quote the case code.</li>
+                        <li>Verify the case code matches before discussing any details.</li>
+                        <li>Assess immediate safety and connect them to the right service.</li>
+                        <li>Record your own case notes below, then update the status.</li>
+                        <li>Mark closed once the survivor is connected to ongoing support.</li>
+                      </ol>
+                    </div>
+                    <div>
+                      <Label htmlFor={`note-${referral.id}`}>Case note (staff only)</Label>
+                      <textarea
+                        id={`note-${referral.id}`}
+                        className="border-border bg-background mt-1 min-h-20 w-full rounded-md border p-2 text-sm"
+                        value={noteDrafts[referral.id] ?? referral.notes}
+                        onChange={(event) =>
+                          setNoteDrafts((prev) => ({
+                            ...prev,
+                            [referral.id]: event.target.value,
+                          }))
+                        }
+                      />
                       <Button
                         type="button"
                         variant="outline"
-                        className="min-h-12"
-                        onClick={() => void close(referral.id)}
+                        className="mt-1 min-h-10"
+                        onClick={() => void saveNote(referral.id, noteDrafts[referral.id] ?? '')}
                       >
-                        Mark closed
+                        Save note
                       </Button>
-                    ) : null}
+                    </div>
+                    <div className="flex gap-2">
+                      {referral.status === 'opened' ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="min-h-12 flex-1"
+                          onClick={() => void setStatus(referral.id, 'contacted')}
+                        >
+                          Mark contacted
+                        </Button>
+                      ) : null}
+                      {referral.status === 'opened' || referral.status === 'contacted' ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="min-h-12 flex-1"
+                          onClick={() => void setStatus(referral.id, 'closed')}
+                        >
+                          Mark closed
+                        </Button>
+                      ) : null}
+                    </div>
                   </div>
                 ) : (
                   <Button

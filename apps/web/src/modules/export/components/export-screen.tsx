@@ -22,6 +22,7 @@ import { useAppStore } from '@/shared/app-state/store';
 import { listEntries, loadMedia, type VaultEntry } from '../../vault';
 import { MIN_PIN_LENGTH } from '../../access';
 import { download } from '@/shared/lib/download';
+import { mediaBytesToDataUrl } from '@/shared/lib/media';
 import {
   createBackup,
   importBackup,
@@ -113,17 +114,8 @@ export function ExportScreen() {
       for (const mediaId of entry.payload.mediaIds ?? []) {
         const bytes = await loadMedia(mediaId);
         if (!bytes) continue;
-        const view = new Uint8Array(bytes);
-        const isJpeg = view[0] === 0xff && view[1] === 0xd8;
-        const mime = isJpeg ? 'image/jpeg' : 'audio/webm';
-        let binary = '';
-        for (let i = 0; i < view.length; i += 0x8000) {
-          binary += String.fromCharCode(...view.subarray(i, i + 0x8000));
-        }
-        items.push({
-          url: `data:${mime};base64,${btoa(binary)}`,
-          kind: isJpeg ? 'image' : 'audio',
-        });
+        const dataUrl = mediaBytesToDataUrl(bytes);
+        items.push({ url: dataUrl.dataUrl, kind: dataUrl.kind });
       }
       if (items.length > 0) media.set(entry.entryId, items);
     }
