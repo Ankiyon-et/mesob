@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@bruh/ui';
+import { Card, CardContent, PageHeader, Wallet } from '@bruh/ui';
 import { useTranslations } from 'next-intl';
 import { useRef } from 'react';
 import { hasVault } from '../../access';
@@ -25,25 +25,30 @@ export function AboutScreen({ onBack }: Readonly<{ onBack: () => void }>) {
   };
 
   return (
-    <main className="bg-background min-h-screen px-4 py-6">
+    <main className="bg-background min-h-screen px-4 py-5">
       <div className="mx-auto flex w-full max-w-md flex-col gap-5">
-        <h1 className="text-foreground text-xl font-semibold">{t('about.title')}</h1>
-        <div className="border-border rounded-lg border p-4">
-          <button
-            type="button"
-            className="text-foreground w-full cursor-default text-left text-2xl font-semibold"
-            onClick={registerHiddenTap}
-          >
-            {t('title')}
-          </button>
-          <p className="text-muted-foreground mt-2 text-sm leading-6">{t('about.description')}</p>
-          <p className="text-muted-foreground mt-4 text-xs">
-            {t('about.version', { version: '1.0.0' })}
-          </p>
-        </div>
-        <Button variant="secondary" className="min-h-12" onClick={onBack}>
-          {tCommon('actions.back')}
-        </Button>
+        <PageHeader title={t('about.title')} backLabel={tCommon('actions.back')} onBack={onBack} />
+        <Card>
+          <CardContent className="flex flex-col gap-3 pt-6">
+            <button
+              type="button"
+              className="text-foreground flex w-full cursor-default items-center gap-3 text-left text-2xl font-semibold select-none"
+              onClick={registerHiddenTap}
+            >
+              <span
+                className="bg-primary/10 text-primary flex size-11 shrink-0 items-center justify-center rounded-xl"
+                aria-hidden="true"
+              >
+                <Wallet className="size-5" aria-hidden />
+              </span>
+              <span>{t('title')}</span>
+            </button>
+            <p className="text-muted-foreground text-sm leading-6">{t('about.description')}</p>
+            <p className="text-muted-foreground text-xs">
+              {t('about.version', { version: '1.0.0' })}
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

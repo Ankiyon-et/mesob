@@ -1,6 +1,18 @@
 'use client';
 
-import { Button, FoundationCard, PinPad, StepDots } from '@bruh/ui';
+import {
+  AlertTriangle,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  CheckCircle2,
+  PinPad,
+  Shield,
+  StepDots,
+} from '@bruh/ui';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { PrivateMessagesProvider } from '@/shared/i18n/private-messages-provider';
@@ -26,20 +38,28 @@ function PinPadStep({
   const [digits, setDigits] = useState('');
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <FoundationCard title={title}>
-        {description ? (
-          <p className="text-muted-foreground text-sm leading-6">{description}</p>
-        ) : null}
-        <p className="mt-4 text-center text-lg tracking-[0.5em]" aria-live="polite">
-          {'•'.repeat(digits.length)}
-        </p>
-        {error ? (
-          <p role="alert" className="text-destructive mt-2 text-center text-sm">
-            {error}
-          </p>
-        ) : null}
-      </FoundationCard>
+    <div className="flex w-full max-w-md flex-col items-center gap-5">
+      <Card className="w-full">
+        <CardHeader className="pb-3">
+          <CardTitle>{title}</CardTitle>
+          {description ? <CardDescription>{description}</CardDescription> : null}
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <div
+            className="bg-muted/60 border-border flex min-h-13 items-center justify-center rounded-lg border px-4"
+            aria-live="polite"
+          >
+            <span className="text-foreground text-xl tracking-[0.5em]">
+              {'•'.repeat(digits.length)}
+            </span>
+          </div>
+          {error ? (
+            <p role="alert" className="text-destructive text-center text-sm font-medium">
+              {error}
+            </p>
+          ) : null}
+        </CardContent>
+      </Card>
       <PinPad
         haptic
         onDigit={(digit) => {
@@ -50,7 +70,7 @@ function PinPadStep({
         onClear={() => setDigits('')}
       />
       <Button
-        className="min-h-12 w-full max-w-xs"
+        className="min-h-12 w-full max-w-xs font-semibold"
         disabled={digits.length < MIN_PIN_LENGTH}
         onClick={() => onSubmit(digits)}
       >
@@ -96,41 +116,71 @@ function PinSetupContent() {
     }
   };
 
-  if (step === 'intro') {
-    return (
-      <div className="flex w-full max-w-md flex-col items-center gap-6">
-        <FoundationCard title={t('setup.intro.title')}>
-          <ul className="text-muted-foreground flex flex-col gap-3 text-sm leading-6">
-            <li>{t('setup.intro.line1')}</li>
-            <li>{t('setup.intro.line2')}</li>
-            <li>{t('setup.intro.line3')}</li>
-          </ul>
-        </FoundationCard>
-        <Button className="min-h-12 w-full max-w-xs" onClick={() => setStep('real')}>
-          {t('setup.next')}
-        </Button>
-      </div>
-    );
-  }
-
-  if (step === 'warning') {
-    return (
-      <div className="flex w-full max-w-md flex-col items-center gap-6">
-        <FoundationCard title={t('setup.warning.title')}>
-          <p className="text-muted-foreground text-sm leading-6">
-            {t('setup.warning.description')}
-          </p>
-        </FoundationCard>
-        <Button className="min-h-12 w-full max-w-xs" disabled={busy} onClick={() => void finish()}>
-          {t('setup.finish')}
-        </Button>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex w-full flex-col items-center gap-4">
-      <StepDots total={stepOrder.length} current={stepIndex + 1} />
+    <div className="flex w-full max-w-md flex-col items-center gap-5">
+      <StepDots total={stepOrder.length} current={stepIndex + 1} label={t('setup.title')} />
+
+      {step === 'intro' ? (
+        <div className="flex w-full flex-col items-center gap-5">
+          <Card className="w-full">
+            <CardHeader>
+              <div
+                className="bg-primary/10 text-primary mb-2 flex size-11 items-center justify-center rounded-xl"
+                aria-hidden="true"
+              >
+                <Shield className="size-5" />
+              </div>
+              <CardTitle className="text-2xl">{t('setup.intro.title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="text-muted-foreground flex flex-col gap-3 text-sm leading-6">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="text-primary mt-1 size-4 shrink-0" aria-hidden />
+                  <span>{t('setup.intro.line1')}</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="text-primary mt-1 size-4 shrink-0" aria-hidden />
+                  <span>{t('setup.intro.line2')}</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="text-primary mt-1 size-4 shrink-0" aria-hidden />
+                  <span>{t('setup.intro.line3')}</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+          <Button
+            className="min-h-12 w-full max-w-xs font-semibold"
+            onClick={() => setStep('real')}
+          >
+            {t('setup.next')}
+          </Button>
+        </div>
+      ) : null}
+
+      {step === 'warning' ? (
+        <div className="flex w-full flex-col items-center gap-5">
+          <Card className="border-warning/50 bg-warning/10 w-full">
+            <CardHeader>
+              <div className="flex items-center gap-2.5">
+                <AlertTriangle className="text-warning-foreground size-5 shrink-0" aria-hidden />
+                <CardTitle>{t('setup.warning.title')}</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-foreground text-sm leading-6">{t('setup.warning.description')}</p>
+            </CardContent>
+          </Card>
+          <Button
+            className="min-h-12 w-full max-w-xs font-semibold"
+            disabled={busy}
+            onClick={() => void finish()}
+          >
+            {t('setup.finish')}
+          </Button>
+        </div>
+      ) : null}
+
       {step === 'real' ? (
         <PinPadStep
           title={t('setup.realPin.title')}
@@ -196,7 +246,7 @@ function PinSetupContent() {
 export function PinSetup() {
   return (
     <PrivateMessagesProvider>
-      <main className="bg-background flex min-h-screen items-center justify-center px-6 py-10">
+      <main className="bg-background flex min-h-screen items-center justify-center px-4 py-8">
         <PinSetupContent />
       </main>
     </PrivateMessagesProvider>

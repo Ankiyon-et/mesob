@@ -1,7 +1,20 @@
 'use client';
 
 import type { AssistResponse } from '@bruh/contracts';
-import { Button, FoundationCard, Input } from '@bruh/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+  PageHeader,
+  Phone,
+  Send,
+  Shield,
+  Skeleton,
+} from '@bruh/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useResources } from '../../triage';
@@ -107,10 +120,28 @@ export function AssistantScreen() {
 
   return (
     <div className="flex flex-col gap-4">
+      <PageHeader
+        title={t('chat.title')}
+        description={t('chat.disclaimer')}
+        actions={
+          consentChoice !== 'unset' && !consentOpen ? (
+            <Button type="button" variant="outline" size="sm" onClick={() => setConsentOpen(true)}>
+              {t('consent.change')}
+            </Button>
+          ) : null
+        }
+      />
+
       {consentOpen ? (
-        <FoundationCard title={t('consent.title')}>
-          <p className="text-muted-foreground mb-3 text-sm">{t('consent.body')}</p>
-          <div className="flex flex-col gap-2">
+        <Card className="border-primary/30">
+          <CardHeader className="pb-3">
+            <div className="flex items-center gap-2">
+              <Shield className="text-primary size-5 shrink-0" aria-hidden />
+              <CardTitle className="text-lg">{t('consent.title')}</CardTitle>
+            </div>
+            <CardDescription className="leading-6">{t('consent.body')}</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-2.5">
             <Button type="button" className="min-h-12" onClick={() => consent(true)}>
               {t('consent.online')}
             </Button>
@@ -122,28 +153,45 @@ export function AssistantScreen() {
             >
               {t('consent.offline')}
             </Button>
-          </div>
-        </FoundationCard>
+          </CardContent>
+        </Card>
       ) : null}
 
       <div className="flex flex-col gap-3" aria-live="polite">
         {messages.length === 0 ? (
-          <FoundationCard title={t('empty.title')}>
-            <p className="text-muted-foreground text-sm">{t('empty.body')}</p>
-          </FoundationCard>
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg">{t('empty.title')}</CardTitle>
+              <CardDescription className="leading-6">{t('empty.body')}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              {suggestions.map((key) => (
+                <Button
+                  key={key}
+                  type="button"
+                  variant="outline"
+                  size="md"
+                  className="h-auto min-h-12 py-2 text-left whitespace-normal"
+                  onClick={() => submit(t(`suggestions.${key}`))}
+                >
+                  {t(`suggestions.${key}`)}
+                </Button>
+              ))}
+            </CardContent>
+          </Card>
         ) : (
           messages.map((message, index) => (
             <div
               key={index}
               className={
                 message.role === 'user'
-                  ? 'bg-primary text-primary-foreground ml-8 rounded-lg p-3'
-                  : 'bg-muted mr-8 rounded-lg p-3'
+                  ? 'bg-primary text-primary-foreground ml-10 self-end rounded-2xl rounded-br-xs px-4 py-3 shadow-xs'
+                  : 'border-border bg-card text-card-foreground mr-6 rounded-2xl rounded-bl-xs border px-4 py-3 shadow-xs'
               }
             >
-              <p className="text-sm whitespace-pre-wrap">{message.text}</p>
+              <p className="text-sm leading-6 whitespace-pre-wrap">{message.text}</p>
               {message.response ? (
-                <div className="mt-2 flex flex-col gap-2">
+                <div className="mt-3 flex flex-col gap-2">
                   {message.response.recommendedResourceIds.map((id) => {
                     const resource = resources.find((item) => item.id === id);
                     if (!resource) return null;
@@ -151,15 +199,19 @@ export function AssistantScreen() {
                       <a
                         key={id}
                         href={`tel:${resource.phones[0] ?? ''}`}
-                        className="bg-background text-foreground block rounded-md border px-3 py-2 text-sm font-medium"
+                        className="border-border bg-muted/50 hover:bg-accent text-foreground flex min-h-12 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors"
                       >
-                        {(resource.name as Record<string, string>)[locale] ?? resource.name.en}
-                        {' — '}
-                        {resource.phones[0]}
+                        <span className="flex items-center gap-2">
+                          <Phone aria-hidden className="text-primary size-4 shrink-0" />
+                          <span>
+                            {(resource.name as Record<string, string>)[locale] ?? resource.name.en}
+                          </span>
+                        </span>
+                        <span className="font-mono text-xs tabular-nums">{resource.phones[0]}</span>
                       </a>
                     );
                   })}
-                  <p className="text-muted-foreground text-xs italic">
+                  <p className="text-muted-foreground text-xs leading-5">
                     {message.response.disclaimer}
                   </p>
                 </div>
@@ -167,35 +219,34 @@ export function AssistantScreen() {
             </div>
           ))
         )}
-        {pending ? <p className="text-muted-foreground text-sm">{t('thinking')}</p> : null}
+        {pending ? (
+          <div className="mr-12 flex flex-col gap-2">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-14 w-full rounded-2xl" />
+            <span className="sr-only">{t('thinking')}</span>
+          </div>
+        ) : null}
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {suggestions.map((key) => (
-          <Button
-            key={key}
-            type="button"
-            variant="outline"
-            className="min-h-12"
-            onClick={() => submit(t(`suggestions.${key}`))}
-          >
-            {t(`suggestions.${key}`)}
-          </Button>
-        ))}
-      </div>
-
-      {consentChoice !== 'unset' && !consentOpen ? (
-        <button
-          type="button"
-          className="text-muted-foreground self-start text-xs underline"
-          onClick={() => setConsentOpen(true)}
-        >
-          {t('consent.change')}
-        </button>
+      {messages.length > 0 ? (
+        <div className="flex flex-wrap gap-2">
+          {suggestions.map((key) => (
+            <Button
+              key={key}
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="border-border h-auto min-h-10 border px-3 py-1.5 text-xs whitespace-normal"
+              onClick={() => submit(t(`suggestions.${key}`))}
+            >
+              {t(`suggestions.${key}`)}
+            </Button>
+          ))}
+        </div>
       ) : null}
 
       <form
-        className="flex gap-2"
+        className="border-border bg-card flex items-center gap-2 rounded-xl border p-2 shadow-xs"
         onSubmit={(event) => {
           event.preventDefault();
           submit(input);
@@ -205,10 +256,12 @@ export function AssistantScreen() {
           value={input}
           onChange={(event) => setInput(event.target.value)}
           placeholder={t('input.placeholder')}
-          className="min-h-12 flex-1"
+          aria-label={t('chat.inputLabel')}
+          className="border-0 bg-transparent shadow-none focus-visible:ring-0"
           autoComplete="off"
         />
-        <Button type="submit" className="min-h-12" disabled={pending || input.trim().length === 0}>
+        <Button type="submit" size="md" disabled={pending || input.trim().length === 0}>
+          <Send aria-hidden className="size-4" />
           {t('input.send')}
         </Button>
       </form>

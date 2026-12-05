@@ -1,7 +1,22 @@
 'use client';
 
-import { Button, cn, ConfirmDialog, Input, Label, Textarea } from '@bruh/ui';
-import { Camera, ChevronLeft, Mic, Square } from '@bruh/ui';
+import {
+  Badge,
+  Button,
+  Camera,
+  Card,
+  CardContent,
+  Checkbox,
+  cn,
+  ConfirmDialog,
+  Input,
+  Label,
+  Mic,
+  PageHeader,
+  Square,
+  Textarea,
+  X,
+} from '@bruh/ui';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { VoiceDraftButton } from './voice-draft-button';
@@ -136,168 +151,181 @@ export function EditorScreen() {
   };
 
   return (
-    <div className="flex flex-col gap-4 pb-8">
-      <div className="flex items-center gap-3">
-        <Button variant="ghost" className="min-h-12" onClick={() => goTo('entries')}>
-          <ChevronLeft aria-hidden className="size-5" />
-          {tCommon('actions.back')}
-        </Button>
-        <h1 className="text-foreground text-xl font-semibold">
-          {editId ? t('editor.editTitle') : t('editor.newTitle')}
-        </h1>
-      </div>
+    <div className="flex flex-col gap-5 pb-8">
+      <PageHeader
+        title={editId ? t('editor.editTitle') : t('editor.newTitle')}
+        backLabel={tCommon('actions.back')}
+        onBack={() => goTo('entries')}
+      />
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="entry-title">{t('editor.fieldTitle')}</Label>
-        <VoiceDraftButton
-          onDraft={(draft) => {
-            if (draft.summary && !title) setTitle(draft.summary.slice(0, 120));
-            if (draft.transcript && !description) setDescription(draft.transcript);
-            if (draft.location && !location) setLocation(draft.location);
-            if (draft.date && !occurredAt) setOccurredAt(draft.date);
-          }}
-        />
-        <Input
-          id="entry-title"
-          value={title}
-          maxLength={120}
-          placeholder={t('editor.fieldTitlePlaceholder')}
-          onChange={(event) => setTitle(event.target.value)}
-        />
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="entry-body">{t('editor.whatHappened')}</Label>
-        <Textarea
-          id="entry-body"
-          value={description}
-          rows={6}
-          maxLength={10_000}
-          placeholder={t('editor.whatHappenedPlaceholder')}
-          onChange={(event) => setDescription(event.target.value)}
-        />
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="entry-when">{t('editor.when')}</Label>
-        <Input
-          id="entry-when"
-          type="datetime-local"
-          max={toLocalDateTimeInput(new Date())}
-          value={occurredAt}
-          onChange={(event) => {
-            setOccurredAt(event.target.value);
-            setDateError('');
-          }}
-        />
-        {dateError ? (
-          <p role="alert" className="text-destructive text-sm">
-            {dateError}
-          </p>
-        ) : null}
-        <label className="text-muted-foreground flex min-h-12 items-center gap-3 text-sm">
-          <input
-            type="checkbox"
-            checked={approximate}
-            onChange={(event) => setApproximate(event.target.checked)}
-            className="size-5"
+      <Card>
+        <CardContent className="flex flex-col gap-4 pt-6">
+          <VoiceDraftButton
+            onDraft={(draft) => {
+              if (draft.summary && !title) setTitle(draft.summary.slice(0, 120));
+              if (draft.transcript && !description) setDescription(draft.transcript);
+              if (draft.location && !location) setLocation(draft.location);
+              if (draft.date && !occurredAt) setOccurredAt(draft.date);
+            }}
           />
-          {t('editor.approximate')}
-        </label>
-      </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="entry-where">{t('editor.where')}</Label>
-        <Input
-          id="entry-where"
-          value={location}
-          maxLength={200}
-          placeholder={t('editor.wherePlaceholder')}
-          onChange={(event) => setLocation(event.target.value)}
-        />
-      </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="entry-title">{t('editor.fieldTitle')}</Label>
+            <Input
+              id="entry-title"
+              value={title}
+              maxLength={120}
+              placeholder={t('editor.fieldTitlePlaceholder')}
+              onChange={(event) => setTitle(event.target.value)}
+            />
+          </div>
 
-      <fieldset className="flex flex-col gap-2">
-        <legend className="text-foreground text-sm font-medium">{t('editor.tagsLabel')}</legend>
-        <div className="flex flex-wrap gap-2">
-          {TAGS.map((tag) => (
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="entry-body">{t('editor.whatHappened')}</Label>
+            <Textarea
+              id="entry-body"
+              value={description}
+              rows={6}
+              maxLength={10_000}
+              placeholder={t('editor.whatHappenedPlaceholder')}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="flex flex-col gap-4 pt-6">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="entry-when">{t('editor.when')}</Label>
+            <Input
+              id="entry-when"
+              type="datetime-local"
+              max={toLocalDateTimeInput(new Date())}
+              value={occurredAt}
+              onChange={(event) => {
+                setOccurredAt(event.target.value);
+                setDateError('');
+              }}
+            />
+            {dateError ? (
+              <p role="alert" className="text-destructive text-sm">
+                {dateError}
+              </p>
+            ) : null}
+            <label className="text-muted-foreground flex min-h-12 cursor-pointer items-center gap-3 text-sm">
+              <Checkbox
+                checked={approximate}
+                onChange={(event) => setApproximate(event.target.checked)}
+              />
+              {t('editor.approximate')}
+            </label>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="entry-where">{t('editor.where')}</Label>
+            <Input
+              id="entry-where"
+              value={location}
+              maxLength={200}
+              placeholder={t('editor.wherePlaceholder')}
+              onChange={(event) => setLocation(event.target.value)}
+            />
+          </div>
+
+          <fieldset className="flex flex-col gap-2">
+            <legend className="text-foreground text-sm font-medium">{t('editor.tagsLabel')}</legend>
+            <div className="flex flex-wrap gap-2">
+              {TAGS.map((tag) => (
+                <Button
+                  key={tag}
+                  type="button"
+                  size="md"
+                  variant={tags.includes(tag) ? 'default' : 'secondary'}
+                  className={cn('min-h-12')}
+                  onClick={() => toggleTag(tag)}
+                >
+                  {t(`tags.${tag}`)}
+                </Button>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              className="hidden"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) void onPhotoPicked(file);
+                event.target.value = '';
+              }}
+            />
             <Button
-              key={tag}
               type="button"
-              variant={tags.includes(tag) ? 'default' : 'secondary'}
-              className={cn('min-h-12')}
-              onClick={() => toggleTag(tag)}
+              variant="outline"
+              size="md"
+              disabled={busy}
+              onClick={() => fileInputRef.current?.click()}
             >
-              {t(`tags.${tag}`)}
+              <Camera aria-hidden className="size-4" />
+              {t('editor.addPhoto')}
             </Button>
-          ))}
-        </div>
-      </fieldset>
+            {recording ? (
+              <Button type="button" variant="destructive" size="md" onClick={stopRecording}>
+                <Square aria-hidden className="size-4" />
+                {t('editor.stopRecording')}
+              </Button>
+            ) : (
+              <Button type="button" variant="outline" size="md" onClick={startRecording}>
+                <Mic aria-hidden className="size-4" />
+                {t('editor.addAudio')}
+              </Button>
+            )}
+            {recording ? (
+              <Badge variant="destructive" role="status">
+                {t('editor.recording')}
+              </Badge>
+            ) : null}
+          </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          className="hidden"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) void onPhotoPicked(file);
-            event.target.value = '';
-          }}
-        />
-        <Button
-          type="button"
-          variant="secondary"
-          className="min-h-12"
-          disabled={busy}
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Camera aria-hidden className="size-5" />
-          {t('editor.addPhoto')}
-        </Button>
-        {recording ? (
-          <Button type="button" variant="destructive" className="min-h-12" onClick={stopRecording}>
-            <Square aria-hidden className="size-5" />
-            {t('editor.stopRecording')}
-          </Button>
-        ) : (
-          <Button type="button" variant="secondary" className="min-h-12" onClick={startRecording}>
-            <Mic aria-hidden className="size-5" />
-            {t('editor.addAudio')}
-          </Button>
-        )}
-        {recording ? (
-          <span className="text-destructive text-sm" role="status">
-            {t('editor.recording')}
-          </span>
-        ) : null}
-      </div>
+          {attachments.length > 0 ? (
+            <ul className="flex flex-wrap gap-2">
+              {attachments.map((attachment) => (
+                <li
+                  key={attachment.id}
+                  className="border-border bg-muted/40 flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm"
+                >
+                  <span>
+                    {attachment.kind === 'photo' ? t('editor.photoAdded') : t('editor.audioAdded')}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={t('editor.removeAttachment')}
+                    className="text-muted-foreground hover:text-foreground inline-flex size-7 items-center justify-center rounded"
+                    onClick={() =>
+                      setAttachments((current) =>
+                        current.filter((item) => item.id !== attachment.id),
+                      )
+                    }
+                  >
+                    <X aria-hidden className="size-4" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </CardContent>
+      </Card>
 
-      {attachments.length > 0 ? (
-        <ul className="flex flex-wrap gap-2">
-          {attachments.map((attachment) => (
-            <li
-              key={attachment.id}
-              className="border-border flex items-center gap-2 rounded-md border px-3 py-2 text-sm"
-            >
-              {attachment.kind === 'photo' ? t('editor.photoAdded') : t('editor.audioAdded')}
-              <button
-                type="button"
-                className="text-muted-foreground underline"
-                onClick={() =>
-                  setAttachments((current) => current.filter((item) => item.id !== attachment.id))
-                }
-              >
-                {t('editor.removeAttachment')}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <Button className="min-h-14 w-full text-lg" disabled={busy} onClick={() => void save()}>
+      <Button
+        className="min-h-13 w-full text-base font-semibold"
+        disabled={busy}
+        onClick={() => void save()}
+      >
         {t('editor.saveButton')}
       </Button>
 

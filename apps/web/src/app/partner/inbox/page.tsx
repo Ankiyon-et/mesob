@@ -1,7 +1,21 @@
 'use client';
 
 import { decryptFromSurvivor, type OrgEncryptedPayload } from '@bruh/crypto';
-import { Button, Input, Label } from '@bruh/ui';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  CheckCircle2,
+  EmptyState,
+  FileText,
+  Input,
+  Label,
+  PageHeader,
+} from '@bruh/ui';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -123,83 +137,126 @@ export default function PartnerInboxPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold">Referral inbox</h1>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Referral inbox"
+        description="Decrypt incoming referrals locally using your organization's private key."
+      />
 
       {!privateKey ? (
-        <div className="border-border flex flex-col gap-3 rounded-md border p-4">
-          <p className="text-muted-foreground text-sm">
-            Load your organization&apos;s private key file to decrypt referrals. The key never
-            leaves this browser.
-          </p>
-          <div>
-            <Label htmlFor="keyfile">Private key file</Label>
-            <input ref={fileRef} id="keyfile" type="file" accept=".json,.key" className="block" />
-          </div>
-          <div>
-            <Label htmlFor="keypass">Passphrase (if the file is encrypted)</Label>
-            <Input
-              id="keypass"
-              type="password"
-              className="min-h-12"
-              value={passphrase}
-              onChange={(event) => setPassphrase(event.target.value)}
-            />
-          </div>
-          <Button type="button" className="min-h-12" onClick={() => void loadKey()}>
-            Load key
-          </Button>
-        </div>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Load private key</CardTitle>
+            <CardDescription>
+              Load your organization&apos;s private key file to decrypt referrals. The key never
+              leaves this browser.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="keyfile">Private key file</Label>
+              <input
+                ref={fileRef}
+                id="keyfile"
+                type="file"
+                accept=".json,.key"
+                className="border-input bg-background file:bg-secondary file:text-secondary-foreground flex min-h-12 w-full rounded-lg border px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:px-3 file:py-1 file:text-sm file:font-medium"
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="keypass">Passphrase (if the file is encrypted)</Label>
+              <Input
+                id="keypass"
+                type="password"
+                value={passphrase}
+                onChange={(event) => setPassphrase(event.target.value)}
+              />
+            </div>
+            <Button type="button" className="min-h-12" onClick={() => void loadKey()}>
+              Load key
+            </Button>
+          </CardContent>
+        </Card>
       ) : (
-        <p className="text-sm text-green-700">Private key loaded — decryption happens locally.</p>
+        <Card className="border-success/40">
+          <CardContent className="flex items-center gap-2.5 p-4">
+            <CheckCircle2 className="text-success size-5 shrink-0" aria-hidden />
+            <p className="text-success text-sm font-medium">
+              Private key loaded — decryption happens locally.
+            </p>
+          </CardContent>
+        </Card>
       )}
       {error ? <p className="text-destructive text-sm">{error}</p> : null}
 
       {referrals.length === 0 ? (
-        <p className="text-muted-foreground text-sm">No referrals yet.</p>
+        <EmptyState icon={<FileText />} title="No referrals yet." />
       ) : (
-        referrals.map((referral) => (
-          <div key={referral.id} className="border-border rounded-md border p-4">
-            <div className="flex items-center justify-between">
-              <p className="font-mono text-lg tracking-widest">{referral.caseCode}</p>
-              <p className="text-muted-foreground text-xs">
-                {referral.status} · {new Date(referral.createdAt).toLocaleString()}
-              </p>
-            </div>
-            {decrypted[referral.id] ? (
-              <div className="mt-3 flex flex-col gap-2">
-                {(decrypted[referral.id]?.entries ?? []).map((entry, index) => (
-                  <div key={index} className="bg-muted rounded-md p-3">
-                    <p className="text-sm font-medium">{entry.title}</p>
-                    <p className="text-muted-foreground text-xs">{entry.createdAt}</p>
-                    {entry.description ? (
-                      <p className="mt-1 text-sm whitespace-pre-wrap">{entry.description}</p>
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+          {referrals.map((referral) => (
+            <Card key={referral.id}>
+              <CardHeader className="pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <CardTitle className="font-mono text-lg tracking-widest">
+                    {referral.caseCode}
+                  </CardTitle>
+                  <div className="flex items-center gap-2">
+                    <Badge
+                      variant={
+                        referral.status === 'new'
+                          ? 'default'
+                          : referral.status === 'closed'
+                            ? 'secondary'
+                            : 'outline'
+                      }
+                    >
+                      {referral.status}
+                    </Badge>
+                    <span className="text-muted-foreground text-xs">
+                      {new Date(referral.createdAt).toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {decrypted[referral.id] ? (
+                  <div className="flex flex-col gap-3">
+                    {(decrypted[referral.id]?.entries ?? []).map((entry, index) => (
+                      <div key={index} className="bg-muted/60 rounded-lg p-3">
+                        <p className="text-foreground text-sm font-medium">{entry.title}</p>
+                        <p className="text-muted-foreground text-xs">{entry.createdAt}</p>
+                        {entry.description ? (
+                          <p className="text-foreground mt-1.5 text-sm leading-6 whitespace-pre-wrap">
+                            {entry.description}
+                          </p>
+                        ) : null}
+                      </div>
+                    ))}
+                    {referral.status !== 'closed' ? (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="min-h-12"
+                        onClick={() => void close(referral.id)}
+                      >
+                        Mark closed
+                      </Button>
                     ) : null}
                   </div>
-                ))}
-                {referral.status !== 'closed' ? (
+                ) : (
                   <Button
                     type="button"
-                    variant="outline"
-                    className="min-h-12"
-                    onClick={() => void close(referral.id)}
+                    className="min-h-12 w-full"
+                    disabled={!privateKey}
+                    onClick={() => void open(referral)}
                   >
-                    Mark closed
+                    Decrypt and open
                   </Button>
-                ) : null}
-              </div>
-            ) : (
-              <Button
-                type="button"
-                className="mt-3 min-h-12"
-                disabled={!privateKey}
-                onClick={() => void open(referral)}
-              >
-                Decrypt and open
-              </Button>
-            )}
-          </div>
-        ))
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       )}
     </div>
   );

@@ -17,14 +17,22 @@ export function IconAction({ icon, label, description, onClick, className }: Ico
     <Button
       variant="outline"
       onClick={onClick}
-      className={cn('tap h-auto min-h-20 flex-col gap-2 px-4 py-3 text-center', className)}
+      className={cn(
+        'tap bg-card hover:border-primary/40 h-auto min-h-24 flex-col items-start justify-start gap-2 rounded-xl p-4 text-left whitespace-normal shadow-xs',
+        className,
+      )}
     >
-      <span className="text-primary [&_svg]:size-6" aria-hidden="true">
+      <span
+        className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-lg [&_svg]:size-5"
+        aria-hidden="true"
+      >
         {icon}
       </span>
-      <span className="font-medium">{label}</span>
+      <span className="text-foreground text-sm font-semibold">{label}</span>
       {description ? (
-        <span className="text-muted-foreground text-sm whitespace-normal">{description}</span>
+        <span className="text-muted-foreground text-xs leading-4 whitespace-normal">
+          {description}
+        </span>
       ) : null}
     </Button>
   );

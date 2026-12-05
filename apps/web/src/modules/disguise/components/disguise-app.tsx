@@ -1,9 +1,10 @@
 'use client';
 
+import { Wallet } from '@bruh/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { LanguageSwitcher } from '@/shared/components/language-switcher';
-import { ThemeToggle } from '@/shared/components/theme-toggle';
+import { formatEthiopianDate } from '@/shared/lib/format-date';
 import type { ExpenseRecord } from '@/shared/storage/db';
 import { AboutScreen } from './about-screen';
 import { AddExpenseScreen } from './add-expense-screen';
@@ -39,6 +40,7 @@ export function DisguiseApp() {
     const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: 'ETB',
+      minimumFractionDigits: 0,
       maximumFractionDigits: 2,
     });
     return (amount: number) => formatter.format(amount);
@@ -68,15 +70,25 @@ export function DisguiseApp() {
   }
 
   return (
-    <main className="bg-background min-h-screen px-4 py-6 pb-28">
-      <div className="mx-auto flex w-full max-w-md flex-col gap-5">
-        <header className="flex items-center justify-between gap-3">
-          <p className="text-foreground px-2 text-2xl font-semibold tracking-tight">{t('title')}</p>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
-            <ThemeToggle />
+    <div className="bg-background flex min-h-screen flex-col">
+      <header className="border-border bg-background/95 sticky top-0 z-20 border-b backdrop-blur-xs">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 py-3 sm:px-6 md:max-w-4xl md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3">
+            <div
+              className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl"
+              aria-hidden="true"
+            >
+              <Wallet className="size-5" />
+            </div>
+            <div>
+              <h1 className="text-foreground text-xl font-semibold tracking-tight">{t('title')}</h1>
+              <p className="text-muted-foreground text-xs">{formatEthiopianDate(now)}</p>
+            </div>
           </div>
-        </header>
+          <LanguageSwitcher compact />
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-md flex-1 px-4 py-5 pb-28 sm:px-6 md:max-w-4xl md:py-6 md:pb-10">
         <DisguiseHomeScreen
           expenses={expenses}
           todayTotal={todayTotal}
@@ -85,7 +97,7 @@ export function DisguiseApp() {
           onAdd={() => setScreen('add')}
           onSettings={() => setScreen('settings')}
         />
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

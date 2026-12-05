@@ -1,6 +1,23 @@
 'use client';
 
-import { AlertTriangle, Button, FileText, Plus } from '@bruh/ui';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  Download,
+  FileText,
+  HeartHandshake,
+  IconAction,
+  PageHeader,
+  Plus,
+  Share2,
+  Shield,
+  Sparkles,
+  Users,
+} from '@bruh/ui';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { useAppStore } from '@/shared/app-state/store';
@@ -8,6 +25,8 @@ import { listEntries, verifyIntegrity } from '../lib/repo';
 
 export function VaultHomeScreen() {
   const t = useTranslations('vault');
+  const tSettings = useTranslations('settings');
+  const tReferral = useTranslations('referral');
   const goTo = useAppStore((state) => state.goTo);
   const mode = useAppStore((state) => state.mode);
   const [count, setCount] = useState<number | null>(null);
@@ -24,38 +43,81 @@ export function VaultHomeScreen() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-foreground text-xl font-semibold">{t('home.welcome')}</h1>
+      <PageHeader
+        title={t('home.welcome')}
+        description={count !== null ? t('home.entriesSummary', { count }) : undefined}
+        actions={
+          integrity !== null ? (
+            <Badge variant={integrity ? 'success' : 'destructive'}>
+              {integrity ? t('home.integrityOk') : t('home.integrityFailed')}
+            </Badge>
+          ) : null
+        }
+      />
 
       {mode === 'decoy' ? null : (
-        <Button
-          variant="destructive"
-          className="min-h-14 w-full text-lg"
-          onClick={() => goTo('triage', { danger: true })}
-        >
-          <AlertTriangle aria-hidden className="size-5" />
-          {t('home.dangerNow')}
-        </Button>
+        <Card className="border-warning/40 bg-warning/10">
+          <CardContent className="flex items-center justify-between gap-3 p-4">
+            <div className="flex min-w-0 items-center gap-3">
+              <AlertTriangle className="text-warning-foreground size-5 shrink-0" aria-hidden />
+              <span className="text-foreground text-sm font-medium">{t('home.dangerNow')}</span>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="md"
+              className="bg-card shrink-0"
+              aria-label={t('home.dangerNow')}
+              onClick={() => goTo('triage', { danger: true })}
+            >
+              <ArrowRight aria-hidden className="size-4" />
+            </Button>
+          </CardContent>
+        </Card>
       )}
 
-      <div className="border-border flex flex-col gap-3 rounded-lg border p-4">
-        <p className="text-foreground text-sm">
-          {count !== null ? t('home.entriesSummary', { count }) : null}
-        </p>
-        {integrity !== null ? (
-          <p className={integrity ? 'text-success text-sm' : 'text-destructive text-sm'}>
-            {integrity ? t('home.integrityOk') : t('home.integrityFailed')}
-          </p>
-        ) : null}
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" className="min-h-12" onClick={() => goTo('editor')}>
-            <Plus aria-hidden className="size-5" />
-            {t('home.newEntry')}
-          </Button>
-          <Button variant="secondary" className="min-h-12" onClick={() => goTo('entries')}>
-            <FileText aria-hidden className="size-5" />
-            {t('home.viewEntries')}
-          </Button>
-        </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <IconAction
+          icon={<Plus aria-hidden />}
+          label={t('home.newEntry')}
+          onClick={() => goTo('editor')}
+        />
+        <IconAction
+          icon={<FileText aria-hidden />}
+          label={t('home.viewEntries')}
+          description={count !== null ? t('entries.count', { count }) : undefined}
+          onClick={() => goTo('entries')}
+        />
+        <IconAction
+          icon={<HeartHandshake aria-hidden />}
+          label={t('nav.triage')}
+          onClick={() => goTo('triage')}
+        />
+        <IconAction
+          icon={<Sparkles aria-hidden />}
+          label={t('nav.assistant')}
+          onClick={() => goTo('assistant')}
+        />
+        <IconAction
+          icon={<Shield aria-hidden />}
+          label={tSettings('tools.safetyPlan')}
+          onClick={() => goTo('safetyPlan')}
+        />
+        <IconAction
+          icon={<Users aria-hidden />}
+          label={tSettings('tools.allies')}
+          onClick={() => goTo('allies')}
+        />
+        <IconAction
+          icon={<Share2 aria-hidden />}
+          label={tReferral('intro.title')}
+          onClick={() => goTo('referral')}
+        />
+        <IconAction
+          icon={<Download aria-hidden />}
+          label={tSettings('backup.title')}
+          onClick={() => goTo('export')}
+        />
       </div>
     </div>
   );

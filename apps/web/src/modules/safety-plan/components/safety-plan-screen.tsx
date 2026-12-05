@@ -1,8 +1,22 @@
 'use client';
 
-import { Button, FoundationCard, Printer, Textarea } from '@bruh/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  PageHeader,
+  Printer,
+  Separator,
+  Skeleton,
+  StepDots,
+  Textarea,
+} from '@bruh/ui';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
+import { useAppStore } from '@/shared/app-state/store';
 import { deleteEnvelope, listEnvelopes, writeEnvelope } from '../../vault';
 
 type PlanPayload = Readonly<{
@@ -19,6 +33,8 @@ type StepKey = (typeof stepKeys)[number];
 
 export function SafetyPlanScreen() {
   const t = useTranslations('safetyPlan');
+  const tCommon = useTranslations('common');
+  const goTo = useAppStore((state) => state.goTo);
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState<Record<StepKey, string>>({
     warningSigns: '',
@@ -69,22 +85,38 @@ export function SafetyPlanScreen() {
     window.print();
   };
 
-  if (loading) return <div className="min-h-40" aria-hidden />;
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Skeleton className="h-10 w-48" />
+        <Skeleton className="h-56 w-full rounded-xl" />
+      </div>
+    );
+  }
 
   if (existing && !editing) {
     return (
-      <div className="flex flex-col gap-4">
-        <FoundationCard title={t('view.title')}>
-          {stepKeys.map((key) => (
-            <div key={key} className="mb-3">
-              <h3 className="text-sm font-semibold">{t(`steps.${key}.title`)}</h3>
-              <p className="text-muted-foreground text-sm whitespace-pre-wrap">
-                {existing.payload[key] || '—'}
-              </p>
-            </div>
-          ))}
-        </FoundationCard>
-        <div className="flex gap-2">
+      <div className="flex flex-col gap-5">
+        <PageHeader
+          title={t('view.title')}
+          description={t('plan.description')}
+          backLabel={tCommon('actions.back')}
+          onBack={() => goTo('home')}
+        />
+        <Card>
+          <CardContent className="flex flex-col gap-4 pt-6">
+            {stepKeys.map((key, index) => (
+              <div key={key} className="flex flex-col gap-1.5">
+                {index > 0 ? <Separator className="mb-2" /> : null}
+                <h2 className="text-foreground text-sm font-semibold">{t(`steps.${key}.title`)}</h2>
+                <p className="text-muted-foreground text-sm leading-6 whitespace-pre-wrap">
+                  {existing.payload[key] || '—'}
+                </p>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+        <div className="flex gap-3">
           <Button
             type="button"
             variant="outline"
@@ -93,8 +125,8 @@ export function SafetyPlanScreen() {
           >
             {t('view.edit')}
           </Button>
-          <Button type="button" variant="outline" className="min-h-12 flex-1" onClick={print}>
-            <Printer aria-hidden className="size-5" />
+          <Button type="button" variant="secondary" className="min-h-12 flex-1" onClick={print}>
+            <Printer aria-hidden className="size-4" />
             {t('view.print')}
           </Button>
         </div>
@@ -105,24 +137,36 @@ export function SafetyPlanScreen() {
   const key = stepKeys[step] ?? 'warningSigns';
   const isLast = step === stepKeys.length - 1;
   return (
-    <div className="flex flex-col gap-4">
-      <FoundationCard title={t(`steps.${key}.title`)}>
-        <p className="text-muted-foreground mb-2 text-sm">
-          {t('wizard.step', { current: step + 1, total: stepKeys.length })}
-        </p>
-        <p className="text-muted-foreground mb-3 text-sm">{t(`steps.${key}.hint`)}</p>
-        <Textarea
-          value={draft[key]}
-          onChange={(event) => setDraft((prev) => ({ ...prev, [key]: event.target.value }))}
-          rows={5}
-          aria-label={t(`steps.${key}.title`)}
-        />
-      </FoundationCard>
-      <div className="flex gap-2">
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title={t('plan.title')}
+        description={t('plan.description')}
+        backLabel={tCommon('actions.back')}
+        onBack={() => (existing ? setEditing(false) : goTo('home'))}
+      />
+      <StepDots total={stepKeys.length} current={step + 1} label={t('plan.title')} />
+      <Card>
+        <CardHeader>
+          <CardDescription>
+            {t('wizard.step', { current: step + 1, total: stepKeys.length })}
+          </CardDescription>
+          <CardTitle>{t(`steps.${key}.title`)}</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <p className="text-muted-foreground text-sm leading-6">{t(`steps.${key}.hint`)}</p>
+          <Textarea
+            value={draft[key]}
+            onChange={(event) => setDraft((prev) => ({ ...prev, [key]: event.target.value }))}
+            rows={5}
+            aria-label={t(`steps.${key}.title`)}
+          />
+        </CardContent>
+      </Card>
+      <div className="flex gap-3">
         {step > 0 ? (
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             className="min-h-12"
             onClick={() => setStep(step - 1)}
           >
@@ -131,7 +175,7 @@ export function SafetyPlanScreen() {
         ) : null}
         <Button
           type="button"
-          className="min-h-12 flex-1"
+          className="min-h-12 flex-1 font-semibold"
           onClick={() => {
             if (isLast) {
               void save();

@@ -14,6 +14,7 @@ export type LanguageSwitcherProps = Readonly<{
   labels?: Partial<Record<LanguageSwitcherLocale, string>>;
   onLocaleChange?: (locale: LanguageSwitcherLocale) => void;
   ariaLabel?: string;
+  compact?: boolean;
   className?: string;
 }>;
 
@@ -30,6 +31,7 @@ export function LanguageSwitcher({
   labels,
   onLocaleChange,
   ariaLabel = 'Language',
+  compact = false,
   className,
 }: LanguageSwitcherProps) {
   const [internalLocale, setInternalLocale] = useState(defaultLocale);
@@ -47,18 +49,19 @@ export function LanguageSwitcher({
   return (
     <div
       className={cn(
-        'border-border bg-card inline-flex items-center gap-1 rounded-lg border p-1',
+        'border-border bg-card inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border p-1',
         className,
       )}
       role="group"
       aria-label={ariaLabel}
     >
-      <Globe className="text-muted-foreground ml-2 size-4" aria-hidden="true" />
+      <Globe className="text-muted-foreground ml-1.5 size-4 shrink-0" aria-hidden="true" />
       {localeOptions.map((option) => (
         <Button
           key={option.value}
           variant={selectedLocale === option.value ? 'secondary' : 'ghost'}
-          size="md"
+          size={compact ? 'sm' : 'md'}
+          className={cn(compact && 'px-2.5 text-xs sm:px-3 sm:text-sm')}
           aria-pressed={selectedLocale === option.value}
           lang={option.value}
           onClick={() => selectLocale(option.value)}

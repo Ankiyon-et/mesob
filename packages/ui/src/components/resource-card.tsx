@@ -1,10 +1,11 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { cn } from '../lib/utils';
 import { Check, Copy, Phone } from '../icons';
 import { buttonVariants } from './button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './card';
 
 export type ResourceCardProps = Readonly<{
   name: string;
@@ -15,6 +16,7 @@ export type ResourceCardProps = Readonly<{
   callLabel?: string;
   copyLabel?: string;
   copiedLabel?: string;
+  footer?: ReactNode;
   className?: string;
 }>;
 
@@ -27,6 +29,7 @@ export function ResourceCard({
   callLabel = 'Call',
   copyLabel = 'Copy',
   copiedLabel = 'Copied',
+  footer,
   className,
 }: ResourceCardProps) {
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
@@ -43,9 +46,9 @@ export function ResourceCard({
   return (
     <Card className={className}>
       <CardHeader>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle>{name}</CardTitle>
-          <span className="bg-secondary text-secondary-foreground rounded-full px-2.5 py-0.5 text-sm font-medium">
+          <span className="bg-secondary text-secondary-foreground rounded-full px-2.5 py-0.5 text-xs font-medium">
             {category}
           </span>
         </div>
@@ -61,13 +64,15 @@ export function ResourceCard({
             return (
               <div
                 key={phone}
-                className="border-border flex flex-col gap-2 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between"
+                className="border-border bg-muted/40 flex flex-col gap-2 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between"
               >
-                <span className="text-foreground font-medium">{phone}</span>
+                <span className="text-foreground font-mono text-base font-semibold tabular-nums">
+                  {phone}
+                </span>
                 <div className="flex flex-wrap gap-2">
                   <a
                     href={`tel:${phone}`}
-                    className={cn(buttonVariants({ variant: 'secondary', size: 'md' }), 'tap')}
+                    className={cn(buttonVariants({ variant: 'default', size: 'md' }), 'tap')}
                   >
                     <Phone aria-hidden="true" />
                     {callLabel}
@@ -86,6 +91,7 @@ export function ResourceCard({
           })}
         </div>
       </CardContent>
+      {footer ? <CardFooter className="pt-0">{footer}</CardFooter> : null}
     </Card>
   );
 }

@@ -1,6 +1,14 @@
 'use client';
 
-import { Button, FoundationCard } from '@bruh/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Download,
+} from '@bruh/ui';
 import { useTranslations } from 'next-intl';
 import { useInstallHint } from '../lib/use-install-hint';
 
@@ -17,13 +25,19 @@ export function InstallHint() {
       : t('install.unavailable');
 
   return (
-    <FoundationCard title={t('install.title')}>
-      <p className="text-muted-foreground text-sm leading-6">{description}</p>
+    <Card>
+      <CardHeader className="pb-3">
+        <CardTitle className="text-base">{t('install.title')}</CardTitle>
+        <CardDescription className="leading-6">{description}</CardDescription>
+      </CardHeader>
       {install.canPrompt ? (
-        <Button className="mt-4" onClick={() => void install.promptInstall()}>
-          {t('install.button')}
-        </Button>
+        <CardContent>
+          <Button className="w-full" onClick={() => void install.promptInstall()}>
+            <Download aria-hidden className="size-4" />
+            {t('install.button')}
+          </Button>
+        </CardContent>
       ) : null}
-    </FoundationCard>
+    </Card>
   );
 }

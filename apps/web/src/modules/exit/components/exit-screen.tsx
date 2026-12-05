@@ -1,14 +1,19 @@
 'use client';
 
-import { FoundationCard } from '@bruh/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@bruh/ui';
 import { useTranslations } from 'next-intl';
 
 export function ExitScreen() {
   const t = useTranslations('exit');
 
   return (
-    <FoundationCard title={t('placeholder.title')}>
-      <p>{t('placeholder.description')}</p>
-    </FoundationCard>
+    <Card>
+      <CardHeader>
+        <CardTitle>{t('placeholder.title')}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-muted-foreground text-sm">{t('placeholder.description')}</p>
+      </CardContent>
+    </Card>
   );
 }

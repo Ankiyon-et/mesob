@@ -1,9 +1,26 @@
 'use client';
 
 import { encryptForOrg } from '@bruh/crypto';
-import { Button, FoundationCard } from '@bruh/ui';
-import { useTranslations } from 'next-intl';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Checkbox,
+  CheckCircle2,
+  ChevronRight,
+  EmptyState,
+  PageHeader,
+  Share2,
+  Skeleton,
+  StepDots,
+} from '@bruh/ui';
+import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
+import { formatDate } from '@/shared/lib/format-date';
 import { listEntries, type VaultEntry } from '../../vault';
 import { useAppStore } from '@/shared/app-state/store';
 
@@ -13,6 +30,8 @@ type Stage = 'pick-org' | 'pick-entries' | 'preview' | 'sending' | 'done' | 'err
 
 export function ReferralScreen() {
   const t = useTranslations('referral');
+  const tCommon = useTranslations('common');
+  const locale = useLocale();
   const goTo = useAppStore((state) => state.goTo);
   const [stage, setStage] = useState<Stage>('pick-org');
   const [orgs, setOrgs] = useState<readonly Org[]>([]);
@@ -85,37 +104,47 @@ export function ReferralScreen() {
 
   if (!online) {
     return (
-      <FoundationCard title={t('offline.title')}>
-        <p className="text-muted-foreground text-sm">{t('offline.body')}</p>
-      </FoundationCard>
+      <div className="flex flex-col gap-5">
+        <PageHeader
+          title={t('intro.title')}
+          backLabel={tCommon('actions.back')}
+          onBack={() => goTo('home')}
+        />
+        <EmptyState icon={<Share2 />} title={t('offline.title')} description={t('offline.body')} />
+      </div>
     );
   }
 
   if (stage === 'pick-org') {
     return (
-      <div className="flex flex-col gap-4">
-        <FoundationCard title={t('intro.title')}>
-          <p className="text-muted-foreground text-sm">{t('intro.body')}</p>
-        </FoundationCard>
+      <div className="flex flex-col gap-5">
+        <PageHeader
+          title={t('intro.title')}
+          description={t('intro.body')}
+          backLabel={tCommon('actions.back')}
+          onBack={() => goTo('home')}
+        />
+        <StepDots total={3} current={1} label={t('intro.title')} />
         {orgs.length === 0 ? (
-          <FoundationCard title={t('noOrgs.title')}>
-            <p className="text-muted-foreground text-sm">{t('noOrgs.body')}</p>
-          </FoundationCard>
+          <EmptyState icon={<Share2 />} title={t('noOrgs.title')} description={t('noOrgs.body')} />
         ) : (
-          orgs.map((item) => (
-            <Button
-              key={item.id}
-              type="button"
-              variant="outline"
-              className="min-h-12 w-full justify-start"
-              onClick={() => {
-                setOrg(item);
-                setStage('pick-entries');
-              }}
-            >
-              {item.name}
-            </Button>
-          ))
+          <div className="flex flex-col gap-2.5">
+            {orgs.map((item) => (
+              <Button
+                key={item.id}
+                type="button"
+                variant="outline"
+                className="min-h-13 w-full justify-between px-4 text-left"
+                onClick={() => {
+                  setOrg(item);
+                  setStage('pick-entries');
+                }}
+              >
+                <span className="font-medium">{item.name}</span>
+                <ChevronRight aria-hidden className="text-muted-foreground size-4 shrink-0" />
+              </Button>
+            ))}
+          </div>
         )}
       </div>
     );
@@ -123,28 +152,41 @@ export function ReferralScreen() {
 
   if (stage === 'pick-entries') {
     return (
-      <div className="flex flex-col gap-4">
-        <FoundationCard title={t('pick.title')}>
-          <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-5">
+        <PageHeader
+          title={t('pick.title')}
+          description={org?.name}
+          backLabel={tCommon('actions.back')}
+          onBack={() => setStage('pick-org')}
+        />
+        <StepDots total={3} current={2} label={t('intro.title')} />
+        <Card>
+          <CardContent className="flex flex-col gap-2 pt-6">
             {entries.map((entry) => (
-              <label key={entry.entryId} className="flex min-h-12 items-center gap-3 text-sm">
-                <input
-                  type="checkbox"
+              <label
+                key={entry.entryId}
+                className="hover:bg-accent/40 flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-2 text-sm"
+              >
+                <Checkbox
                   checked={selected.has(entry.entryId)}
                   onChange={() => toggle(entry.entryId)}
-                  className="size-5"
                 />
-                <span className="line-clamp-1">{entry.payload.title}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-foreground truncate font-medium">{entry.payload.title}</p>
+                  <p className="text-muted-foreground text-xs">
+                    {formatDate(locale, entry.createdAt)}
+                  </p>
+                </div>
               </label>
             ))}
             {entries.length === 0 ? (
               <p className="text-muted-foreground text-sm">{t('pick.empty')}</p>
             ) : null}
-          </div>
-        </FoundationCard>
+          </CardContent>
+        </Card>
         <Button
           type="button"
-          className="min-h-12"
+          className="min-h-12 font-semibold"
           disabled={selected.size === 0}
           onClick={() => setStage('preview')}
         >
@@ -156,33 +198,45 @@ export function ReferralScreen() {
 
   if (stage === 'preview') {
     return (
-      <div className="flex flex-col gap-4">
-        <FoundationCard title={t('preview.title')}>
-          <p className="text-muted-foreground mb-3 text-sm">
-            {t('preview.body', { org: org?.name ?? '' })}
-          </p>
+      <div className="flex flex-col gap-5">
+        <PageHeader
+          title={t('preview.title')}
+          description={t('preview.body', { org: org?.name ?? '' })}
+          backLabel={t('preview.back')}
+          onBack={() => setStage('pick-entries')}
+        />
+        <StepDots total={3} current={3} label={t('intro.title')} />
+        <div className="flex flex-col gap-3">
           {chosen.map((entry) => (
-            <div key={entry.entryId} className="border-border mb-2 rounded-md border p-3">
-              <p className="text-sm font-medium">{entry.payload.title}</p>
-              <p className="text-muted-foreground text-xs">{entry.createdAt}</p>
+            <Card key={entry.entryId}>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">{entry.payload.title}</CardTitle>
+                <CardDescription>{formatDate(locale, entry.createdAt)}</CardDescription>
+              </CardHeader>
               {entry.payload.description ? (
-                <p className="text-muted-foreground mt-1 text-sm whitespace-pre-wrap">
-                  {entry.payload.description}
-                </p>
+                <CardContent>
+                  <p className="text-muted-foreground text-sm leading-6 whitespace-pre-wrap">
+                    {entry.payload.description}
+                  </p>
+                </CardContent>
               ) : null}
-            </div>
+            </Card>
           ))}
-        </FoundationCard>
-        <div className="flex gap-2">
+        </div>
+        <div className="flex gap-3">
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             className="min-h-12"
             onClick={() => setStage('pick-entries')}
           >
             {t('preview.back')}
           </Button>
-          <Button type="button" className="min-h-12 flex-1" onClick={() => void send()}>
+          <Button
+            type="button"
+            className="min-h-12 flex-1 font-semibold"
+            onClick={() => void send()}
+          >
             {t('preview.confirm')}
           </Button>
         </div>
@@ -192,36 +246,59 @@ export function ReferralScreen() {
 
   if (stage === 'sending') {
     return (
-      <FoundationCard title={t('sending.title')}>
-        <p className="text-muted-foreground text-sm">{t('sending.body')}</p>
-      </FoundationCard>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('sending.title')}</CardTitle>
+          <CardDescription>{t('sending.body')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Skeleton className="h-3 w-full rounded-full" />
+        </CardContent>
+      </Card>
     );
   }
 
   if (stage === 'error') {
     return (
-      <FoundationCard title={t('error.title')}>
-        <p className="text-muted-foreground mb-3 text-sm">{t('error.body')}</p>
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-12"
-          onClick={() => setStage('preview')}
-        >
-          {t('error.retry')}
-        </Button>
-      </FoundationCard>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('error.title')}</CardTitle>
+          <CardDescription>{t('error.body')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-12 w-full"
+            onClick={() => setStage('preview')}
+          >
+            {t('error.retry')}
+          </Button>
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <FoundationCard title={t('done.title')}>
-        <p className="text-muted-foreground mb-3 text-sm">{t('done.body')}</p>
-        <p className="text-center font-mono text-3xl tracking-widest">{caseCode}</p>
-        <p className="text-muted-foreground mt-3 text-sm">{t('done.instructions')}</p>
-      </FoundationCard>
-      <Button type="button" variant="outline" className="min-h-12" onClick={() => goTo('home')}>
+    <div className="flex flex-col gap-5">
+      <Card className="border-success/40">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="text-success size-5 shrink-0" aria-hidden />
+            <CardTitle>{t('done.title')}</CardTitle>
+          </div>
+          <CardDescription>{t('done.body')}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div className="bg-muted flex items-center justify-center rounded-xl py-5">
+            <Badge variant="outline" className="px-4 py-2 font-mono text-2xl tracking-widest">
+              {caseCode}
+            </Badge>
+          </div>
+          <p className="text-muted-foreground text-sm leading-6">{t('done.instructions')}</p>
+        </CardContent>
+      </Card>
+      <Button type="button" variant="secondary" className="min-h-12" onClick={() => goTo('home')}>
         {t('done.close')}
       </Button>
     </div>

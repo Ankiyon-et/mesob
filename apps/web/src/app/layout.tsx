@@ -63,7 +63,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       suppressHydrationWarning
       className={`${notoSans.variable} ${notoSansEthiopic.variable}`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <LocaleProvider initialLocale={locale} hasServerPreference={hasServerPreference}>
           <ThemeProvider>
             <SerwistProvider

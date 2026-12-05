@@ -1,8 +1,25 @@
 'use client';
 
-import { Button, ConfirmDialog, FoundationCard, Input, Label, Phone, Trash } from '@bruh/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  ConfirmDialog,
+  EmptyState,
+  Input,
+  Label,
+  PageHeader,
+  Phone,
+  Skeleton,
+  Trash,
+  Users,
+} from '@bruh/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
+import { useAppStore } from '@/shared/app-state/store';
 import { deleteEnvelope, listEnvelopes, writeEnvelope } from '../../vault';
 
 type AllyPayload = Readonly<{
@@ -34,7 +51,9 @@ type AllyEntry = Readonly<{ recordId: string; payload: AllyPayload }>;
 
 export function AlliesScreen() {
   const t = useTranslations('allies');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
+  const goTo = useAppStore((state) => state.goTo);
   const [allies, setAllies] = useState<readonly AllyEntry[]>([]);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -92,93 +111,120 @@ export function AlliesScreen() {
     reload();
   };
 
-  if (loading) return <div className="min-h-40" aria-hidden />;
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Skeleton className="h-10 w-48" />
+        <Skeleton className="h-32 w-full rounded-xl" />
+      </div>
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-4">
-      <FoundationCard title={t('intro.title')}>
-        <p className="text-muted-foreground text-sm">{t('intro.body')}</p>
-      </FoundationCard>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title={t('intro.title')}
+        description={t('intro.body')}
+        backLabel={tCommon('actions.back')}
+        onBack={() => goTo('home')}
+      />
 
-      {allies.map((ally) => {
-        const phraseText = ally.payload.phrase[locale] ?? ally.payload.phrase.en ?? '';
-        return (
-          <FoundationCard key={ally.recordId} title={ally.payload.name}>
-            <p className="text-muted-foreground mb-1 text-sm">{ally.payload.phone}</p>
-            <p className="mb-3 text-sm italic">
-              {'“'}
-              {phraseText}
-              {'”'}
-            </p>
-            <div className="flex gap-2">
-              <a
-                href={`sms:${ally.payload.phone}?body=${encodeURIComponent(phraseText)}`}
-                className="bg-primary text-primary-foreground flex min-h-12 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium"
-              >
-                <Phone aria-hidden className="size-5" />
-                {t('sendSms')}
-              </a>
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-5">
+        <div className="flex flex-col gap-4 lg:col-span-3">
+          {allies.length === 0 ? (
+            <EmptyState icon={<Users />} title={t('list.empty')} />
+          ) : (
+            allies.map((ally) => {
+              const phraseText = ally.payload.phrase[locale] ?? ally.payload.phrase.en ?? '';
+              return (
+                <Card key={ally.recordId}>
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <CardTitle className="text-lg">{ally.payload.name}</CardTitle>
+                        <CardDescription className="font-mono tabular-nums">
+                          {ally.payload.phone}
+                        </CardDescription>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label={t('delete')}
+                        onClick={() => setDeleteTarget(ally.recordId)}
+                      >
+                        <Trash aria-hidden className="size-4" />
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="flex flex-col gap-3">
+                    <p className="border-border bg-muted/40 text-foreground rounded-lg border px-3 py-2 text-sm italic">
+                      {'“'}
+                      {phraseText}
+                      {'”'}
+                    </p>
+                    <a
+                      href={`sms:${ally.payload.phone}?body=${encodeURIComponent(phraseText)}`}
+                      className="bg-primary text-primary-foreground hover:bg-primary/90 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors"
+                    >
+                      <Phone aria-hidden className="size-4" />
+                      {t('sendSms')}
+                    </a>
+                  </CardContent>
+                </Card>
+              );
+            })
+          )}
+        </div>
+
+        {allies.length < 5 ? (
+          <Card className="lg:col-span-2">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg">{t('add.title')}</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="ally-name">{t('add.name')}</Label>
+                <Input
+                  id="ally-name"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  autoComplete="off"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="ally-phone">{t('add.phone')}</Label>
+                <Input
+                  id="ally-phone"
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                  inputMode="tel"
+                  autoComplete="off"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="ally-phrase">{t('add.phrase')}</Label>
+                <Input
+                  id="ally-phrase"
+                  value={phrase}
+                  onChange={(event) => setPhrase(event.target.value)}
+                  placeholder={defaultPhrases.en?.[locale] ?? ''}
+                  autoComplete="off"
+                />
+              </div>
+              {error ? <p className="text-destructive text-sm">{error}</p> : null}
               <Button
                 type="button"
-                variant="ghost"
-                className="min-h-12"
-                aria-label={t('delete')}
-                onClick={() => setDeleteTarget(ally.recordId)}
+                className="mt-1 min-h-12"
+                disabled={!name.trim() || !phone.trim()}
+                onClick={() => void add()}
               >
-                <Trash aria-hidden className="size-5" />
+                {t('add.submit')}
               </Button>
-            </div>
-          </FoundationCard>
-        );
-      })}
-
-      {allies.length < 5 ? (
-        <FoundationCard title={t('add.title')}>
-          <div className="flex flex-col gap-3">
-            <div>
-              <Label htmlFor="ally-name">{t('add.name')}</Label>
-              <Input
-                id="ally-name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                className="min-h-12"
-                autoComplete="off"
-              />
-            </div>
-            <div>
-              <Label htmlFor="ally-phone">{t('add.phone')}</Label>
-              <Input
-                id="ally-phone"
-                value={phone}
-                onChange={(event) => setPhone(event.target.value)}
-                className="min-h-12"
-                inputMode="tel"
-                autoComplete="off"
-              />
-            </div>
-            <div>
-              <Label htmlFor="ally-phrase">{t('add.phrase')}</Label>
-              <Input
-                id="ally-phrase"
-                value={phrase}
-                onChange={(event) => setPhrase(event.target.value)}
-                placeholder={defaultPhrases.en?.[locale] ?? ''}
-                className="min-h-12"
-                autoComplete="off"
-              />
-            </div>
-            {error ? <p className="text-destructive text-sm">{error}</p> : null}
-            <Button
-              type="button"
-              className="min-h-12"
-              disabled={!name.trim() || !phone.trim()}
-              onClick={() => void add()}
-            >
-              {t('add.submit')}
-            </Button>
-          </div>
-        </FoundationCard>
-      ) : null}
+            </CardContent>
+          </Card>
+        ) : null}
+      </div>
 
       <ConfirmDialog
         open={deleteTarget !== null}
@@ -186,6 +232,7 @@ export function AlliesScreen() {
         description={t('confirmDelete.body')}
         confirmLabel={t('confirmDelete.confirm')}
         cancelLabel={t('confirmDelete.cancel')}
+        destructive
         onConfirm={() => void confirmDelete()}
         onCancel={() => setDeleteTarget(null)}
       />

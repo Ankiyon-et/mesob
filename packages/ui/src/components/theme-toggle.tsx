@@ -35,7 +35,9 @@ export function ThemeToggle({ labels = defaultLabels, className }: ThemeTogglePr
   }, []);
 
   if (!mounted) {
-    return <Skeleton className={cn('h-12 w-64 rounded-lg', className)} aria-hidden="true" />;
+    return (
+      <Skeleton className={cn('h-12 w-full max-w-64 rounded-lg', className)} aria-hidden="true" />
+    );
   }
 
   const options: ReadonlyArray<{ value: ThemeValue; label: string; icon: typeof Sun }> = [
@@ -46,7 +48,10 @@ export function ThemeToggle({ labels = defaultLabels, className }: ThemeTogglePr
 
   return (
     <div
-      className={cn('border-border bg-card inline-flex rounded-lg border p-1', className)}
+      className={cn(
+        'border-border bg-card inline-flex max-w-full flex-wrap gap-1 rounded-lg border p-1',
+        className,
+      )}
       role="group"
       aria-label="Theme"
     >
