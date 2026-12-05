@@ -189,6 +189,9 @@ importers:
       '@bruh/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@bruh/crypto':
+        specifier: workspace:*
+        version: link:../crypto
       '@prisma/adapter-pg':
         specifier: 7.10.1
         version: 7.10.1
