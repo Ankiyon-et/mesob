@@ -11,7 +11,7 @@ services:
 
   caddy:
     image: caddy:2-alpine
-    command: ['reverse-proxy', '--from', '${DOMAIN:-localhost}', '--to', 'web:3000']
+    command: ['caddy', 'reverse-proxy', '--from', '${DOMAIN:-localhost}', '--to', 'web:3000']
     ports:
       - '80:80'
       - '443:443'
