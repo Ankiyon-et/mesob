@@ -8,9 +8,7 @@ An offline-first, privacy-preserving progressive web app for GBV survivors in Et
 
 ## Demo video
 
-<video src="https://github.com/Ankiyon-et/mesob/raw/main/docs/demo.mp4" controls muted width="480"></video>
-
-If the player doesn't render, [watch or download the video](docs/demo.mp4).
+https://github.com/user-attachments/assets/91555881-e87a-4822-9b68-02800959b180
 
 ## Opening the real app
 
