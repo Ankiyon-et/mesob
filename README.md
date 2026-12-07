@@ -1,27 +1,89 @@
-# mesob
+# Bruh Enat — mesob
 
-An offline-first, privacy-preserving progressive web app prototype for secure personal documentation and access to verified support resources.
+An offline-first, privacy-preserving progressive web app for GBV survivors in Ethiopia: secure personal documentation and access to verified support — disguised as an ordinary expense tracker so it stays safe on a shared or monitored phone.
 
-> Working product name: **Hidden Helper**. Working disguise surface name: **Birr Notes**.
-> The repository is currently in the foundation phase. The visible app is a neutral placeholder, not the final survivor-facing interface.
+**Live demo:** <https://mesob-web.onrender.com> (free tier — first load can take ~1 min while the services wake)
+
+**Partner portal:** <https://mesob-web.onrender.com/partner/login> (demo org: `demo@example.org` / `demo-password`)
+
+## Demo video
+
+<video src="https://github.com/Ankiyon-et/mesob/raw/main/docs/demo.mp4" controls muted width="480"></video>
+
+If the player doesn't render, [watch or download the video](docs/demo.mp4).
+
+## Opening the real app
+
+The disguise is the point — the app only reveals itself through a hidden gesture:
+
+1. Open the expense tracker → **Settings → About**
+2. **Tap the app name 5 times quickly** — the PIN screen appears
+3. On first run you set **two PINs**: a real PIN and a duress PIN
+   - Real PIN → opens the encrypted vault
+   - Duress PIN → crypto-shreds the vault (never enter it unless testing the wipe)
+   - Any other wrong PIN → opens a plausible decoy expense app
+4. **Esc Esc** (or the exit button on mobile) → instant quick-exit redirect
+
+## Features
+
+- **Disguise shell** — a fully working expense tracker (with Ethiopian calendar) that hides the real app
+- **Dual-PIN access** — duress PIN destroys keys; wrong PINs open a decoy; progressive delay + auto-lock
+- **Encrypted vault** — chain-verified evidence entries (text, photo, audio), integrity badge, everything encrypted on-device with Web Crypto + IndexedDB
+- **Curated assistant** — retrieval-only answers from verified snippets; emergency questions short-circuit to 991/907; on-device fallback when offline
+- **Triage + directory** — 3-question flow to verified support resources (EWLA, AWSAD, one-stop centers)
+- **End-to-end encrypted referrals** — survivors pick entries, see the exact plaintext preview, encrypt in-browser, and get a case code; partner orgs decrypt in _their_ browser — the server only ever stores ciphertext
+- **Allies + coded SMS** — trusted contacts and editable coded phrases (`sms:` intents, nothing sent automatically)
+- **Safety plan** — guided 5-step plan stored encrypted
+- **Quick exit** — double-Escape / button wipes context and redirects to a neutral site
+- **Offline PWA** — installable, service-worker cached, works in airplane mode
+- **i18n** — English, Amharic, Afaan Oromoo (Tigrinya-ready)
+
+## Deployment
+
+Deployed free-tier on [Render](https://render.com) via the [`render.yaml`](render.yaml) blueprint:
+
+| Service     | What                                              |
+| ----------- | ------------------------------------------------- |
+| `mesob-web` | Next.js PWA (Docker, standalone)                  |
+| `mesob-ai`  | FastAPI assistant — lite image, keyword retrieval |
+| `mesob-db`  | Managed Postgres 17 + `pgvector`                  |
+
+Full stack (pgvector embeddings, telegram bot, caddy HTTPS): `docker compose --profile full up --build`. See [docs/deploy-render.md](docs/deploy-render.md).
+
+## Repository layout
+
+```text
+apps/web/             Next.js 16 PWA — survivor app, partner portal, API routes
+packages/contracts/   Shared zod contracts and inferred types
+packages/crypto/      Web Crypto helpers (AES-GCM vault, org ECDH)
+packages/db/          Prisma schema, migrations, seeds, offline snapshot
+packages/i18n/        Message catalogs and validation
+packages/ui/          Shared design-system package
+services/ai/          FastAPI grounding assistant (pgvector + keyword fallback)
+services/telegram/    Zero-dependency Telegram bot (basic-phone fallback)
+data/resources/       Verified support-resource source data
+data/knowledge/       Curated assistant answer snippets
+docker/               Dockerfiles and container build assets
+docs/                 Specification, roadmap, ADRs, deploy + demo docs
+```
 
 ## Documentation
 
-- [Project specification](docs/SPEC.md) — product, safety, architecture, and scope source of truth.
-- [Development roadmap](docs/ROADMAP.md) — phased implementation plan and acceptance criteria.
-- [Implementation status](STATUS.md) — current progress and verification state.
-- [Contributing guide](CONTRIBUTING.md) — branching, review, privacy, UI, and i18n rules.
-- [Architecture decisions](docs/adr/) — decision register and ADR stubs.
-- [GitHub setup checklist](docs/github-setup.md) — repository settings, labels, and project-board setup.
-- [Design system](docs/design-system.md) — tokens, themes, fonts, components, and UI rules.
-- [Internationalization](docs/i18n.md) — catalogs, locale runtime behavior, validation, and translation review.
+- [Project specification](docs/SPEC.md) — product, safety, architecture, and scope source of truth
+- [Development roadmap](docs/ROADMAP.md) — phased implementation plan and acceptance criteria
+- [Implementation status](STATUS.md) — current progress and verification state
+- [Deploying to Render](docs/deploy-render.md) — blueprint, free-tier notes, paid upgrade path
+- [Contributing guide](CONTRIBUTING.md) — branching, review, privacy, UI, and i18n rules
+- [Architecture decisions](docs/adr/) — decision register and ADR stubs
+- [Design system](docs/design-system.md) — tokens, themes, fonts, components, and UI rules
+- [Internationalization](docs/i18n.md) — catalogs, locale runtime behavior, validation, and translation review
 
 ## Prerequisites
 
 - Node.js **24.x** (`.nvmrc` contains `24`)
 - pnpm **11.29.0** (pinned by the root `packageManager` field)
 - Git
-- Docker Compose v2.24 or newer, only needed when the optional backend/database phases are enabled
+- Docker Compose v2.24 or newer, only needed for the backend/database stack
 
 If Corepack cannot write to the system Node.js directory, install pnpm at user level instead:
 
@@ -62,8 +124,6 @@ cp .env.example .env
 
 ### Mode 1: database in Docker, app on the host
 
-This is the normal backend development mode:
-
 ```bash
 docker compose up -d db
 pnpm db:migrate
@@ -74,8 +134,6 @@ pnpm dev
 
 ### Mode 2: database + AI service in Docker, app on the host
 
-The current AI container is an infrastructure placeholder with a health endpoint; assistant retrieval is implemented in the later AI phase.
-
 ```bash
 docker compose --profile ai up -d
 pnpm db:migrate
@@ -85,7 +143,7 @@ pnpm dev
 
 ### Mode 3: production-like full stack
 
-This builds the web image, starts Postgres and the AI placeholder, runs migrations/seeds once, and serves the app on port 3000:
+Builds the web image, starts Postgres and the AI service, runs migrations/seeds once, and serves the app on port 3000:
 
 ```bash
 docker compose --profile full up --build
@@ -111,7 +169,7 @@ The production override does not expose the Postgres port and restarts long-runn
 
 For phone testing use one of these instead:
 
-- a deployed HTTPS URL
+- the deployed HTTPS URL (<https://mesob-web.onrender.com>)
 - `cloudflared tunnel --url http://localhost:3000`
 - `ngrok http 3000`
 - Chrome remote debugging with USB/port forwarding through `chrome://inspect`, which makes the phone use a localhost-forwarded address
@@ -137,25 +195,3 @@ For phone testing use one of these instead:
 ## Continuous integration
 
 GitHub Actions runs formatting, i18n validation, Prisma generation/migrations, lint, typecheck, unit tests, and production build for the web workspace. A parallel AI job runs Ruff and pytest, and pushes to `main`/`dev` also validate the production web Docker build. Branch-protection required checks still need to be enabled by a repository administrator.
-
-## Folder map
-
-```text
-apps/web/             Next.js app for the survivor PWA, partner portal, and future API routes
-packages/config/      Shared TypeScript configuration
-packages/contracts/   Shared zod contracts and inferred types
-packages/crypto/      Web Crypto helper package
-packages/db/          Prisma schema, migrations, client, seeds, and offline snapshot
-packages/i18n/        Message catalogs, type-safe exports, and i18n validation
-packages/ui/          Shared design-system package
-services/ai/          FastAPI assistant placeholder; full retrieval service arrives in Phase 9.7
-data/resources/       Verified support-resource source data
-data/knowledge/       Curated assistant answer snippets
-docker/               Dockerfiles and container build assets
-docs/                 Specification, roadmap, ADRs, and project documentation
-.github/              CODEOWNERS, templates, and the CI workflow
-```
-
-## Current implementation note
-
-The active integration branch is currently `dev`. `main` should remain protected and deployable; see [CONTRIBUTING.md](CONTRIBUTING.md) for the branch workflow.
