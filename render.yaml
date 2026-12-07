@@ -23,13 +23,30 @@ services:
         fromDatabase:
           name: mesob-db
           property: connectionString
+      - key: AI_SERVICE_URL
+        # Public URL of mesob-ai below. If Render assigns a different
+        # subdomain (e.g. mesob-ai-xyz.onrender.com), update this value.
+        value: https://mesob-ai.onrender.com
       - key: AI_TIMEOUT_MS
-        value: '3000'
+        value: '10000'
       - key: PARTNER_AUTH_SECRET
         generateValue: true
 
+  # FastAPI grounding assistant — slim build (no torch/sentence-transformers)
+  # so it fits the 512 MB free tier. Runs keyword-overlap retrieval over the
+  # curated knowledge snippets; no DATABASE_URL needed. Note: the 750
+  # free-instance-hours/month quota is shared across all free services —
+  # two free services is fine as long as they sleep when idle.
+  - type: web
+    name: mesob-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/ai/Dockerfile.lite
+    dockerContext: .
+    healthCheckPath: /health
+
 # ── PAID-ONLY services (uncomment after adding a card) ──────────────────────
-#  - type: pserv
+#  - type: pserv   # full AI service with pgvector embeddings (needs ~2 GB)
 #    name: mesob-ai
 #    runtime: docker
 #    plan: standard   # torch + e5-small need ~2 GB RAM

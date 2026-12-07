@@ -1,0 +1,9 @@
+# Slim build for memory-constrained hosts (e.g. Render free tier, 512 MB).
+# Everything except sentence-transformers: the service runs the keyword-overlap
+# retrieval path only (no pgvector embeddings).
+fastapi==0.165.1
+uvicorn==0.55.0
+pydantic==2.14.4
+psycopg[binary]==3.3.9
+pyyaml==6.0.4
+python-multipart
