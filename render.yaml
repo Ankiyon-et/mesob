@@ -1,12 +1,20 @@
-# Render Blueprint — deploys the full bruh-enat stack.
+# Render Blueprint — deploys the bruh-enat stack.
 # Render dashboard -> New -> Blueprint -> pick this repo. See docs/deploy-render.md.
+#
+# FREE-TIER DEPLOY (no card required): mesob-web + mesob-db below are the only
+# resources free plans support. Everything else (private services, workers,
+# cron jobs, starter plans) requires a paid account — the blocks are kept
+# commented out at the bottom; uncomment them once you add a card.
+# Without mesob-ai the assistant falls back to on-device keyword matching.
+# Run migrations + seed once from your local machine (see the guide, step 5).
 
 services:
   # Next.js PWA (standalone output on port 3000, /api/health healthcheck)
+  # Free web instances sleep after ~15 min idle; first hit takes ~1 min to wake.
   - type: web
     name: mesob-web
     runtime: docker
-    plan: starter
+    plan: free
     dockerfilePath: ./docker/web.Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
@@ -15,68 +23,59 @@ services:
         fromDatabase:
           name: mesob-db
           property: connectionString
-      # mesob-ai is a private service, reachable on the Render internal network
-      - key: AI_SERVICE_URL
-        value: http://mesob-ai:8000
       - key: AI_TIMEOUT_MS
         value: '3000'
       - key: PARTNER_AUTH_SECRET
         generateValue: true
 
-  # FastAPI grounding assistant (private service — not publicly exposed).
-  # Needs ~2 GB RAM for torch + the e5-small embedding model, hence `standard`.
-  - type: pserv
-    name: mesob-ai
-    runtime: docker
-    plan: standard
-    dockerfilePath: ./services/ai/Dockerfile
-    dockerContext: .
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: mesob-db
-          property: connectionString
-      - key: EMBEDDING_MODEL
-        value: intfloat/multilingual-e5-small
-      - key: ENABLE_TRANSCRIBE
-        value: 'false'
-      - key: AI_ADMIN_SECRET
-        generateValue: true
-
-  # One-shot job: `prisma migrate deploy` + seed.
-  # After the first deploy, run it once from the dashboard:
-  # mesob-migrate -> "Trigger run". Re-running is safe (idempotent).
-  - type: cron
-    name: mesob-migrate
-    runtime: docker
-    plan: starter
-    dockerfilePath: ./docker/migrate.Dockerfile
-    dockerContext: .
-    schedule: '0 0 1 1 *'
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: mesob-db
-          property: connectionString
-      # Optional: enables the demo referral org during seed.
-      # - key: DEMO_ORG_PUBLIC_JWK
-      #   sync: false
-
-  # Telegram bot (basic-phone fallback). Delete this block if unused, or set
-  # TELEGRAM_BOT_TOKEN in the dashboard — the worker exits if it's missing.
-  - type: worker
-    name: mesob-telegram
-    runtime: docker
-    plan: starter
-    dockerfilePath: ./docker/telegram.Dockerfile
-    dockerContext: .
-    envVars:
-      - key: TELEGRAM_BOT_TOKEN
-        sync: false
+# ── PAID-ONLY services (uncomment after adding a card) ──────────────────────
+#  - type: pserv
+#    name: mesob-ai
+#    runtime: docker
+#    plan: standard   # torch + e5-small need ~2 GB RAM
+#    dockerfilePath: ./services/ai/Dockerfile
+#    dockerContext: .
+#    envVars:
+#      - key: DATABASE_URL
+#        fromDatabase:
+#          name: mesob-db
+#          property: connectionString
+#      - key: EMBEDDING_MODEL
+#        value: intfloat/multilingual-e5-small
+#      - key: ENABLE_TRANSCRIBE
+#        value: "false"
+#      - key: AI_ADMIN_SECRET
+#        generateValue: true
+#    # then also add to mesob-web envVars:
+#    #   - key: AI_SERVICE_URL
+#    #     value: http://mesob-ai:8000
+#
+#  - type: cron
+#    name: mesob-migrate
+#    runtime: docker
+#    plan: starter
+#    dockerfilePath: ./docker/migrate.Dockerfile
+#    dockerContext: .
+#    schedule: "0 0 1 1 *"   # effectively manual — use "Trigger run"
+#    envVars:
+#      - key: DATABASE_URL
+#        fromDatabase:
+#          name: mesob-db
+#          property: connectionString
+#
+#  - type: worker
+#    name: mesob-telegram
+#    runtime: docker
+#    plan: starter
+#    dockerfilePath: ./docker/telegram.Dockerfile
+#    dockerContext: .
+#    envVars:
+#      - key: TELEGRAM_BOT_TOKEN
+#        sync: false
 
 databases:
-  # Free Postgres expires after 30 days — upgrade to basic-256mb+ for real use.
-  # pgvector is enabled by the first migration (CREATE EXTENSION vector).
+  # Free Postgres expires after 30 days — upgrade to basic-256mb+ or recreate
+  # before expiry. pgvector is enabled by the first migration.
   - name: mesob-db
     plan: free
     postgresMajorVersion: '17'

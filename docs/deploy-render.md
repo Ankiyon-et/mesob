@@ -1,25 +1,25 @@
 # Deploying to Render
 
-The repo ships a Blueprint (`render.yaml`) that provisions the whole stack:
+The repo ships a Blueprint (`render.yaml`). Out of the box it deploys the
+**free-tier stack** — no card required:
 
-| Service        | Type              | Plan     | Purpose                                       |
-| -------------- | ----------------- | -------- | --------------------------------------------- |
-| mesob-web      | web (Docker)      | starter  | Next.js PWA, health check at `/api/health`    |
-| mesob-ai       | private service   | standard | FastAPI grounding assistant (internal only)   |
-| mesob-db       | managed Postgres  | free*    | Postgres 17; migration enables `pgvector`     |
-| mesob-migrate  | cron job          | starter  | `prisma migrate deploy` + seed (run manually) |
-| mesob-telegram | background worker | starter  | Telegram bot (needs `TELEGRAM_BOT_TOKEN`)     |
+| Service   | Type             | Plan | Purpose                                   |
+| --------- | ---------------- | ---- | ----------------------------------------- |
+| mesob-web | web (Docker)     | free | Next.js PWA, health check `/api/health`   |
+| mesob-db  | managed Postgres | free | Postgres 17; migration enables `pgvector` |
 
-\* Free Postgres on Render expires after 30 days. For anything real, upgrade the
-plan (basic-256mb or higher) or recreate the database before it expires.
+Everything else — the `mesob-ai` assistant service, `mesob-telegram` bot, and the
+`mesob-migrate` job — needs a paid Render account (private services, workers, and
+cron jobs are not in the free tier). They're commented out in `render.yaml`;
+uncomment them after adding a card.
 
-## Minimal / cheapest deployment
+### Free-tier caveats
 
-`mesob-web` + `mesob-db` are enough — the assistant falls back to on-device
-keyword matching without `mesob-ai`. To deploy only those, delete the
-`mesob-ai` and `mesob-telegram` service blocks from `render.yaml` and drop the
-`AI_SERVICE_URL` env var from `mesob-web`. (`mesob-ai` uses torch +
-sentence-transformers, which is why it needs the `standard` plan ~2 GB RAM.)
+- **Postgres expires after 30 days.** Upgrade to basic-256mb+ before then, or
+  recreate the database and re-run migrations + seed.
+- **Web sleeps after ~15 min idle.** First request after sleep takes ~1 min.
+- **No AI service** — the assistant falls back to on-device keyword matching.
+- **No migration job** — you run migrations + seed once from your machine (step 4).
 
 ## Steps
 
@@ -29,45 +29,53 @@ sentence-transformers, which is why it needs the `standard` plan ~2 GB RAM.)
 
 2. **Create a Render account** at <https://render.com> and connect your GitHub.
 
-3. **New → Blueprint.** Pick `Ankiyon-et/mesob`, choose branch `dev`, and Apply.
-   Render reads `render.yaml` and creates all five resources.
-   (`PARTNER_AUTH_SECRET` and `AI_ADMIN_SECRET` are auto-generated.)
+3. **New → Blueprint.** Pick `Ankiyon-et/mesob`, choose branch `dev`, Apply.
+   Render creates `mesob-web` and `mesob-db` (no card prompt — both are `free`).
+   `PARTNER_AUTH_SECRET` is auto-generated. The web build takes ~5–10 min.
 
-4. **Wait for builds.** `mesob-web` takes ~5–10 min; `mesob-ai` can take 15–25 min
-   on the first build (torch is large). `mesob-telegram` will crash-loop until you
-   set `TELEGRAM_BOT_TOKEN` — set it under the service's Environment tab, or delete
-   the service if you don't need the bot.
+4. **Run migrations + seed from your machine.** In the dashboard open `mesob-db`
+   → Info → copy the **External Database URL** (not the internal one). Then in
+   the repo:
 
-5. **Run migrations + seed.** Dashboard → `mesob-migrate` → **Trigger run**.
-   Check the job logs for `Applying migration ...` and seed output. Re-running is
-   safe — migrations and seed are idempotent.
-
-6. **Index assistant embeddings (once, and after knowledge changes).**
-   The seeded knowledge snippets have no vectors yet. From the `mesob-web`
-   service open **Shell** and run:
-
-   ```sh
-   wget -qO- --post-data='' \
-     --header="x-admin-secret: <AI_ADMIN_SECRET value>" \
-     http://mesob-ai:8000/admin/reindex
+   ```powershell
+   $env:DATABASE_URL="postgresql://mesob:<password>@<host>.render.com/mesob?sslmode=require"
+   pnpm --filter @bruh/db migrate:deploy
+   pnpm --filter @bruh/db seed
    ```
 
-   Copy `AI_ADMIN_SECRET` from the `mesob-ai` service's Environment tab.
+   (bash: `export DATABASE_URL="..."`. Keep `sslmode=require` — external Render
+   Postgres connections require TLS.)
 
-7. **Verify.** Open `https://mesob-web.onrender.com` — the expense-tracker
-   disguise should load. `https://mesob-web.onrender.com/api/health` returns env
-   status. `https://mesob-web.onrender.com/api/resources` serves the directory
-   once step 5 has run.
+5. **Verify.** Open `https://mesob-web.onrender.com` — the expense-tracker
+   disguise should load (first hit may take ~1 min while the instance wakes).
+   `/api/health` returns env status; `/api/resources` serves the directory once
+   step 4 has run.
+
+## Scaling up later (paid account)
+
+Uncomment the blocks in `render.yaml`, push, and the blueprint adds them:
+
+- `mesob-ai` (private service, `standard` plan — torch + e5-small need ~2 GB).
+  Also add `AI_SERVICE_URL=http://mesob-ai:8000` to `mesob-web` env vars. Then
+  seed embeddings once — from the `mesob-web` Shell:
+
+  ```sh
+  wget -qO- --post-data='' \
+    --header="x-admin-secret: <AI_ADMIN_SECRET value>" \
+    http://mesob-ai:8000/admin/reindex
+  ```
+
+- `mesob-migrate` (cron job) — replaces step 4; trigger runs from the dashboard.
+- `mesob-telegram` (worker) — set `TELEGRAM_BOT_TOKEN` or it exits.
 
 ## Env-var notes
 
 - `NEXT_PUBLIC_QUICK_EXIT_URL` is inlined at build time and defaults to
-  `https://www.google.com` (code fallback). To change it, edit the value in
-  `apps/web` before building — runtime env vars are not visible inside the
-  Docker build.
-- All services and the database must be in the same Render region for internal
-  networking (`http://mesob-ai:8000` and the internal `DATABASE_URL`). Blueprints
-  use your workspace default region for everything, so this is automatic.
+  `https://www.google.com` (code fallback). Runtime env vars are not visible
+  inside the Docker build.
+- Services and the database must be in the same Render region for the internal
+  `DATABASE_URL` to work. Blueprints use your workspace default region for
+  everything, so this is automatic.
 - `org-private-key.json` at the repo root is passphrase-encrypted but is still a
   committed private-key artifact — it gets copied into the `mesob-migrate`,
   `mesob-ai`, and `mesob-telegram` build contexts (`COPY . .`). Consider removing
